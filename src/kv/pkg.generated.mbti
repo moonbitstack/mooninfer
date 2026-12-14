@@ -1,0 +1,50 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooninfer/kv"
+
+import {
+  "moonbitstack/mooninfer/spec",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct PagedKvCache {
+  num_layers : Int32
+  kv_dim : Int32
+  block_size : Int32
+  num_blocks : Int32
+  max_seq_len : Int32
+  k_pool : Array[Array[Array[Float]]]
+  v_pool : Array[Array[Array[Float]]]
+  ref_counts : Array[Int32]
+  free_list : Array[Int32]
+  seq_tables : Map[Int32, Array[Int32]]
+  seq_lens : Map[Int32, Int32]
+}
+pub fn PagedKvCache::block_table(Self, Int32) -> Array[Int32]
+pub fn PagedKvCache::fork_sequence(Self, Int32, Int32) -> Unit raise @spec.Refused
+pub fn PagedKvCache::free_blocks(Self) -> Int32
+pub fn PagedKvCache::new(num_layers~ : Int32, kv_dim~ : Int32, block_size? : Int32, num_blocks? : Int32, max_seq_len? : Int32) -> Self raise @spec.Refused
+pub fn PagedKvCache::used_blocks(Self) -> Int32
+pub impl @spec.KvCache for PagedKvCache
+
+pub struct RingKvCache {
+  num_layers : Int32
+  kv_dim : Int32
+  window_size : Int32
+  seqs : Map[Int32, RingSeq]
+}
+pub fn RingKvCache::new(num_layers~ : Int32, kv_dim~ : Int32, window_size? : Int32) -> Self raise @spec.Refused
+pub impl @spec.KvCache for RingKvCache
+
+pub struct RingSeq {
+  mut total_seen : Int32
+  k : Array[Array[Float]]
+  v : Array[Array[Float]]
+}
+
+// Type aliases
+
+// Traits

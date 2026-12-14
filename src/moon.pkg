@@ -1,2 +1,10 @@
-// What this package implements, and a first-hand link to the specification it
-// implements. A package without that link is not finished.
+import {
+  "moonbitstack/mooninfer/batch",
+  "moonbitstack/mooninfer/kv",
+  "moonbitstack/mooninfer/model",
+  "moonbitstack/mooninfer/sample",
+  "moonbitstack/mooninfer/spec",
+  "moonbitstack/mooninfer/weights",
+  "moonbitstack/moontoken",
+  "moonbitstack/moontoken/piece",
+}

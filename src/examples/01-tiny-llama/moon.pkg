@@ -1,0 +1,8 @@
+pkgtype(kind: "executable")
+
+import {
+  "moonbitlang/core/json",
+  "moonbitstack/mooninfer",
+  "moonbitstack/mooninfer/spec",
+  "moonbitstack/moonschema",
+}

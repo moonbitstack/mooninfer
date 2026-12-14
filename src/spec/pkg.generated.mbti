@@ -1,0 +1,165 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooninfer/spec"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonggml/tensor",
+}
+
+// Values
+pub fn require_ggml_f32(@tensor.Tensor) -> Array[Float] raise Refused
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Exceeded {
+  ContextLength(limit~ : Int32, got~ : Int32)
+  KvCapacity(limit~ : Int32, got~ : Int32)
+  BatchBudget(limit~ : Int32, got~ : Int32)
+}
+pub impl Show for Exceeded
+
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  InvalidConfig(String)
+  MissingWeight(String)
+  ShapeMismatch(String)
+  UnsupportedArch(String)
+  BackendFailed(String)
+  TokenError(String)
+  GrammarRejected(String)
+  InvalidRequest(String)
+}
+pub impl Show for Refused
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Arch {
+  Llama
+  Qwen2
+  Qwen3
+  Custom(String)
+}
+pub fn Arch::prefix(Self) -> String
+pub impl Show for Arch
+
+#derive(Eq, @debug.Debug)
+pub(all) enum BackendKind {
+  Cpu
+  Wgpu
+  Wnpu
+  Auto
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ChatMessage {
+  role : String
+  content : String
+}
+pub fn ChatMessage::new(role~ : String, content~ : String) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ChatTemplate {
+  ChatMl
+  Llama3
+  Plain
+  Custom(String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GenerateRequest {
+  prompt : String
+  max_tokens : Int32
+  stop_sequences : Array[String]
+  add_bos : Bool
+}
+pub fn GenerateRequest::new(prompt~ : String, max_tokens? : Int32, stop_sequences? : Array[String], add_bos? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GenerateResult {
+  text : String
+  tokens : Array[Int32]
+  prompt_tokens : Int32
+  generated_tokens : Int32
+  stop_reason : StopReason
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ModelConfig {
+  arch : Arch
+  vocab_size : Int32
+  hidden_size : Int32
+  intermediate_size : Int32
+  num_layers : Int32
+  num_heads : Int32
+  num_kv_heads : Int32
+  head_dim : Int32
+  max_seq_len : Int32
+  rms_norm_eps : Float
+  tie_word_embeddings : Bool
+  qkv_bias : Bool
+  qk_norm : Bool
+  bos_token : Int32
+  eos_token : Int32
+  rope : RopeSpec
+}
+pub fn ModelConfig::kv_dim(Self) -> Int32
+pub fn ModelConfig::kv_group_size(Self) -> Int32
+pub fn ModelConfig::new(arch~ : Arch, vocab_size~ : Int32, hidden_size~ : Int32, intermediate_size~ : Int32, num_layers~ : Int32, num_heads~ : Int32, num_kv_heads? : Int32, head_dim? : Int32, max_seq_len? : Int32, rms_norm_eps? : Float, tie_word_embeddings? : Bool, qkv_bias? : Bool, qk_norm? : Bool, bos_token? : Int32, eos_token? : Int32, rope? : RopeSpec) -> Self raise Refused
+pub fn ModelConfig::q_dim(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RopeSpec {
+  n_dims : Int32
+  freq_base : Float
+  freq_scale : Float
+  neox : Bool
+}
+pub fn RopeSpec::new(n_dims~ : Int32, freq_base? : Float, freq_scale? : Float, neox? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum StopReason {
+  Eos
+  MaxTokens
+  StopSequence
+  GrammarEnd
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TokenDelta {
+  token_id : Int32
+  text : String
+  step : Int32
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait GrammarMask {
+  fn mask_logits(Self, Array[Float], ArrayView[Int32]) -> Unit raise Refused
+  fn advance(Self, Int32, StringView) -> Unit raise Refused
+  fn is_complete(Self) -> Bool
+}
+
+pub(open) trait KvCache {
+  fn num_layers(Self) -> Int32
+  fn max_seq_len(Self) -> Int32
+  fn seq_len(Self, Int32) -> Int32
+  fn append(Self, Int32, Int32, ArrayView[Float], ArrayView[Float]) -> Unit raise Refused
+  fn read_k(Self, Int32, Int32, Int32) -> Array[Float] raise Refused
+  fn read_v(Self, Int32, Int32, Int32) -> Array[Float] raise Refused
+  fn free_sequence(Self, Int32) -> Unit
+  fn clear(Self) -> Unit
+}
+
+pub(open) trait LogitsProcessor {
+  fn process(Self, Array[Float], ArrayView[Int32]) -> Unit raise Refused
+}
+
+pub(open) trait ModelRunner {
+  fn config(Self) -> ModelConfig
+  fn forward(Self, Int32, ArrayView[Int32], Int32, &KvCache) -> Array[Float] raise Refused
+}
+
+pub(open) trait Sampler {
+  fn sample(Self, Array[Float], ArrayView[Int32]) -> Int32 raise Refused
+}

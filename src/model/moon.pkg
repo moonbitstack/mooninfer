@@ -1,0 +1,16 @@
+import {
+  "moonbitstack/moonggml/backend",
+  "moonbitstack/moonggml/cpu",
+  "moonbitstack/moonggml/graph",
+  "moonbitstack/moonggml/sched",
+  "moonbitstack/moonggml/tensor",
+  "moonbitstack/mooninfer/spec",
+  "moonbitstack/mooninfer/weights",
+  "moonbitstack/moonwnpu",
+  "moonbitstack/moonwnpu/backend" @wnpu_backend,
+}
+
+import {
+  "moonbitstack/mooninfer/kv",
+  "moonbitstack/moonsft",
+} for "test"

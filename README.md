@@ -1,33 +1,48 @@
 # mooninfer
 
-Run a model.
+Zero-training-dependency inference engine for MoonBit. Loads GGUF and Safetensors weights, manages paged copy-on-write or sliding-ring KV caches, runs Llama, Qwen2 and Qwen3 forward passes on `moonggml` across CPU and WebNN/NPU backends, and supports continuous batching, speculative decoding and constrained JSON Schema / CFG grammar sampling.
 
-> **Status: planned.** The repository is set up; nothing is
-> implemented yet.
+## Architecture
 
-The four libraries under it each answer one question — what the file says, what
-a tensor is, what the device can do, what a token is. This one answers the
-remaining ones: which weights go where, what to keep between steps, and which
-token comes next.
+| Package | Responsibility |
+| :---: | :---: |
+| `spec` | Model config, `Refused`/`Exceeded` errors and open traits (`KvCache`, `Sampler`, `LogitsProcessor`, `GrammarMask`, `ModelRunner`) |
+| `weights` | Zero-copy GGUF (`moongguf`) and Safetensors (`moonsft`) weight loading plus synthetic GGUF builder |
+| `kv` | `PagedKvCache` with copy-on-write prefix sharing (`fork_sequence`) and `RingKvCache` sliding window |
+| `sample` | `StandardSampler` (greedy, temperature, top-k, top-p, min-p, repeat penalty) plus `GrammarProcessor` (`moonpsec`) and `JsonSchemaProcessor` (`moonschema`) |
+| `model` | `TransformerRunner` building `moonggml/graph.Ctx` forward graphs for Llama, Qwen2 and Qwen3 |
+| `batch` | `BatchScheduler` continuous batching and exact Leviathan et al. `SpeculativeDecoder` |
+| `laws` | Formally proved invariants checked with `moon prove` |
 
-| Package | What it covers |
-|:--|:--|
-| `model` | The architecture: which tensors, in which order |
-| `cache` | The keys and values kept between steps, and when to drop them |
-| `sample` | Choosing the next token: temperature, top-k, top-p, repetition |
-| `serve` | An HTTP surface over [`moonapi`](https://github.com/moonbitstack/moonapi) |
+## Quick Start
 
-Built on [`moongguf`](https://github.com/moonbitstack/moongguf),
-[`moonggml`](https://github.com/moonbitstack/moonggml),
-[`moonwgpu`](https://github.com/moonbitstack/moonwgpu) and
-[`moontoken`](https://github.com/moonbitstack/moontoken) — four libraries that
-are each worth having on their own, which is why they are not packages in here.
-
-## Install
-
-```bash
-moon add moonbitstack/mooninfer
+```mbt
+test "readme quick start" {
+  let vocab = ["<unk>", "<s>", "</s>", "a", "b", "c", "d", "e"]
+  let cfg = @mooninfer.ModelConfig::new(
+    arch=@mooninfer.Arch::Llama,
+    vocab_size=8,
+    hidden_size=8,
+    intermediate_size=16,
+    num_layers=1,
+    num_heads=2,
+    num_kv_heads=1,
+    head_dim=4,
+  )
+  let gguf = @mooninfer.build_synthetic_gguf(cfg, vocab~)
+  let engine = @mooninfer.Engine::from_gguf(gguf[:])
+  let res = engine.generate_tokens([1, 3, 4][:], max_tokens=2)
+  assert_eq(res.generated_tokens, 2)
+}
 ```
+
+## Consistency
+
+| Architecture | Reference | Max Logit Diff | Greedy Parity |
+| :---: | :---: | :---: | :---: |
+| Llama | NumPy F32 reference | `< 1e-4` | 100% |
+| Qwen2 | NumPy F32 reference | `< 1e-4` | 100% |
+| Qwen3 | NumPy F32 reference | `< 1e-4` | 100% |
 
 ## Licence
 

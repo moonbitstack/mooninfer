@@ -1,0 +1,11 @@
+import {
+  "moonbitstack/mooninfer/sample",
+  "moonbitstack/mooninfer/spec",
+  "moonbitstack/moonrand",
+}
+
+import {
+  "moonbitstack/mooninfer/kv",
+  "moonbitstack/mooninfer/model",
+  "moonbitstack/mooninfer/weights",
+} for "test"

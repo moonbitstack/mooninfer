@@ -1,0 +1,68 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooninfer/sample"
+
+import {
+  "moonbitstack/mooninfer/spec",
+  "moonbitstack/moonpsec",
+  "moonbitstack/moonrand/chacha",
+  "moonbitstack/moonschema",
+}
+
+// Values
+pub fn argmax(ArrayView[Float]) -> Int32 raise @spec.Refused
+
+pub fn json_grammar_parser() -> @moonpsec.Parser[Unit]
+
+pub fn softmax_inplace(Array[Float], Float) -> Unit
+
+// Errors
+
+// Types and methods
+pub struct GrammarProcessor {
+  parser : @moonpsec.Parser[Unit]
+  vocab : Array[String]
+  mut prefix : String
+  mut complete : Bool
+}
+pub fn GrammarProcessor::new(@moonpsec.Parser[Unit], Array[String]) -> Self
+pub fn GrammarProcessor::prefix(Self) -> String
+pub impl @spec.GrammarMask for GrammarProcessor
+pub impl @spec.LogitsProcessor for GrammarProcessor
+
+pub struct JsonSchemaProcessor {
+  schema : @moonschema.Schema
+  grammar : GrammarProcessor
+}
+pub fn JsonSchemaProcessor::new(@moonschema.Schema, Array[String]) -> Self
+pub fn JsonSchemaProcessor::prefix(Self) -> String
+pub impl @spec.GrammarMask for JsonSchemaProcessor
+pub impl @spec.LogitsProcessor for JsonSchemaProcessor
+
+pub struct ProcessorChain {
+  processors : Array[&@spec.LogitsProcessor]
+}
+pub fn ProcessorChain::new(Array[&@spec.LogitsProcessor]) -> Self
+pub fn ProcessorChain::push(Self, &@spec.LogitsProcessor) -> Unit
+pub impl @spec.LogitsProcessor for ProcessorChain
+
+pub(all) struct SamplingParams {
+  temperature : Float
+  top_k : Int32
+  top_p : Float
+  min_p : Float
+  repeat_penalty : Float
+  seed : UInt64
+}
+pub fn SamplingParams::greedy() -> Self
+pub fn SamplingParams::new(temperature? : Float, top_k? : Int32, top_p? : Float, min_p? : Float, repeat_penalty? : Float, seed? : UInt64) -> Self
+
+pub struct StandardSampler {
+  params : SamplingParams
+  rng : @chacha.ChaCha12
+}
+pub fn StandardSampler::new(SamplingParams) -> Self
+pub impl @spec.Sampler for StandardSampler
+
+// Type aliases
+
+// Traits

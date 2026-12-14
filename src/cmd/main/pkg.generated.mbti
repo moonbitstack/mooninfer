@@ -1,7 +1,12 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "moonbitstack/mooninfer/cmd/main"
 
+import {
+  "moonbitstack/mooncli",
+}
+
 // Values
+pub fn cli_spec() -> @mooncli.Spec
 
 // Errors
 

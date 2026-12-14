@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooninfer/weights"
+
+import {
+  "moonbitstack/moonggml/tensor",
+  "moonbitstack/mooninfer/spec",
+}
+
+// Values
+pub fn build_synthetic_gguf(@spec.ModelConfig, vocab? : Array[String], seed? : UInt64) -> Bytes raise @spec.Refused
+
+pub fn load_gguf(BytesView) -> Weights raise @spec.Refused
+
+pub fn load_safetensors(BytesView, @spec.ModelConfig, vocab? : Array[String]) -> Weights raise @spec.Refused
+
+// Errors
+
+// Types and methods
+pub struct Weights {
+  config : @spec.ModelConfig
+  tensors : Map[String, @tensor.Tensor]
+  vocab : Array[String]
+  chat_template : String?
+}
+pub fn Weights::chat_template(Self) -> String?
+pub fn Weights::config(Self) -> @spec.ModelConfig
+pub fn Weights::get(Self, String) -> @tensor.Tensor?
+pub fn Weights::require(Self, String) -> @tensor.Tensor raise @spec.Refused
+pub fn Weights::tensor_names(Self) -> Array[String]
+pub fn Weights::vocab(Self) -> Array[String]
+
+// Type aliases
+
+// Traits

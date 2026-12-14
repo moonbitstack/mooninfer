@@ -1,0 +1,52 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooninfer/batch"
+
+import {
+  "moonbitstack/mooninfer/spec",
+  "moonbitstack/moonrand/chacha",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BatchScheduler {
+  max_batch_tokens : Int32
+  eos_token : Int32
+  waiting : Array[SeqEntry]
+  running : Array[SeqEntry]
+  finished : Map[Int32, SeqEntry]
+}
+pub fn BatchScheduler::active_count(Self) -> Int32
+pub fn BatchScheduler::enqueue(Self, seq_id~ : Int32, prompt_tokens~ : Array[Int32], max_tokens? : Int32) -> Unit raise @spec.Refused
+pub fn BatchScheduler::finished_count(Self) -> Int32
+pub fn BatchScheduler::new(max_batch_tokens? : Int32, eos_token? : Int32) -> Self raise @spec.Refused
+pub fn BatchScheduler::result(Self, Int32) -> SeqEntry?
+pub fn BatchScheduler::step(Self, &@spec.ModelRunner, &@spec.KvCache, &@spec.Sampler, processors? : Array[&@spec.LogitsProcessor]) -> Array[(Int32, Int32)] raise @spec.Refused
+pub fn BatchScheduler::waiting_count(Self) -> Int32
+
+pub struct SeqEntry {
+  seq_id : Int32
+  prompt_tokens : Array[Int32]
+  generated : Array[Int32]
+  max_tokens : Int32
+  eos_token : Int32
+  mut prefill_done : Bool
+  mut finished : Bool
+  mut stop_reason : @spec.StopReason?
+}
+pub fn SeqEntry::is_finished(Self) -> Bool
+pub fn SeqEntry::stop_reason(Self) -> @spec.StopReason?
+pub fn SeqEntry::tokens(Self) -> Array[Int32]
+
+pub struct SpeculativeDecoder {
+  gamma : Int32
+  rng : @chacha.ChaCha12
+}
+pub fn SpeculativeDecoder::new(gamma? : Int32, seed? : UInt64) -> Self raise @spec.Refused
+pub fn SpeculativeDecoder::step(Self, &@spec.ModelRunner, &@spec.KvCache, &@spec.ModelRunner, &@spec.KvCache, Int32, Int32, Int32, temperature? : Float) -> (Array[Int32], Int32) raise @spec.Refused
+
+// Type aliases
+
+// Traits

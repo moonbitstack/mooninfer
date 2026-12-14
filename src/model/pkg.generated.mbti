@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooninfer/model"
+
+import {
+  "moonbitstack/moonggml/backend",
+  "moonbitstack/mooninfer/spec",
+  "moonbitstack/mooninfer/weights",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct TransformerRunner {
+  weights : @weights.Weights
+  backends : Array[&@backend.Backend]
+}
+pub fn TransformerRunner::from_kind(@weights.Weights, @spec.BackendKind) -> Self
+pub fn TransformerRunner::new(@weights.Weights, backends? : Array[&@backend.Backend]) -> Self
+pub impl @spec.ModelRunner for TransformerRunner
+
+// Type aliases
+
+// Traits

@@ -1,8 +1,5 @@
 name: Release
 
-# A version tag publishes this module to mooncakes under the moonbitstack account. Publishing is
-# opt-in: the publish job runs only while the organization (or repository) variable
-# MOONCAKES_PUBLISH is 'true', so a tag with the switch off only runs the tests.
 on:
   push:
     tags: ["v*"]
@@ -18,16 +15,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-
       - name: install moonbit
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
-
       - name: test
         run: |
           moon update
-          moon check --target all
+          moon check --target all --deny-warn
           moon test --target all
 
   publish:
@@ -39,12 +34,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-
       - name: install moonbit
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
-
       - name: check tag and namespace
         run: |
           version="$(sed -n 's/^version = "\(.*\)"/\1/p' moon.mod)"
@@ -52,7 +45,6 @@ jobs:
           if [ "$GITHUB_REF_TYPE" = tag ] && [ "${GITHUB_REF_NAME##*v}" != "$version" ]; then
             echo "::error::tag $GITHUB_REF_NAME does not match moon.mod version $version"; exit 1
           fi
-
       - name: publish
         env:
           CREDENTIALS: ${{ secrets.MOONCAKES_CREDENTIALS }}
@@ -62,17 +54,38 @@ jobs:
           printf '%s' "$CREDENTIALS" > ~/.moon/credentials.json
           moon update
           moon publish
-
-      # Tell the organisation site a new version exists, so the catalogue it
-      # publishes stops needing an edit per release. Without the token the step
-      # says so and the site's half-monthly run picks the version up instead.
       - name: tell the site
         env:
           TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
         run: |
-          if [ -z "$TOKEN" ]; then echo "no SITE_DISPATCH_TOKEN — the site will catch up on its own"; exit 0; fi
+          if [ -z "$TOKEN" ]; then echo "no SITE_DISPATCH_TOKEN"; exit 0; fi
           curl -fsS -X POST \
             -H "Authorization: Bearer $TOKEN" \
             -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/moonbitstack/moonbitstack.github.io/dispatches \
             -d '{"event_type":"released"}'
+
+  skills:
+    needs: publish
+    runs-on: ubuntu-26.04
+    environment: mooncakes
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: install moonbit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: publish skills
+        env:
+          CREDENTIALS: ${{ secrets.MOONCAKES_CREDENTIALS }}
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' moon.mod)"
+          trap 'rm -f ~/.moon/credentials.json' EXIT
+          printf '%s' "$CREDENTIALS" > ~/.moon/credentials.json
+          moon update
+          for dir in docs/skills/*/; do
+            [ -f "$dir/SKILL.md" ] || continue
+            moonx moonbit-community/skills --moon-home "$HOME/.moon" publish "$dir" --version "$version"
+          done

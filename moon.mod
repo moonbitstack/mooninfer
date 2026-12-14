@@ -1,6 +1,6 @@
 name = "moonbitstack/mooninfer"
 
-version = "0.1.0"
+version = "0.0.1"
 
 readme = "README.md"
 
@@ -12,20 +12,32 @@ keywords = [
   "inference",
   "inference-engine",
   "llm",
-  "model-serving",
-  "serving",
-  "server",
   "kv-cache",
   "sampling",
+  "speculative-decoding",
+  "constrained-decoding",
   "transformer",
   "text-generation",
   "gguf",
+  "safetensors",
   "llama",
+  "qwen",
   "ai",
-  "model",
   "moonbit",
 ]
 
-description = "Model inference for MoonBit: weights, KV cache, sampling and serving."
+description = "Zero-training-dependency inference engine for MoonBit: GGUF/Safetensors weights, paged KV cache, constrained sampling, speculative decoding and multi-backend execution."
+
+import {
+  "moonbitstack/mooncli@0.0.1",
+  "moonbitstack/moonggml@0.1.1",
+  "moonbitstack/moongguf@0.1.3",
+  "moonbitstack/moonpsec@0.1.0",
+  "moonbitstack/moonrand@0.2.2",
+  "moonbitstack/moonschema@0.3.2",
+  "moonbitstack/moonsft@0.0.2",
+  "moonbitstack/moontoken@0.3.2",
+  "moonbitstack/moonwnpu@0.0.1",
+}
 
 source = "src"
