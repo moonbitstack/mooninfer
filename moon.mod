@@ -1,6 +1,6 @@
 name = "moonbitstack/mooninfer"
 
-version = "0.0.1"
+version = "0.0.2"
 
 readme = "README.md"
 
@@ -38,6 +38,7 @@ import {
   "moonbitstack/moonsft@0.0.2",
   "moonbitstack/moontoken@0.3.2",
   "moonbitstack/moonwnpu@0.0.1",
+  "moonbitstack/moonjson@0.5.3",
 }
 
 source = "src"

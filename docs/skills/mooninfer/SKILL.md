@@ -20,7 +20,7 @@ test "skill constrained schema" {
   let vocab = ["{", "\"ok\"", ":", "true", "}"]
   let raw =
     #|{"type":"object","required":["ok"],"properties":{"ok":{"type":"boolean"}}}
-  let schema = @moonschema.Schema::new(@json.parse(raw[:]))
+  let schema = @moonschema.Schema::new(@moonjson.loads(raw[:], @moonjson.strict))
   let proc = @mooninfer.JsonSchemaProcessor::new(schema, vocab)
   let logits = Array::make(5, Float::from_int(1))
   @mooninfer.LogitsProcessor::process(proc, logits, [][:])

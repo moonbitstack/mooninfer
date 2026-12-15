@@ -390,7 +390,11 @@ pub impl @spec.GrammarMask for JsonSchemaProcessor with fn mask_logits(
     let cand = self.grammar.prefix + self.grammar.vocab[tid]
     let (ok, done) = prefix_valid(self.grammar.parser, cand)
     let schema_ok = if ok && done {
-      let parsed : @json.Json? = Some(@json.parse(cand[:])) catch { _ => None }
+      let parsed : @json.Json? = Some(
+        @moonjson.loads(cand[:], @moonjson.strict),
+      ) catch {
+        _ => None
+      }
       match parsed {
         Some(doc) => self.schema.valid(doc)
         None => false
@@ -423,7 +427,9 @@ pub impl @spec.GrammarMask for JsonSchemaProcessor with fn advance(
 ) {
   @spec.GrammarMask::advance(self.grammar, token_id, piece)
   if @spec.GrammarMask::is_complete(self.grammar) {
-    let parsed : @json.Json? = Some(@json.parse(self.grammar.prefix[:])) catch {
+    let parsed : @json.Json? = Some(
+      @moonjson.loads(self.grammar.prefix[:], @moonjson.strict),
+    ) catch {
       _ => None
     }
     match parsed {

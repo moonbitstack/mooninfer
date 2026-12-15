@@ -1,5 +1,6 @@
 import {
   "moonbitlang/core/json",
+  "moonbitstack/moonjson",
   "moonbitlang/core/math",
   "moonbitstack/mooninfer/spec",
   "moonbitstack/moonpsec",
