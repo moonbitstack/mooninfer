@@ -28,7 +28,9 @@ fn main {
 
     let schema_json =
       #|{"type":"object","required":["ok"],"properties":{"ok":{"type":"boolean"}}}
-    let schema = @moonschema.Schema::new(@json.parse(schema_json[:]))
+    let schema = @moonschema.Schema::new(
+      @moonjson.loads(schema_json[:], @moonjson.strict),
+    )
     let jp = @mooninfer.JsonSchemaProcessor::new(schema, vocab)
     let logits = Array::make(16, Float::from_int(0))
     logits[3] = 10.0 // "{"

@@ -447,7 +447,9 @@ pub impl @spec.GrammarMask for JsonSchemaProcessor with fn is_complete(self) {
   if !@spec.GrammarMask::is_complete(self.grammar) {
     return false
   }
-  let parsed : @json.Json? = Some(@json.parse(self.grammar.prefix[:])) catch {
+  let parsed : @json.Json? = Some(
+    @moonjson.loads(self.grammar.prefix[:], @moonjson.strict),
+  ) catch {
     _ => None
   }
   match parsed {

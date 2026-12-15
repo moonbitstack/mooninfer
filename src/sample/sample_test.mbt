@@ -26,7 +26,9 @@ test "json schema constrained decoding" {
   let vocab = ["{", "\"ok\"", ":", "true", "false", "}", "bad"]
   let schema_json =
     #|{"type":"object","required":["ok"],"properties":{"ok":{"type":"boolean"}}}
-  let schema = @moonschema.Schema::new(@json.parse(schema_json[:]))
+  let schema = @moonschema.Schema::new(
+    @moonjson.loads(schema_json[:], @moonjson.strict),
+  )
   let jp = @sample.JsonSchemaProcessor::new(schema, vocab)
 
   let logits = Array::make(vocab.length(), Float::from_int(1))
