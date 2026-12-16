@@ -1,6 +1,6 @@
 name = "moonbitstack/mooninfer"
 
-version = "0.1.0"
+version = "0.1.1"
 
 readme = "README.md"
 
@@ -30,14 +30,14 @@ description = "Zero-training-dependency inference engine for MoonBit: GGUF/Safet
 
 import {
   "moonbitstack/mooncli@0.1.0",
-  "moonbitstack/moonggml@0.1.1",
-  "moonbitstack/moongguf@0.1.3",
+  "moonbitstack/moonggml@0.1.2",
+  "moonbitstack/moongguf@0.1.4",
   "moonbitstack/moonpsec@0.3.0",
   "moonbitstack/moonrand@0.2.3",
-  "moonbitstack/moonschema@0.3.2",
+  "moonbitstack/moonschema@0.3.3",
   "moonbitstack/moonsft@0.1.0",
-  "moonbitstack/moontoken@0.3.2",
-  "moonbitstack/moonwnpu@0.1.0",
+  "moonbitstack/moontoken@0.3.3",
+  "moonbitstack/moonwnpu@0.1.1",
   "moonbitstack/moonjson@0.5.3",
 }
 
