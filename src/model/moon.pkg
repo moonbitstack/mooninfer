@@ -4,13 +4,33 @@ import {
   "moonbitstack/moonggml/graph",
   "moonbitstack/moonggml/sched",
   "moonbitstack/moonggml/tensor",
+  "moonbitstack/moonggml/wgpu" @ggml_wgpu,
   "moonbitstack/mooninfer/spec",
   "moonbitstack/mooninfer/weights",
+  "moonbitstack/moonwgpu",
   "moonbitstack/moonwnpu",
   "moonbitstack/moonwnpu/backend" @wnpu_backend,
+}
+
+#cfg(target = "native")
+import {
+  "moonbitstack/moonwgpu/hal/vulkan",
 }
 
 import {
   "moonbitstack/mooninfer/kv",
   "moonbitstack/moonsft",
 } for "test"
+
+#cfg(target = "native")
+import {
+  "moonbitlang/core/env",
+} for "test"
+
+options(
+  targets: {
+    "wgpu_device.native.mbt": [ "native" ],
+    "wgpu_device.other.mbt": [ "js", "wasm", "wasm-gc" ],
+    "e2e_vulkan_test.mbt": [ "native" ],
+  },
+)

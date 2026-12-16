@@ -1,6 +1,6 @@
 name = "moonbitstack/mooninfer"
 
-version = "0.1.1"
+version = "0.2.0"
 
 readme = "README.md"
 
@@ -32,13 +32,15 @@ import {
   "moonbitstack/mooncli@0.1.0",
   "moonbitstack/moonggml@0.1.2",
   "moonbitstack/moongguf@0.1.4",
-  "moonbitstack/moonpsec@0.3.0",
+  "moonbitstack/moonpsec@0.3.1",
   "moonbitstack/moonrand@0.2.3",
   "moonbitstack/moonschema@0.3.3",
   "moonbitstack/moonsft@0.1.0",
   "moonbitstack/moontoken@0.3.3",
-  "moonbitstack/moonwnpu@0.1.1",
-  "moonbitstack/moonjson@0.5.3",
+  "moonbitstack/moonwgpu@0.1.5",
+  "moonbitstack/moonwnpu@0.1.2",
+  "moonbitstack/moonjson@0.5.4",
+  "moonbitstack/moonknob@0.3.1",
 }
 
 source = "src"

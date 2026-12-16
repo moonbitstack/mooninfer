@@ -3,8 +3,10 @@ package "moonbitstack/mooninfer/model"
 
 import {
   "moonbitstack/moonggml/backend",
+  "moonbitstack/moonggml/sched",
   "moonbitstack/mooninfer/spec",
   "moonbitstack/mooninfer/weights",
+  "moonbitstack/moonwgpu",
 }
 
 // Values
@@ -15,8 +17,10 @@ import {
 pub struct TransformerRunner {
   weights : @weights.Weights
   backends : Array[&@backend.Backend]
+  sched : @sched.Sched
 }
 pub fn TransformerRunner::from_kind(@weights.Weights, @spec.BackendKind) -> Self
+pub fn TransformerRunner::from_wgpu_device(@weights.Weights, @moonwgpu.Device, adapter_name? : String) -> Self
 pub fn TransformerRunner::new(@weights.Weights, backends? : Array[&@backend.Backend]) -> Self
 pub impl @spec.ModelRunner for TransformerRunner
 

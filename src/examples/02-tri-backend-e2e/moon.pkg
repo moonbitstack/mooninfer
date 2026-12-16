@@ -1,0 +1,8 @@
+import {
+  "moonbitstack/mooninfer/kv",
+  "moonbitstack/mooninfer/model",
+  "moonbitstack/mooninfer/spec",
+  "moonbitstack/mooninfer/weights",
+}
+
+pkgtype(kind: "executable")

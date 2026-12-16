@@ -2,6 +2,19 @@
 pub struct TransformerRunner {
   weights : @weights.Weights
   backends : Array[&@backend.Backend]
+  sched : @sched.Sched
+}
+
+///|
+fn make_sched(backends : Array[&@backend.Backend]) -> @sched.Sched {
+  let effective : Array[&@backend.Backend] = if backends.length() == 0 {
+    [@cpu.Cpu::new()]
+  } else {
+    backends
+  }
+  @sched.Sched::fresh(backends=effective) catch {
+    err => abort("sched init failed: \{err}")
+  }
 }
 
 ///|
@@ -9,7 +22,20 @@ pub fn TransformerRunner::new(
   weights : @weights.Weights,
   backends~ : Array[&@backend.Backend] = [@cpu.Cpu::new()],
 ) -> TransformerRunner {
-  { weights, backends, }
+  { weights, backends, sched: make_sched(backends), }
+}
+
+///|
+pub fn TransformerRunner::from_wgpu_device(
+  weights : @weights.Weights,
+  device : @moonwgpu.Device,
+  adapter_name~ : String = "wgpu",
+) -> TransformerRunner {
+  let backends : Array[&@backend.Backend] = [
+    @ggml_wgpu.Wgpu::new(device, adapter_name~),
+    @cpu.Cpu::new(),
+  ]
+  { weights, backends, sched: make_sched(backends), }
 }
 
 ///|
@@ -24,13 +50,15 @@ pub fn TransformerRunner::from_kind(
         @wnpu_backend.WnpuBackend::new(@moonwnpu.Context::reference()),
         @cpu.Cpu::new(),
       ]
-    Wgpu | Auto =>
+    Wgpu => [default_wgpu_backend(), @cpu.Cpu::new()]
+    Auto =>
       [
+        default_wgpu_backend(),
         @wnpu_backend.WnpuBackend::new(@moonwnpu.Context::reference()),
         @cpu.Cpu::new(),
       ]
   }
-  { weights, backends, }
+  { weights, backends, sched: make_sched(backends), }
 }
 
 ///|
@@ -49,13 +77,10 @@ fn f32_from_bytes(bytes : Bytes) -> Array[Float] {
 
 ///|
 fn run_graph_read(
-  backends : Array[&@backend.Backend],
+  sched : @sched.Sched,
   graph : @graph.Graph,
   target : @tensor.Tensor,
 ) -> Array[Float] raise @spec.Refused {
-  let sched = @sched.Sched::fresh(backends~) catch {
-    err => raise @spec.BackendFailed("sched init failed: \{err}")
-  }
   sched.compute(graph~) catch {
     err => raise @spec.BackendFailed("sched compute failed: \{err}")
   }
@@ -109,7 +134,7 @@ fn ggml_rope_cfg(cfg : @spec.ModelConfig) -> @graph.Rope {
 
 ///|
 fn run_rmsnorm_scaled(
-  backends : Array[&@backend.Backend],
+  sched : @sched.Sched,
   x : @tensor.Tensor,
   w : @tensor.Tensor,
   eps : Float,
@@ -128,7 +153,7 @@ fn run_rmsnorm_scaled(
     err => raise @spec.ShapeMismatch("\{err}")
   }
   let out = ctx.output(scaled)
-  let vals = run_graph_read(backends, ctx.graph(), out)
+  let vals = run_graph_read(sched, ctx.graph(), out)
   @tensor.Tensor::from_f32(ne=x.ne(), data=vals) catch {
     err => raise @spec.ShapeMismatch("\{err}")
   }
@@ -136,7 +161,7 @@ fn run_rmsnorm_scaled(
 
 ///|
 fn run_linear(
-  backends : Array[&@backend.Backend],
+  sched : @sched.Sched,
   w : @tensor.Tensor,
   x : @tensor.Tensor,
   bias : @tensor.Tensor?,
@@ -159,7 +184,7 @@ fn run_linear(
     None => ()
   }
   let out = ctx.output(y)
-  let vals = run_graph_read(backends, ctx.graph(), out)
+  let vals = run_graph_read(sched, ctx.graph(), out)
   @tensor.Tensor::from_f32(ne=[w.dim(1), n_tok], data=vals) catch {
     err => raise @spec.ShapeMismatch("\{err}")
   }
@@ -167,7 +192,7 @@ fn run_linear(
 
 ///|
 fn apply_qk_norm_and_rope(
-  backends : Array[&@backend.Backend],
+  sched : @sched.Sched,
   x : @tensor.Tensor,
   n_heads : Int32,
   head_dim : Int32,
@@ -186,7 +211,7 @@ fn apply_qk_norm_and_rope(
       ) catch {
         err => raise @spec.ShapeMismatch("\{err}")
       }
-      let r = run_rmsnorm_scaled(backends, x_heads, w, eps, n_heads * n_tok)
+      let r = run_rmsnorm_scaled(sched, x_heads, w, eps, n_heads * n_tok)
       r.to_f32() catch {
         err => raise @spec.ShapeMismatch("\{err}")
       }
@@ -215,12 +240,12 @@ fn apply_qk_norm_and_rope(
     err => raise @spec.ShapeMismatch("\{err}")
   }
   let out = ctx.output(roped)
-  run_graph_read(backends, ctx.graph(), out)
+  run_graph_read(sched, ctx.graph(), out)
 }
 
 ///|
 fn run_gqa_attention(
-  backends : Array[&@backend.Backend],
+  sched : @sched.Sched,
   q_vals : Array[Float],
   k_full : Array[Float],
   v_full : Array[Float],
@@ -308,7 +333,7 @@ fn run_gqa_attention(
       err => raise @spec.ShapeMismatch("\{err}")
     }
     let out = ctx.output(head_out)
-    let head_vals = run_graph_read(backends, ctx.graph(), out)
+    let head_vals = run_graph_read(sched, ctx.graph(), out)
     for t = 0; t < n_tok; t = t + 1 {
       let dst_off = (t * nh + h) * hd
       let src_off = t * hd
@@ -325,7 +350,7 @@ fn run_gqa_attention(
 
 ///|
 fn run_add(
-  backends : Array[&@backend.Backend],
+  sched : @sched.Sched,
   a : @tensor.Tensor,
   b : @tensor.Tensor,
 ) -> @tensor.Tensor raise @spec.Refused {
@@ -336,7 +361,7 @@ fn run_add(
     err => raise @spec.ShapeMismatch("\{err}")
   }
   let out = ctx.output(sum)
-  let vals = run_graph_read(backends, ctx.graph(), out)
+  let vals = run_graph_read(sched, ctx.graph(), out)
   @tensor.Tensor::from_f32(ne=a.ne(), data=vals) catch {
     err => raise @spec.ShapeMismatch("\{err}")
   }
@@ -344,7 +369,7 @@ fn run_add(
 
 ///|
 fn run_swiglu(
-  backends : Array[&@backend.Backend],
+  sched : @sched.Sched,
   gate : @tensor.Tensor,
   up : @tensor.Tensor,
 ) -> @tensor.Tensor raise @spec.Refused {
@@ -357,7 +382,7 @@ fn run_swiglu(
     err => raise @spec.ShapeMismatch("\{err}")
   }
   let out = ctx.output(act)
-  let vals = run_graph_read(backends, ctx.graph(), out)
+  let vals = run_graph_read(sched, ctx.graph(), out)
   @tensor.Tensor::from_f32(ne=gate.ne(), data=vals) catch {
     err => raise @spec.ShapeMismatch("\{err}")
   }
@@ -399,7 +424,7 @@ pub impl @spec.ModelRunner for TransformerRunner with fn forward(
     err => raise @spec.ShapeMismatch("\{err}")
   }
   let x0_out = emb_ctx.output(x0_g)
-  let x0_vals = run_graph_read(self.backends, emb_ctx.graph(), x0_out)
+  let x0_vals = run_graph_read(self.sched, emb_ctx.graph(), x0_out)
   let mut x = @tensor.Tensor::from_f32(
     ne=[cfg.hidden_size, n_tok],
     data=x0_vals,
@@ -413,7 +438,7 @@ pub impl @spec.ModelRunner for TransformerRunner with fn forward(
   for l = 0; l < cfg.num_layers; l = l + 1 {
     let attn_norm_w = self.weights.require("blk.\{l}.attn_norm.weight")
     let normed = run_rmsnorm_scaled(
-      self.backends,
+      self.sched,
       x,
       attn_norm_w,
       cfg.rms_norm_eps,
@@ -428,9 +453,9 @@ pub impl @spec.ModelRunner for TransformerRunner with fn forward(
     let bk = self.weights.get("blk.\{l}.attn_k.bias")
     let bv = self.weights.get("blk.\{l}.attn_v.bias")
 
-    let q_proj = run_linear(self.backends, wq, normed, bq, n_tok)
-    let k_proj = run_linear(self.backends, wk, normed, bk, n_tok)
-    let v_proj = run_linear(self.backends, wv, normed, bv, n_tok)
+    let q_proj = run_linear(self.sched, wq, normed, bq, n_tok)
+    let k_proj = run_linear(self.sched, wk, normed, bk, n_tok)
+    let v_proj = run_linear(self.sched, wv, normed, bv, n_tok)
 
     let q_norm_w = if cfg.qk_norm {
       self.weights.get("blk.\{l}.attn_q_norm.weight")
@@ -444,7 +469,7 @@ pub impl @spec.ModelRunner for TransformerRunner with fn forward(
     }
 
     let q_roped = apply_qk_norm_and_rope(
-      self.backends,
+      self.sched,
       q_proj,
       cfg.num_heads,
       cfg.head_dim,
@@ -455,7 +480,7 @@ pub impl @spec.ModelRunner for TransformerRunner with fn forward(
       rope_cfg,
     )
     let k_roped = apply_qk_norm_and_rope(
-      self.backends,
+      self.sched,
       k_proj,
       cfg.num_kv_heads,
       cfg.head_dim,
@@ -474,7 +499,7 @@ pub impl @spec.ModelRunner for TransformerRunner with fn forward(
     let v_full = @spec.KvCache::read_v(kv, seq_id, l, total_len)
 
     let attn = run_gqa_attention(
-      self.backends,
+      self.sched,
       q_roped,
       k_full,
       v_full,
@@ -483,12 +508,12 @@ pub impl @spec.ModelRunner for TransformerRunner with fn forward(
       start_pos,
       total_len,
     )
-    let attn_out = run_linear(self.backends, wo, attn, None, n_tok)
-    x = run_add(self.backends, x, attn_out)
+    let attn_out = run_linear(self.sched, wo, attn, None, n_tok)
+    x = run_add(self.sched, x, attn_out)
 
     let ffn_norm_w = self.weights.require("blk.\{l}.ffn_norm.weight")
     let ffn_in = run_rmsnorm_scaled(
-      self.backends,
+      self.sched,
       x,
       ffn_norm_w,
       cfg.rms_norm_eps,
@@ -497,16 +522,16 @@ pub impl @spec.ModelRunner for TransformerRunner with fn forward(
     let w_gate = self.weights.require("blk.\{l}.ffn_gate.weight")
     let w_up = self.weights.require("blk.\{l}.ffn_up.weight")
     let w_down = self.weights.require("blk.\{l}.ffn_down.weight")
-    let gate = run_linear(self.backends, w_gate, ffn_in, None, n_tok)
-    let up = run_linear(self.backends, w_up, ffn_in, None, n_tok)
-    let act = run_swiglu(self.backends, gate, up)
-    let down = run_linear(self.backends, w_down, act, None, n_tok)
-    x = run_add(self.backends, x, down)
+    let gate = run_linear(self.sched, w_gate, ffn_in, None, n_tok)
+    let up = run_linear(self.sched, w_up, ffn_in, None, n_tok)
+    let act = run_swiglu(self.sched, gate, up)
+    let down = run_linear(self.sched, w_down, act, None, n_tok)
+    x = run_add(self.sched, x, down)
   }
 
   let out_norm_w = self.weights.require("output_norm.weight")
   let final_x = run_rmsnorm_scaled(
-    self.backends,
+    self.sched,
     x,
     out_norm_w,
     cfg.rms_norm_eps,
@@ -516,7 +541,7 @@ pub impl @spec.ModelRunner for TransformerRunner with fn forward(
     Some(w) => w
     None => emb_w
   }
-  let all_logits = run_linear(self.backends, lm_head, final_x, None, n_tok)
+  let all_logits = run_linear(self.sched, lm_head, final_x, None, n_tok)
   let logits_flat = all_logits.to_f32() catch {
     err => raise @spec.ShapeMismatch("\{err}")
   }

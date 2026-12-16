@@ -103,7 +103,7 @@ jobs:
           persist-credentials: false
       - name: install system deps (z3 + vulkan lavapipe)
         run: |
-          sudo apt-get update && sudo apt-get install -y --no-install-recommends z3 libvulkan-dev mesa-vulkan-drivers vulkan-tools
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends z3 libvulkan-dev mesa-vulkan-drivers vulkan-tools python3-numpy
           vulkaninfo --summary
       - name: install moonbit
         run: |
@@ -113,4 +113,5 @@ jobs:
         run: |
           moon update
           moon prove src/laws
-          moon test --target native --deny-warn
+          MOONINFER_VULKAN_LIVE=1 moon test --target native --deny-warn
+          python3 scripts/verify_e2e_tokens.py

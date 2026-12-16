@@ -4,6 +4,7 @@ package "moonbitstack/mooninfer/spec"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moonggml/tensor",
+  "moonbitstack/moonknob",
 }
 
 // Values
@@ -73,6 +74,8 @@ pub(all) struct GenerateRequest {
   add_bos : Bool
 }
 pub fn GenerateRequest::new(prompt~ : String, max_tokens? : Int32, stop_sequences? : Array[String], add_bos? : Bool) -> Self
+#callsite(autofill(loc))
+pub fn GenerateRequest::resolve(config? : Self, prompt? : String, max_tokens? : Int32, stop_sequences? : Array[String], add_bos? : Bool, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct GenerateResult {

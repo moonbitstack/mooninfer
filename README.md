@@ -48,6 +48,10 @@ test "readme quick start" {
 
 - GGUF weight loading, RoPE/GQA/KV-cache, and sampling laws proved in `src/laws` (`moon prove src/laws`) and cross-checked with `scripts/verify_llama_ref.py`.
 
+## Conformance
+
+Quantized/float model forward passes are differentially verified against an independent NumPy reference (`scripts/verify_llama_ref.py`), 8-step autoregressive per-token decoding is checked across CPU, WebGPU, and WebNN (`scripts/verify_e2e_tokens.py`), and live Vulkan `lavapipe` compute execution is tested under `MOONINFER_VULKAN_LIVE=1` alongside `moon prove src/laws` in the parallel `conformance` CI job.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).

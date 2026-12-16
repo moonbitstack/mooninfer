@@ -217,6 +217,91 @@ pub fn GenerateRequest::new(
 }
 
 ///|
+/// Resolve a base `GenerateRequest` against flat overrides using `@moonknob` precedence.
+#callsite(autofill(loc))
+pub fn GenerateRequest::resolve(
+  config~ : GenerateRequest = GenerateRequest::new(prompt=""),
+  prompt? : String,
+  max_tokens? : Int32,
+  stop_sequences? : Array[String],
+  add_bos? : Bool,
+  wins~ : @moonknob.Wins = Extra,
+  clash~ : @moonknob.OnClash[GenerateRequest] = Ignore,
+  loc~ : SourceLoc,
+) -> GenerateRequest {
+  let names : Array[String] = []
+  let pick_s = fn(name : String, base_v : String, over : String?) -> String {
+    match over {
+      Some(v) => {
+        names.push(name)
+        match wins {
+          Extra => v
+          Base => base_v
+        }
+      }
+      None => base_v
+    }
+  }
+  let pick_i = fn(name : String, base_v : Int32, over : Int32?) -> Int32 {
+    match over {
+      Some(v) => {
+        names.push(name)
+        match wins {
+          Extra => v
+          Base => base_v
+        }
+      }
+      None => base_v
+    }
+  }
+  let pick_b = fn(name : String, base_v : Bool, over : Bool?) -> Bool {
+    match over {
+      Some(v) => {
+        names.push(name)
+        match wins {
+          Extra => v
+          Base => base_v
+        }
+      }
+      None => base_v
+    }
+  }
+  let pick_arr = fn(
+    name : String,
+    base_v : Array[String],
+    over : Array[String]?,
+  ) -> Array[String] {
+    match over {
+      Some(v) => {
+        names.push(name)
+        match wins {
+          Extra => v
+          Base => base_v
+        }
+      }
+      None => base_v
+    }
+  }
+  let merged : GenerateRequest = {
+    prompt: pick_s("prompt", config.prompt, prompt),
+    max_tokens: pick_i("max_tokens", config.max_tokens, max_tokens),
+    stop_sequences: pick_arr(
+      "stop_sequences",
+      config.stop_sequences,
+      stop_sequences,
+    ),
+    add_bos: pick_b("add_bos", config.add_bos, add_bos),
+  }
+  clash.settle(
+    config,
+    merged,
+    names,
+    "GenerateRequest::resolve: config and arguments",
+    loc~,
+  )
+}
+
+///|
 #derive(Eq, @debug.Debug)
 pub(all) struct TokenDelta {
   token_id : Int32
