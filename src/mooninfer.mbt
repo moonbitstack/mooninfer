@@ -156,7 +156,7 @@ pub fn Engine::from_runner(
   weights : @weights.Weights,
   runner : &@spec.ModelRunner,
   kv : &@spec.KvCache,
-  tokenizer~ : @moontoken.Tokenizer? = None,
+  tokenizer? : @moontoken.Tokenizer,
 ) -> Engine {
   { weights, runner, kv, tokenizer, next_seq_id: 1, }
 }

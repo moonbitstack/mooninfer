@@ -43,7 +43,7 @@ pub fn Engine::decode(Self, ArrayView[Int32]) -> String
 pub fn Engine::decode_token(Self, Int32) -> String
 pub fn Engine::encode(Self, StringView, add_bos? : Bool) -> Array[Int32]
 pub fn Engine::from_gguf(BytesView, backend? : @spec.BackendKind, block_size? : Int32, num_blocks? : Int32) -> Self raise @spec.Refused
-pub fn Engine::from_runner(@weights.Weights, &@spec.ModelRunner, &@spec.KvCache, tokenizer? : @moontoken.Tokenizer?) -> Self
+pub fn Engine::from_runner(@weights.Weights, &@spec.ModelRunner, &@spec.KvCache, tokenizer? : @moontoken.Tokenizer) -> Self
 pub fn Engine::from_safetensors(BytesView, @spec.ModelConfig, backend? : @spec.BackendKind, vocab? : Array[String], block_size? : Int32, num_blocks? : Int32) -> Self raise @spec.Refused
 pub fn Engine::generate(Self, @spec.GenerateRequest, sampling? : @sample.SamplingParams, processors? : Array[&@spec.LogitsProcessor], on_token? : (@spec.TokenDelta) -> Unit) -> @spec.GenerateResult raise @spec.Refused
 pub fn Engine::generate_tokens(Self, ArrayView[Int32], max_tokens? : Int32, sampling? : @sample.SamplingParams, processors? : Array[&@spec.LogitsProcessor], stop_sequences? : Array[String], on_token? : (@spec.TokenDelta) -> Unit) -> @spec.GenerateResult raise @spec.Refused

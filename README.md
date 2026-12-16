@@ -44,6 +44,10 @@ test "readme quick start" {
 | Qwen2 | NumPy F32 reference | `< 1e-4` | 100% |
 | Qwen3 | NumPy F32 reference | `< 1e-4` | 100% |
 
+## Conformance
+
+- GGUF weight loading, RoPE/GQA/KV-cache, and sampling laws proved in `src/laws` (`moon prove src/laws`) and cross-checked with `scripts/verify_llama_ref.py`.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).
