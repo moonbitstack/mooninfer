@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-mode="system" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mooninfer — Inference, set in type.</title>
+  <meta name="description" content="mooninfer is a zero-training-dependency inference engine for MoonBit: GGUF and Safetensors weights, paged and ring KV caches, continuous batching, speculative decoding, sampling and JSON Schema / CFG constrained decoding.">
+  <meta name="theme-color" content="#f2ebda">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cpath%20fill='%230e3a66'%20stroke='%23f3ddb0'%20stroke-width='1.4'%20d='M56%205C41%208%2027%2015%2018%2027C12%2035%209%2045%2010%2055C17%2050%2025%2046%2032%2040C43%2031%2051%2020%2056%205Z'/%3E%3Cpath%20fill='none'%20stroke='%23b68a45'%20stroke-width='3'%20stroke-linecap='round'%20d='M13%2053C26%2041%2040%2027%2052%2011'/%3E%3Cpath%20fill='%23b68a45'%20d='M8%2057C8%2052%2011%2049%2015%2048C15%2053%2013%2057%209%2059Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    (function () {
+      try {
+        var mode = sessionStorage.getItem("mooninfer.theme");
+        var zone = sessionStorage.getItem("mooninfer.tz") || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+        var hour = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", hourCycle: "h23" }).format(new Date()), 10);
+        var theme = mode === "light" || mode === "dark" ? mode : mode === "scheduled" ? (hour >= 7 && hour < 19 ? "light" : "dark") : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+        var lang = sessionStorage.getItem("mooninfer.lang");
+        if (lang !== "zh" && lang !== "en") {
+          var pref = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+          lang = /^zh/i.test(pref) ? "zh" : "en";
+        }
+        document.documentElement.setAttribute("data-lang", lang);
+        if (lang === "zh") document.documentElement.lang = "zh-CN";
+      } catch (error) {}
+    })();
+  </script>
+  <script src="assets/site.js" defer></script>
+  <script type="module" src="assets/demo.js"></script>
+</head>
+<body data-demo-app="home">
+  <header class="masthead">
+    <div class="imprint-strip">
+      <div class="wrap">
+        <span>Clarendon Series in Computing · Vol. I</span>
+        <span data-en="MoonBit · Folio 01" data-zh="MoonBit · 第 01 对开页">MoonBit · Folio 01</span>
+      </div>
+    </div>
+    <div class="wrap masthead-main">
+      <a class="imprint" href="index.html" aria-label="mooninfer home">
+        <img class="imprint-mark" src="assets/logo.svg" alt="" width="48" height="48">
+        <span class="imprint-word">moon<em>infer</em></span>
+        <span class="imprint-sub"><span data-en="Inference engine" data-zh="推理引擎">Inference engine</span><br><span data-en="MoonBit edition" data-zh="MoonBit 版">MoonBit edition</span></span>
+      </a>
+      <nav class="folio-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page"><span class="nav-index">01</span><span data-en="Overview" data-zh="总览">Overview</span></a>
+        <a href="guide.html"><span class="nav-index">02</span><span data-en="Guide" data-zh="指南">Guide</span></a>
+        <a href="api.html"><span class="nav-index">03</span><span data-en="API" data-zh="接口">API</span></a>
+        <a href="showcase.html"><span class="nav-index">04</span><span data-en="Workbench" data-zh="工作台">Workbench</span></a>
+      </nav>
+      <div class="masthead-tools">
+        <button class="tool-btn lang-toggle" type="button" data-lang-toggle aria-label="Read this page in Chinese">ZH</button>
+        <button class="impression-trigger" type="button" data-theme-switch aria-expanded="false" aria-controls="impression-panel" title="Edition and daylight timezone">
+          <span class="swatch" aria-hidden="true"></span>
+          <span><span class="impression-word" data-en="Edition" data-zh="版式">Edition</span> · <span data-theme-label>System</span></span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <a class="tool-btn" href="https://github.com/moonbitstack/mooninfer" target="_blank" rel="noopener" aria-label="GitHub repository">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+    <span class="reading-rule" data-read-progress aria-hidden="true"></span>
+    <div class="impression-panel" id="impression-panel" data-theme-panel hidden>
+      <h2 data-en="Paper &amp; hour" data-zh="纸面与时辰">Paper &amp; hour</h2>
+      <p class="panel-lead" data-en="Follow the system, pin a surface, or let the page turn with daylight hours in an IANA timezone." data-zh="跟随系统、固定纸面，或按指定 IANA 时区的白昼与夜间自动切换。">Follow the system, pin a surface, or let the page turn with daylight hours in an IANA timezone.</p>
+      <div class="impression-group">
+        <span class="impression-label" data-en="Surface" data-zh="纸面">Surface</span>
+        <div class="impression-grid" role="group" aria-label="Theme">
+          <button class="impression-option" type="button" data-theme-option="system" data-en="System" data-zh="系统">System</button>
+          <button class="impression-option" type="button" data-theme-option="light" data-en="Light" data-zh="浅色">Light</button>
+          <button class="impression-option" type="button" data-theme-option="dark" data-en="Dark" data-zh="深色">Dark</button>
+          <button class="impression-option" type="button" data-theme-option="scheduled" data-en="Scheduled" data-zh="定时">Scheduled</button>
+        </div>
+      </div>
+      <div class="impression-group">
+        <label class="impression-label" for="tz-input" data-en="Daylight timezone · IANA" data-zh="昼夜时区 · IANA">Daylight timezone · IANA</label>
+        <form class="tz-form" data-tz-form>
+          <input id="tz-input" data-tz-input type="text" value="UTC" spellcheck="false" autocomplete="off" placeholder="Europe/London">
+          <button type="submit" data-en="Set" data-zh="设定">Set</button>
+        </form>
+        <div class="tz-presets">
+          <button type="button" data-tz-preset="UTC">UTC</button>
+          <button type="button" data-tz-preset="Europe/London">Europe/London</button>
+          <button type="button" data-tz-preset="America/New_York">America/New_York</button>
+          <button type="button" data-tz-preset="Asia/Shanghai">Asia/Shanghai</button>
+          <button type="button" data-tz-preset="Asia/Tokyo">Asia/Tokyo</button>
+        </div>
+        <p class="tz-status" data-tz-status aria-live="polite"></p>
+        <p class="impression-clock" data-theme-clock></p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="frontispiece">
+      <div class="wrap frontispiece-grid">
+        <div class="entry">
+          <div class="entry-meta">
+            <span>Entry 01</span>
+            <span>moonbitstack/mooninfer</span>
+            <span><span data-en="Inference ·" data-zh="推理 ·">Inference ·</span> v<!-- version -->0.2.0<!-- /version --></span>
+          </div>
+          <h1 class="entry-head">moon<em>infer</em></h1>
+          <div class="entry-pron">
+            <span><strong>moon·infer</strong></span>
+            <span data-en="noun &amp; engine" data-zh="名词 · 推理引擎">noun &amp; engine</span>
+            <span data-en="MoonBit, four targets" data-zh="MoonBit · 四目标">MoonBit, four targets</span>
+          </div>
+          <p class="entry-definition" data-en="A zero-training-dependency inference engine for MoonBit. It reads GGUF and Safetensors weights, plans paged or sliding-ring KV caches, decodes under JSON Schema and CFG grammars, and serves batched or speculative token streams across CPU, WebGPU and WebNN — with no training framework underneath." data-zh="面向 MoonBit 的零训练依赖轻量推理引擎。它读取 GGUF 与 Safetensors 权重，规划分页或滑动环形 KV 缓存，在 JSON Schema 与 CFG 文法约束下解码，并在 CPU、WebGPU 与 WebNN 上输出连续批处理或投机解码的 token 流——底下不依赖训练框架。">A zero-training-dependency inference engine for MoonBit. It reads GGUF and Safetensors weights, plans paged or sliding-ring KV caches, decodes under JSON Schema and CFG grammars, and serves batched or speculative token streams across CPU, WebGPU and WebNN — with no training framework underneath.</p>
+          <div class="entry-actions">
+            <a class="btn btn-primary" href="showcase.html"><span data-en="Open the working folio" data-zh="打开交互工作台">Open the working folio</span><span class="arrow" aria-hidden="true"></span></a>
+            <a class="btn btn-quiet" href="guide.html"><span data-en="Read the field guide" data-zh="阅读实践指南">Read the field guide</span></a>
+          </div>
+          <dl class="entry-facts">
+            <div class="fact">
+              <dt data-en="Edition" data-zh="版本">Edition</dt>
+              <dd>v<!-- version -->0.2.0<!-- /version --></dd>
+            </div>
+            <div class="fact">
+              <dt data-en="Packages" data-zh="公开包">Packages</dt>
+              <dd><!-- packages -->9<!-- /packages --></dd>
+            </div>
+            <div class="fact">
+              <dt data-en="Documented entries" data-zh="接口条目">Documented entries</dt>
+              <dd><!-- items -->147<!-- /items --></dd>
+            </div>
+            <div class="fact">
+              <dt data-en="Build targets" data-zh="构建目标">Build targets</dt>
+              <dd><!-- targets -->4<!-- /targets --></dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="specimen" aria-labelledby="specimen-title">
+          <div class="specimen-head">
+            <span class="specimen-kicker">Live specimen · No. 01</span>
+            <span class="specimen-status" data-engine-status>Loading compiled engine…</span>
+          </div>
+          <h2 id="specimen-title" data-en="Sampling distribution" data-zh="采样分布">Sampling distribution</h2>
+          <p class="specimen-note" data-en="Drag the temperature, Top-K and Top-P controls. Each bar is computed in MoonBit by the compiled StandardSampler across 1024 fixed seeds." data-zh="拖动温度、Top-K 与 Top-P。每根柱线都由 MoonBit 编译出的 StandardSampler 在 1024 个固定种子下真实计算。">Drag the temperature, Top-K and Top-P controls. Each bar is computed in MoonBit by the compiled StandardSampler across 1024 fixed seeds.</p>
+          <div class="specimen-stage" data-home-sampling>
+            <div class="demo-loading">Loading compiled specimen…</div>
+          </div>
+          <div class="specimen-foot">
+            <span>demo_sampling() · src/examples/browser</span>
+            <a href="showcase.html"><span data-en="Open the full workbench" data-zh="进入完整工作台">Open the full workbench</span> →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-en="Synopsis" data-zh="提要">Synopsis</span>
+            <h2><span data-en="Six senses of " data-zh="infer 的六层">Six senses of </span><em data-en="infer." data-zh="含义。">infer.</em></h2>
+          </div>
+          <p data-en="One small engine assembled from orthogonal packages: weights, KV state, logits, grammar, batch scheduling and a unified transformer runner. Import only the part you need; replace any contract with your own." data-zh="一个由正交包拼成的小型引擎：权重、KV 状态、logits、文法、批调度与统一 Transformer 执行器。只引入所需部分，也可以用自己的实现替换任一契约。">One small engine assembled from orthogonal packages: weights, KV state, logits, grammar, batch scheduling and a unified transformer runner. Import only the part you need; replace any contract with your own.</p>
+        </div>
+        <div class="senses">
+          <article class="sense">
+            <span class="sense-no">01</span>
+            <div>
+              <span class="term">@mooninfer/weights</span>
+              <h3><span data-en="Weights, " data-zh="权重，">Weights, </span><em data-en="opened." data-zh="直接打开。">opened.</em></h3>
+              <p data-en="Load GGUF and Safetensors containers through zero-copy moonggml tensors. A deterministic synthetic GGUF builder provides a reproducible miniature model for tests and browser specimens." data-zh="通过零拷贝 moonggml 张量读取 GGUF 与 Safetensors 容器。确定性的合成 GGUF 构造器为测试与浏览器样本提供可复现的微缩模型。">Load GGUF and Safetensors containers through zero-copy moonggml tensors. A deterministic synthetic GGUF builder provides a reproducible miniature model for tests and browser specimens.</p>
+            </div>
+          </article>
+          <article class="sense">
+            <span class="sense-no">02</span>
+            <div>
+              <span class="term">@mooninfer/kv</span>
+              <h3><span data-en="Memory with " data-zh="会分叉的记忆，">Memory with </span><em data-en="branches." data-zh="也会滑动。">branches.</em></h3>
+              <p data-en="PagedKvCache shares prefix blocks copy-on-write through fork_sequence, releasing blocks back to a physical pool. RingKvCache keeps a fixed sliding window for bounded-memory streaming." data-zh="PagedKvCache 通过 fork_sequence 写时复制共享前缀块，并适时把块归还物理池；RingKvCache 用固定滑动窗口支撑有界内存的流式推理。">PagedKvCache shares prefix blocks copy-on-write through fork_sequence, releasing blocks back to a physical pool. RingKvCache keeps a fixed sliding window for bounded-memory streaming.</p>
+            </div>
+          </article>
+          <article class="sense">
+            <span class="sense-no">03</span>
+            <div>
+              <span class="term">@mooninfer/sample</span>
+              <h3><span data-en="Logits, " data-zh="logits，">Logits, </span><em data-en="tempered." data-zh="经温度调制。">tempered.</em></h3>
+              <p data-en="StandardSampler covers greedy argmax, temperature, Top-K, Top-P, Min-P and repeat penalty with a seeded generator. softmax_inplace and argmax are exposed separately for custom samplers." data-zh="StandardSampler 覆盖贪心、温度、Top-K、Top-P、Min-P 与重复惩罚，并使用带种子的随机源；softmax_inplace 与 argmax 单独暴露给自定义采样器。">StandardSampler covers greedy argmax, temperature, Top-K, Top-P, Min-P and repeat penalty with a seeded generator. softmax_inplace and argmax are exposed separately for custom samplers.</p>
+            </div>
+          </article>
+          <article class="sense">
+            <span class="sense-no">04</span>
+            <div>
+              <span class="term">@mooninfer/sample · @mooninfer/spec</span>
+              <h3><span data-en="Output that " data-zh="按文法输出，">Output that </span><em data-en="obeys." data-zh="必然合规。">obeys.</em></h3>
+              <p data-en="GrammarProcessor masks tokens against a moonpsec parser; JsonSchemaProcessor combines JSON prefix grammar with moonschema validation. Any custom LogitsProcessor composes into a ProcessorChain." data-zh="GrammarProcessor 用 moonpsec 解析器屏蔽非法 token；JsonSchemaProcessor 把 JSON 前缀文法与 moonschema 校验结合起来；自定义 LogitsProcessor 可拼入 ProcessorChain。">GrammarProcessor masks tokens against a moonpsec parser; JsonSchemaProcessor combines JSON prefix grammar with moonschema validation. Any custom LogitsProcessor composes into a ProcessorChain.</p>
+            </div>
+          </article>
+          <article class="sense">
+            <span class="sense-no">05</span>
+            <div>
+              <span class="term">@mooninfer/batch</span>
+              <h3><span data-en="Several streams, " data-zh="多条流，">Several streams, </span><em data-en="one budget." data-zh="一份预算。">one budget.</em></h3>
+              <p data-en="BatchScheduler interleaves decode steps and prefills under a token budget, admitting waiting prompts as room appears. SpeculativeDecoder verifies draft tokens against a target runner with residual sampling." data-zh="BatchScheduler 在 token 预算内交错执行解码与预填充，并在出现余量时接纳等待提示词；SpeculativeDecoder 以残差采样让目标模型校验草稿 token。">BatchScheduler interleaves decode steps and prefills under a token budget, admitting waiting prompts as room appears. SpeculativeDecoder verifies draft tokens against a target runner with residual sampling.</p>
+            </div>
+          </article>
+          <article class="sense">
+            <span class="sense-no">06</span>
+            <div>
+              <span class="term">@mooninfer/model · @mooninfer</span>
+              <h3><span data-en="Three architectures, " data-zh="三种架构，">Three architectures, </span><em data-en="one runner." data-zh="一个执行器。">one runner.</em></h3>
+              <p data-en="TransformerRunner builds moonggml forward graphs for Llama, Qwen2 (GQA and QKV bias) and Qwen3 (QK-Norm). Engine adds tokenization, chat templates, GenerateRequest resolution and stop rules over an open ModelRunner contract." data-zh="TransformerRunner 为 Llama、Qwen2（GQA 与 QKV 偏置）及 Qwen3（QK-Norm）构建 moonggml 前向计算图；Engine 在开放的 ModelRunner 契约上补充分词、对话模板、GenerateRequest 合并与停止规则。">TransformerRunner builds moonggml forward graphs for Llama, Qwen2 (GQA and QKV bias) and Qwen3 (QK-Norm). Engine adds tokenization, chat templates, GenerateRequest resolution and stop rules over an open ModelRunner contract.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-soft">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-en="Anatomy of a step" data-zh="单步解剖">Anatomy of a step</span>
+            <h2><span data-en="From prompt to " data-zh="从提示词到">From prompt to </span><em data-en="printed token." data-zh="落定的 token。">printed token.</em></h2>
+          </div>
+          <p data-en="Every stage is a named MoonBit package with its own contract. The browser engine on this site is compiled from the same sources, so the workbench exercises this exact path." data-zh="每个阶段都是有明确契约的 MoonBit 包。本站的浏览器引擎由同一份源码编译，因此工作台走的正是这条路径。">Every stage is a named MoonBit package with its own contract. The browser engine on this site is compiled from the same sources, so the workbench exercises this exact path.</p>
+        </div>
+        <figure class="engraving">
+          <div class="step-map">
+            <div class="step-node">
+              <div class="step-node-head"><span class="step-node-no">I</span><span class="step-node-op">Engine::encode · render_chat</span></div>
+              <strong data-en="Prompt" data-zh="提示词">Prompt</strong>
+              <p data-en="Messages pass through a chat template; text is encoded into token ids with the BOS rule and a context length guard." data-zh="消息先套用对话模板；文本按 BOS 规则编码为 token id，并检查上下文长度上限。">Messages pass through a chat template; text is encoded into token ids with the BOS rule and a context length guard.</p>
+            </div>
+            <div class="step-node">
+              <div class="step-node-head"><span class="step-node-no">II</span><span class="step-node-op">TransformerRunner::forward</span></div>
+              <strong data-en="Forward" data-zh="前向计算">Forward</strong>
+              <p data-en="Weights unfold into moonggml graphs: RMSNorm, RoPE, grouped-query attention, SwiGLU, optional QKV bias and QK-Norm, then the LM head." data-zh="权重展开为 moonggml 计算图：RMSNorm、RoPE、分组查询注意力、SwiGLU、可选 QKV 偏置与 QK-Norm，最后经过 LM head。">Weights unfold into moonggml graphs: RMSNorm, RoPE, grouped-query attention, SwiGLU, optional QKV bias and QK-Norm, then the LM head.</p>
+            </div>
+            <div class="step-node">
+              <div class="step-node-head"><span class="step-node-no">III</span><span class="step-node-op">KvCache::append · read_k</span></div>
+              <strong data-en="KV state" data-zh="KV 状态">KV state</strong>
+              <p data-en="Keys and values are appended per layer into a paged copy-on-write cache or a fixed ring window; attention reads the live prefix." data-zh="键与值按层写入分页写时复制缓存或固定环形窗口；注意力读取当前有效前缀。">Keys and values are appended per layer into a paged copy-on-write cache or a fixed ring window; attention reads the live prefix.</p>
+            </div>
+            <div class="step-node">
+              <div class="step-node-head"><span class="step-node-no">IV</span><span class="step-node-op">LogitsProcessor::process</span></div>
+              <strong data-en="Masks" data-zh="掩码">Masks</strong>
+              <p data-en="A grammar or schema processor inspects the current prefix and sets every inadmissible token logit to a large negative value." data-zh="文法或 schema 处理器检查当前前缀，并把所有不可接受的 token logit 置为极大负值。">A grammar or schema processor inspects the current prefix and sets every inadmissible token logit to a large negative value.</p>
+            </div>
+            <div class="step-node">
+              <div class="step-node-head"><span class="step-node-no">V</span><span class="step-node-op">Sampler::sample · SpeculativeDecoder</span></div>
+              <strong data-en="Choice" data-zh="选择">Choice</strong>
+              <p data-en="A seeded sampler applies repetition penalty, temperature, Top-K, Top-P and Min-P. Speculation proposes draft tokens and accepts by residual comparison." data-zh="带种子的采样器施加重复惩罚、温度、Top-K、Top-P 与 Min-P；投机解码提出草稿 token 并按残差比较接受。">A seeded sampler applies repetition penalty, temperature, Top-K, Top-P and Min-P. Speculation proposes draft tokens and accepts by residual comparison.</p>
+            </div>
+            <div class="step-node">
+              <div class="step-node-head"><span class="step-node-no">VI</span><span class="step-node-op">Engine::decode_token</span></div>
+              <strong data-en="Token" data-zh="输出">Token</strong>
+              <p data-en="The chosen id becomes a piece, is streamed through TokenDelta, and stops on EOS, max tokens, stop sequence or grammar completion." data-zh="选中的 id 解码为片段，经 TokenDelta 流式输出，并在 EOS、最大长度、停止序列或文法完成时停止。">The chosen id becomes a piece, is streamed through TokenDelta, and stops on EOS, max tokens, stop sequence or grammar completion.</p>
+            </div>
+          </div>
+          <div class="step-loop"><span data-en="Loop: the emitted token re-enters Forward at position + 1 until a stop reason is reached." data-zh="循环：已生成的 token 在下一位置重新进入 Forward，直至触发停止条件。">Loop: the emitted token re-enters Forward at position + 1 until a stop reason is reached.</span></div>
+          <figcaption>
+            <span><strong>Fig. 1</strong> · <span data-en="The inference loop engraved as six contracts" data-zh="以六份契约刻画的推理循环">The inference loop engraved as six contracts</span></span>
+            <span>src/mooninfer.mbt · src/model · src/kv · src/sample · src/batch</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-en="Contents by package" data-zh="分包目录">Contents by package</span>
+            <h2><span data-en="Nine packages, " data-zh="九个包，">Nine packages, </span><em data-en="one spine." data-zh="一条书脊。">one spine.</em></h2>
+          </div>
+          <p data-en="The root re-exports the convenience facade while every layer stays individually importable. The laws package carries checked invariants for block accounting, token budgets, speculation bounds and GQA indexing." data-zh="根包重导出便捷门面，同时每一层都可单独引入。laws 包保存了块计数、token 预算、投机上界与 GQA 索引的可验证不变量。">The root re-exports the convenience facade while every layer stays individually importable. The laws package carries checked invariants for block accounting, token budgets, speculation bounds and GQA indexing.</p>
+        </div>
+        <div class="package-ledger">
+          <div class="package-row"><span class="package-no">01</span><span class="package-name">moonbitstack/mooninfer</span><span class="package-role" data-en="Engine facade, GenerateRequest resolution, chat template rendering and re-exported contracts." data-zh="引擎门面、GenerateRequest 合并、对话模板渲染与契约重导出。">Engine facade, GenerateRequest resolution, chat template rendering and re-exported contracts.</span><span class="package-key">Engine::generate</span></div>
+          <div class="package-row"><span class="package-no">02</span><span class="package-name">mooninfer/spec</span><span class="package-role" data-en="ModelConfig, RopeSpec, errors and the five open traits: KvCache, Sampler, LogitsProcessor, GrammarMask, ModelRunner." data-zh="ModelConfig、RopeSpec、错误类型与五个开放 trait：KvCache、Sampler、LogitsProcessor、GrammarMask、ModelRunner。">ModelConfig, RopeSpec, errors and the five open traits: KvCache, Sampler, LogitsProcessor, GrammarMask, ModelRunner.</span><span class="package-key">ModelConfig::new</span></div>
+          <div class="package-row"><span class="package-no">03</span><span class="package-name">mooninfer/weights</span><span class="package-role" data-en="GGUF and Safetensors loaders, canonical Hugging Face name mapping and the deterministic synthetic GGUF builder." data-zh="GGUF 与 Safetensors 读取器、Hugging Face 规范命名映射以及确定性的合成 GGUF 构造器。">GGUF and Safetensors loaders, canonical Hugging Face name mapping and the deterministic synthetic GGUF builder.</span><span class="package-key">load_gguf</span></div>
+          <div class="package-row"><span class="package-no">04</span><span class="package-name">mooninfer/kv</span><span class="package-role" data-en="PagedKvCache with copy-on-write prefix sharing and RingKvCache with a fixed sliding window." data-zh="支持写时复制前缀共享的 PagedKvCache，以及固定滑动窗口的 RingKvCache。">PagedKvCache with copy-on-write prefix sharing and RingKvCache with a fixed sliding window.</span><span class="package-key">fork_sequence</span></div>
+          <div class="package-row"><span class="package-no">05</span><span class="package-name">mooninfer/sample</span><span class="package-role" data-en="StandardSampler, GrammarProcessor, JsonSchemaProcessor, ProcessorChain, argmax and softmax helpers." data-zh="StandardSampler、GrammarProcessor、JsonSchemaProcessor、ProcessorChain 以及 argmax、softmax 辅助函数。">StandardSampler, GrammarProcessor, JsonSchemaProcessor, ProcessorChain, argmax and softmax helpers.</span><span class="package-key">JsonSchemaProcessor</span></div>
+          <div class="package-row"><span class="package-no">06</span><span class="package-name">mooninfer/model</span><span class="package-role" data-en="TransformerRunner constructing forward graphs for Llama, Qwen2 and Qwen3 on CPU, Wgpu or Wnpu backends." data-zh="TransformerRunner 在 CPU、Wgpu 或 Wnpu 后端上构建 Llama、Qwen2、Qwen3 的前向计算图。">TransformerRunner constructing forward graphs for Llama, Qwen2 and Qwen3 on CPU, Wgpu or Wnpu backends.</span><span class="package-key">TransformerRunner::from_kind</span></div>
+          <div class="package-row"><span class="package-no">07</span><span class="package-name">mooninfer/batch</span><span class="package-role" data-en="Continuous batching scheduler under a token budget and exact Leviathan et al. speculative decoding." data-zh="在 token 预算下运行的连续批处理调度器，以及精确的 Leviathan 等人投机解码。">Continuous batching scheduler under a token budget and exact Leviathan et al. speculative decoding.</span><span class="package-key">BatchScheduler::step</span></div>
+          <div class="package-row"><span class="package-no">08</span><span class="package-name">mooninfer/laws</span><span class="package-role" data-en="Proof-carrying helper functions for paged block bounds, pool conservation, speculation limits and GQA group mapping." data-zh="承载证明的辅助函数，覆盖分页块上界、物理池守恒、投机上界与 GQA 分组映射。">Proof-carrying helper functions for paged block bounds, pool conservation, speculation limits and GQA group mapping.</span><span class="package-key">moon prove src/laws</span></div>
+          <div class="package-row"><span class="package-no">09</span><span class="package-name">mooninfer/cmd/main</span><span class="package-role" data-en="The mooninfer command specification: a run subcommand with model, prompt, backend, max-tokens, temperature and seed flags." data-zh="mooninfer 命令行规范：run 子命令支持 model、prompt、backend、max-tokens、temperature 与 seed。">The mooninfer command specification: a run subcommand with model, prompt, backend, max-tokens, temperature and seed flags.</span><span class="package-key">cli_spec</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band ink-band">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-en="First setting" data-zh="初排">First setting</span>
+            <h2><span data-en="Build a model, " data-zh="造一个模型，">Build a model, </span><em data-en="draw two tokens." data-zh="取出两个 token。">draw two tokens.</em></h2>
+          </div>
+          <p data-en="A complete program in eleven lines of MoonBit. It creates a deterministic synthetic GGUF in memory, loads it through the real GGUF path, and decodes two greedy tokens." data-zh="十一行 MoonBit 组成的完整程序：在内存中生成确定性合成 GGUF，经真实 GGUF 路径载入，再贪心解码两个 token。">A complete program in eleven lines of MoonBit. It creates a deterministic synthetic GGUF in memory, loads it through the real GGUF path, and decodes two greedy tokens.</p>
+        </div>
+        <div class="ink-grid">
+          <div class="ink-copy">
+            <p data-en="No download, no GPU, no external weights. The same tiny configuration is used by the browser engine on this site and by the differential tests against an independent NumPy reference." data-zh="无需下载、无需 GPU、无需外部权重。本站浏览器引擎与对独立 NumPy 参照的差分测试使用的都是这一份微缩配置。">No download, no GPU, no external weights. The same tiny configuration is used by the browser engine on this site and by the differential tests against an independent NumPy reference.</p>
+            <p data-en="Swap in a Qwen2 or Qwen3 configuration, change the backend to Wgpu or Wnpu, or pass a stop sequence and a JsonSchemaProcessor to the same Engine." data-zh="换成 Qwen2 或 Qwen3 配置、把后端切到 Wgpu 或 Wnpu，或向同一个 Engine 传入停止序列与 JsonSchemaProcessor。">Swap in a Qwen2 or Qwen3 configuration, change the backend to Wgpu or Wnpu, or pass a stop sequence and a JsonSchemaProcessor to the same Engine.</p>
+            <div class="install-line">
+              <code>moon add moonbitstack/mooninfer</code>
+              <span class="mono">moon.mod</span>
+            </div>
+            <div class="ink-links">
+              <a class="btn btn-primary" href="guide.html"><span data-en="Continue with the guide" data-zh="继续读指南">Continue with the guide</span><span class="arrow" aria-hidden="true"></span></a>
+              <a class="btn" href="api.html"><span data-en="Inspect the API" data-zh="查阅 API">Inspect the API</span></a>
+            </div>
+          </div>
+          <div>
+            <div class="code-plate">
+              <div class="code-plate-bar"><span>MoonBit · test</span><span class="marks" aria-hidden="true"><i></i><i></i><i></i></span></div>
+              <pre data-lang="mbt"><code>test "quick start" {
+  let vocab = ["&lt;unk&gt;", "&lt;s&gt;", "&lt;/s&gt;", "a", "b", "c", "d", "e"]
+  let cfg = @mooninfer.ModelConfig::new(
+    arch=@mooninfer.Arch::Llama,
+    vocab_size=8,
+    hidden_size=8,
+    intermediate_size=16,
+    num_layers=1,
+    num_heads=2,
+    num_kv_heads=1,
+    head_dim=4,
+  )
+  let gguf = @mooninfer.build_synthetic_gguf(cfg, vocab~)
+  let engine = @mooninfer.Engine::from_gguf(gguf[:])
+  let res = engine.generate_tokens([1, 3, 4][:], max_tokens=2)
+  assert_eq(res.generated_tokens, 2)
+}</code></pre>
+            </div>
+            <div class="output-plate">
+              <div class="output-head"><strong data-en="Printed output" data-zh="实际输出">Printed output</strong><span>native · assert passed</span></div>
+              <pre class="output-body">generated_tokens = 2
+stop_reason     = MaxTokens</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap">
+      <div class="colophon-grid">
+        <div class="colophon-brand">
+          <img src="assets/logo.svg" alt="" width="38" height="38">
+          <div>
+            <strong>mooninfer</strong>
+            <p data-en="A lightweight inference press for MoonBit, set in Cormorant Garamond and EB Garamond and bound to run on four targets." data-zh="面向 MoonBit 的轻量推理印本，以 Cormorant Garamond 与 EB Garamond 排印，可在四个目标上运行。">A lightweight inference press for MoonBit, set in Cormorant Garamond and EB Garamond and bound to run on four targets.</p>
+          </div>
+        </div>
+        <div>
+          <h2 data-en="Contents" data-zh="目录">Contents</h2>
+          <div class="colophon-links">
+            <a href="index.html" data-en="Overview" data-zh="总览">Overview</a>
+            <a href="guide.html" data-en="Guide" data-zh="指南">Guide</a>
+            <a href="api.html" data-en="API" data-zh="接口">API</a>
+            <a href="showcase.html" data-en="Workbench" data-zh="工作台">Workbench</a>
+          </div>
+        </div>
+        <div>
+          <h2 data-en="Imprint" data-zh="出版信息">Imprint</h2>
+          <div class="colophon-links">
+            <a href="https://github.com/moonbitstack/mooninfer" target="_blank" rel="noopener">GitHub repository</a>
+            <a href="https://mooncakes.io/docs/moonbitstack/mooninfer" target="_blank" rel="noopener">mooncakes.io</a>
+            <a href="LICENSE" data-en="Apache-2.0 licence" data-zh="Apache-2.0 许可">Apache-2.0 licence</a>
+          </div>
+          <p class="colophon-small" data-en="Clarendon Series in Computing · moonbitstack" data-zh="Clarendon 计算丛书 · moonbitstack">Clarendon Series in Computing · moonbitstack</p>
+        </div>
+      </div>
+      <div class="colophon-rule">
+        <span>Clarendon Series in Computing</span>
+        <span data-en="Four targets · wasm · wasm-gc · js · native" data-zh="四目标 · wasm · wasm-gc · js · native">Four targets · wasm · wasm-gc · js · native</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-mode="system" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Working Folio — mooninfer</title>
+  <meta name="description" content="Live browser workbench for mooninfer: compiled MoonBit demonstrations of continuous batching, paged and ring KV caches, sampling distributions and JSON Schema constrained decoding.">
+  <meta name="theme-color" content="#f2ebda">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cpath%20fill='%230e3a66'%20stroke='%23f3ddb0'%20stroke-width='1.4'%20d='M56%205C41%208%2027%2015%2018%2027C12%2035%209%2045%2010%2055C17%2050%2025%2046%2032%2040C43%2031%2051%2020%2056%205Z'/%3E%3Cpath%20fill='none'%20stroke='%23b68a45'%20stroke-width='3'%20stroke-linecap='round'%20d='M13%2053C26%2041%2040%2027%2052%2011'/%3E%3Cpath%20fill='%23b68a45'%20d='M8%2057C8%2052%2011%2049%2015%2048C15%2053%2013%2057%209%2059Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    (function () {
+      try {
+        var mode = sessionStorage.getItem("mooninfer.theme");
+        var zone = sessionStorage.getItem("mooninfer.tz") || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+        var hour = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", hourCycle: "h23" }).format(new Date()), 10);
+        var theme = mode === "light" || mode === "dark" ? mode : mode === "scheduled" ? (hour >= 7 && hour < 19 ? "light" : "dark") : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+        var lang = sessionStorage.getItem("mooninfer.lang");
+        if (lang !== "zh" && lang !== "en") {
+          var pref = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+          lang = /^zh/i.test(pref) ? "zh" : "en";
+        }
+        document.documentElement.setAttribute("data-lang", lang);
+        if (lang === "zh") document.documentElement.lang = "zh-CN";
+      } catch (error) {}
+    })();
+  </script>
+  <script src="assets/site.js" defer></script>
+  <script type="module" src="assets/demo.js"></script>
+</head>
+<body data-demo-app="workbench">
+  <header class="masthead">
+    <div class="imprint-strip">
+      <div class="wrap">
+        <span>Clarendon Series in Computing · Vol. I</span>
+        <span data-en="MoonBit · Folio 04" data-zh="MoonBit · 第 04 对开页">MoonBit · Folio 04</span>
+      </div>
+    </div>
+    <div class="wrap masthead-main">
+      <a class="imprint" href="index.html" aria-label="mooninfer home">
+        <img class="imprint-mark" src="assets/logo.svg" alt="" width="48" height="48">
+        <span class="imprint-word">moon<em>infer</em></span>
+        <span class="imprint-sub"><span data-en="Inference engine" data-zh="推理引擎">Inference engine</span><br><span data-en="MoonBit edition" data-zh="MoonBit 版">MoonBit edition</span></span>
+      </a>
+      <nav class="folio-nav" aria-label="Primary">
+        <a href="index.html"><span class="nav-index">01</span><span data-en="Overview" data-zh="总览">Overview</span></a>
+        <a href="guide.html"><span class="nav-index">02</span><span data-en="Guide" data-zh="指南">Guide</span></a>
+        <a href="api.html"><span class="nav-index">03</span><span data-en="API" data-zh="接口">API</span></a>
+        <a href="showcase.html" aria-current="page"><span class="nav-index">04</span><span data-en="Workbench" data-zh="工作台">Workbench</span></a>
+      </nav>
+      <div class="masthead-tools">
+        <button class="tool-btn lang-toggle" type="button" data-lang-toggle aria-label="Read this page in Chinese">ZH</button>
+        <button class="impression-trigger" type="button" data-theme-switch aria-expanded="false" aria-controls="impression-panel" title="Edition and daylight timezone">
+          <span class="swatch" aria-hidden="true"></span>
+          <span><span class="impression-word" data-en="Edition" data-zh="版式">Edition</span> · <span data-theme-label>System</span></span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <a class="tool-btn" href="https://github.com/moonbitstack/mooninfer" target="_blank" rel="noopener" aria-label="GitHub repository">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+    <span class="reading-rule" data-read-progress aria-hidden="true"></span>
+    <div class="impression-panel" id="impression-panel" data-theme-panel hidden>
+      <h2 data-en="Paper &amp; hour" data-zh="纸面与时辰">Paper &amp; hour</h2>
+      <p class="panel-lead" data-en="Follow the system, pin a surface, or let the page turn with daylight hours in an IANA timezone." data-zh="跟随系统、固定纸面，或按指定 IANA 时区的白昼与夜间自动切换。">Follow the system, pin a surface, or let the page turn with daylight hours in an IANA timezone.</p>
+      <div class="impression-group">
+        <span class="impression-label" data-en="Surface" data-zh="纸面">Surface</span>
+        <div class="impression-grid" role="group" aria-label="Theme">
+          <button class="impression-option" type="button" data-theme-option="system" data-en="System" data-zh="系统">System</button>
+          <button class="impression-option" type="button" data-theme-option="light" data-en="Light" data-zh="浅色">Light</button>
+          <button class="impression-option" type="button" data-theme-option="dark" data-en="Dark" data-zh="深色">Dark</button>
+          <button class="impression-option" type="button" data-theme-option="scheduled" data-en="Scheduled" data-zh="定时">Scheduled</button>
+        </div>
+      </div>
+      <div class="impression-group">
+        <label class="impression-label" for="tz-input" data-en="Daylight timezone · IANA" data-zh="昼夜时区 · IANA">Daylight timezone · IANA</label>
+        <form class="tz-form" data-tz-form>
+          <input id="tz-input" data-tz-input type="text" value="UTC" spellcheck="false" autocomplete="off" placeholder="Europe/London">
+          <button type="submit" data-en="Set" data-zh="设定">Set</button>
+        </form>
+        <div class="tz-presets">
+          <button type="button" data-tz-preset="UTC">UTC</button>
+          <button type="button" data-tz-preset="Europe/London">Europe/London</button>
+          <button type="button" data-tz-preset="America/New_York">America/New_York</button>
+          <button type="button" data-tz-preset="Asia/Shanghai">Asia/Shanghai</button>
+          <button type="button" data-tz-preset="Asia/Tokyo">Asia/Tokyo</button>
+        </div>
+        <p class="tz-status" data-tz-status aria-live="polite"></p>
+        <p class="impression-clock" data-theme-clock></p>
+      </div>
+    </div>
+  </header>
+
+    <main>
+    <section class="page-front">
+      <div class="wrap page-front-grid">
+        <div>
+          <span class="eyebrow" data-en="Working folio" data-zh="交互工作台">Working folio</span>
+          <h1><span data-en="Inspect the engine " data-zh="看见引擎">Inspect the engine </span><em data-en="at work." data-zh="实时运转。">at work.</em></h1>
+          <p class="page-front-lede" data-en="Four live stations driven by MoonBit compiled from src/examples/browser. Every trace, bar, block table and token mask below is computed in the browser by the same package the guide documents." data-zh="四个实时展台由 src/examples/browser 编译出的 MoonBit 驱动。下方每条轨迹、柱线、块表与 token 掩码都在浏览器中由指南所记录的同一份包真实计算。">Four live stations driven by MoonBit compiled from src/examples/browser. Every trace, bar, block table and token mask below is computed in the browser by the same package the guide documents.</p>
+          <div class="page-meta">
+            <span><span data-en="Edition" data-zh="版本">Edition</span> <strong>v<!-- version -->0.2.0<!-- /version --></strong></span>
+            <span><span data-en="Engine" data-zh="引擎">Engine</span> <strong>docs/engine/mooninfer.js</strong></span>
+            <span><span data-en="Source" data-zh="源码">Source</span> <strong>src/examples/browser</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap workbench">
+      <div class="engine-banner" data-engine-banner>
+        <span><i class="engine-light" aria-hidden="true"></i><strong data-engine-status>Loading compiled engine…</strong></span>
+        <span data-en="Real MoonBit forward pass · synthetic one-layer model · no mock data" data-zh="真实 MoonBit 前向计算 · 单层合成模型 · 无模拟数据">Real MoonBit forward pass · synthetic one-layer model · no mock data</span>
+      </div>
+      <noscript><p class="demo-error">Enable JavaScript to run the compiled MoonBit engine in this workbench.</p></noscript>
+
+      <div class="station-tabs" role="tablist" aria-label="Workbench stations">
+        <button class="station-tab" type="button" role="tab" id="tab-batch" aria-controls="panel-batch" aria-selected="true" data-station-tab><span class="tab-no">01</span><span data-en="Continuous batching" data-zh="连续批处理">Continuous batching</span></button>
+        <button class="station-tab" type="button" role="tab" id="tab-kv" aria-controls="panel-kv" aria-selected="false" tabindex="-1" data-station-tab><span class="tab-no">02</span><span data-en="Paged &amp; ring KV" data-zh="分页与环形 KV">Paged &amp; ring KV</span></button>
+        <button class="station-tab" type="button" role="tab" id="tab-sampling" aria-controls="panel-sampling" aria-selected="false" tabindex="-1" data-station-tab><span class="tab-no">03</span><span data-en="Sampling ledger" data-zh="采样台账">Sampling ledger</span></button>
+        <button class="station-tab" type="button" role="tab" id="tab-schema" aria-controls="panel-schema" aria-selected="false" tabindex="-1" data-station-tab><span class="tab-no">04</span><span data-en="Grammar mask" data-zh="文法掩码">Grammar mask</span></button>
+      </div>
+
+      <section class="station-panel" id="panel-batch" role="tabpanel" aria-labelledby="tab-batch" data-station-panel>
+        <div class="station-layout">
+          <aside class="control-slab" data-batch-controls aria-label="Batch scheduler controls"></aside>
+          <div class="stage-stack" data-batch-stage><div class="demo-loading">Loading batching trace…</div></div>
+        </div>
+      </section>
+
+      <section class="station-panel" id="panel-kv" role="tabpanel" aria-labelledby="tab-kv" data-station-panel hidden>
+        <div class="station-layout">
+          <aside class="control-slab" data-kv-controls aria-label="KV cache controls"></aside>
+          <div class="stage-stack" data-kv-stage><div class="demo-loading">Loading KV traces…</div></div>
+        </div>
+      </section>
+
+      <section class="station-panel" id="panel-sampling" role="tabpanel" aria-labelledby="tab-sampling" data-station-panel hidden>
+        <div class="station-layout">
+          <aside class="control-slab" data-sampling-controls aria-label="Sampling controls"></aside>
+          <div class="stage-stack" data-sampling-stage><div class="demo-loading">Loading sampling ledger…</div></div>
+        </div>
+      </section>
+
+      <section class="station-panel" id="panel-schema" role="tabpanel" aria-labelledby="tab-schema" data-station-panel hidden>
+        <div class="station-layout">
+          <aside class="control-slab" data-schema-controls aria-label="Schema constraint controls"></aside>
+          <div class="stage-stack" data-schema-stage><div class="demo-loading">Loading grammar mask trace…</div></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+<footer class="colophon">
+    <div class="wrap">
+      <div class="colophon-grid">
+        <div class="colophon-brand">
+          <img src="assets/logo.svg" alt="" width="38" height="38">
+          <div>
+            <strong>mooninfer</strong>
+            <p data-en="A lightweight inference press for MoonBit, set in Cormorant Garamond and EB Garamond and bound to run on four targets." data-zh="面向 MoonBit 的轻量推理印本，以 Cormorant Garamond 与 EB Garamond 排印，可在四个目标上运行。">A lightweight inference press for MoonBit, set in Cormorant Garamond and EB Garamond and bound to run on four targets.</p>
+          </div>
+        </div>
+        <div>
+          <h2 data-en="Contents" data-zh="目录">Contents</h2>
+          <div class="colophon-links">
+            <a href="index.html" data-en="Overview" data-zh="总览">Overview</a>
+            <a href="guide.html" data-en="Guide" data-zh="指南">Guide</a>
+            <a href="api.html" data-en="API" data-zh="接口">API</a>
+            <a href="showcase.html" data-en="Workbench" data-zh="工作台">Workbench</a>
+          </div>
+        </div>
+        <div>
+          <h2 data-en="Imprint" data-zh="出版信息">Imprint</h2>
+          <div class="colophon-links">
+            <a href="https://github.com/moonbitstack/mooninfer" target="_blank" rel="noopener">GitHub repository</a>
+            <a href="https://mooncakes.io/docs/moonbitstack/mooninfer" target="_blank" rel="noopener">mooncakes.io</a>
+            <a href="LICENSE" data-en="Apache-2.0 licence" data-zh="Apache-2.0 许可">Apache-2.0 licence</a>
+          </div>
+          <p class="colophon-small" data-en="Clarendon Series in Computing · moonbitstack" data-zh="Clarendon 计算丛书 · moonbitstack">Clarendon Series in Computing · moonbitstack</p>
+        </div>
+      </div>
+      <div class="colophon-rule">
+        <span>Clarendon Series in Computing</span>
+        <span data-en="Four targets · wasm · wasm-gc · js · native" data-zh="四目标 · wasm · wasm-gc · js · native">Four targets · wasm · wasm-gc · js · native</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

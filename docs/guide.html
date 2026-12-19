@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-mode="system" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Field Guide — mooninfer</title>
+  <meta name="description" content="A progressive field guide to mooninfer: build a synthetic model, share paged KV prefixes, slide a ring window, shape sampling, bind JSON Schema decoding, batch, speculate and swap backends.">
+  <meta name="theme-color" content="#f2ebda">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cpath%20fill='%230e3a66'%20stroke='%23f3ddb0'%20stroke-width='1.4'%20d='M56%205C41%208%2027%2015%2018%2027C12%2035%209%2045%2010%2055C17%2050%2025%2046%2032%2040C43%2031%2051%2020%2056%205Z'/%3E%3Cpath%20fill='none'%20stroke='%23b68a45'%20stroke-width='3'%20stroke-linecap='round'%20d='M13%2053C26%2041%2040%2027%2052%2011'/%3E%3Cpath%20fill='%23b68a45'%20d='M8%2057C8%2052%2011%2049%2015%2048C15%2053%2013%2057%209%2059Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    (function () {
+      try {
+        var mode = sessionStorage.getItem("mooninfer.theme");
+        var zone = sessionStorage.getItem("mooninfer.tz") || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+        var hour = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", hourCycle: "h23" }).format(new Date()), 10);
+        var theme = mode === "light" || mode === "dark" ? mode : mode === "scheduled" ? (hour >= 7 && hour < 19 ? "light" : "dark") : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+        var lang = sessionStorage.getItem("mooninfer.lang");
+        if (lang !== "zh" && lang !== "en") {
+          var pref = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+          lang = /^zh/i.test(pref) ? "zh" : "en";
+        }
+        document.documentElement.setAttribute("data-lang", lang);
+        if (lang === "zh") document.documentElement.lang = "zh-CN";
+      } catch (error) {}
+    })();
+  </script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="imprint-strip">
+      <div class="wrap">
+        <span>Clarendon Series in Computing · Vol. I</span>
+        <span data-en="MoonBit · Folio 02" data-zh="MoonBit · 第 02 对开页">MoonBit · Folio 02</span>
+      </div>
+    </div>
+    <div class="wrap masthead-main">
+      <a class="imprint" href="index.html" aria-label="mooninfer home">
+        <img class="imprint-mark" src="assets/logo.svg" alt="" width="48" height="48">
+        <span class="imprint-word">moon<em>infer</em></span>
+        <span class="imprint-sub"><span data-en="Inference engine" data-zh="推理引擎">Inference engine</span><br><span data-en="MoonBit edition" data-zh="MoonBit 版">MoonBit edition</span></span>
+      </a>
+      <nav class="folio-nav" aria-label="Primary">
+        <a href="index.html"><span class="nav-index">01</span><span data-en="Overview" data-zh="总览">Overview</span></a>
+        <a href="guide.html" aria-current="page"><span class="nav-index">02</span><span data-en="Guide" data-zh="指南">Guide</span></a>
+        <a href="api.html"><span class="nav-index">03</span><span data-en="API" data-zh="接口">API</span></a>
+        <a href="showcase.html"><span class="nav-index">04</span><span data-en="Workbench" data-zh="工作台">Workbench</span></a>
+      </nav>
+      <div class="masthead-tools">
+        <button class="tool-btn lang-toggle" type="button" data-lang-toggle aria-label="Read this page in Chinese">ZH</button>
+        <button class="impression-trigger" type="button" data-theme-switch aria-expanded="false" aria-controls="impression-panel" title="Edition and daylight timezone">
+          <span class="swatch" aria-hidden="true"></span>
+          <span><span class="impression-word" data-en="Edition" data-zh="版式">Edition</span> · <span data-theme-label>System</span></span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <a class="tool-btn" href="https://github.com/moonbitstack/mooninfer" target="_blank" rel="noopener" aria-label="GitHub repository">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+    <span class="reading-rule" data-read-progress aria-hidden="true"></span>
+    <div class="impression-panel" id="impression-panel" data-theme-panel hidden>
+      <h2 data-en="Paper &amp; hour" data-zh="纸面与时辰">Paper &amp; hour</h2>
+      <p class="panel-lead" data-en="Follow the system, pin a surface, or let the page turn with daylight hours in an IANA timezone." data-zh="跟随系统、固定纸面，或按指定 IANA 时区的白昼与夜间自动切换。">Follow the system, pin a surface, or let the page turn with daylight hours in an IANA timezone.</p>
+      <div class="impression-group">
+        <span class="impression-label" data-en="Surface" data-zh="纸面">Surface</span>
+        <div class="impression-grid" role="group" aria-label="Theme">
+          <button class="impression-option" type="button" data-theme-option="system" data-en="System" data-zh="系统">System</button>
+          <button class="impression-option" type="button" data-theme-option="light" data-en="Light" data-zh="浅色">Light</button>
+          <button class="impression-option" type="button" data-theme-option="dark" data-en="Dark" data-zh="深色">Dark</button>
+          <button class="impression-option" type="button" data-theme-option="scheduled" data-en="Scheduled" data-zh="定时">Scheduled</button>
+        </div>
+      </div>
+      <div class="impression-group">
+        <label class="impression-label" for="tz-input" data-en="Daylight timezone · IANA" data-zh="昼夜时区 · IANA">Daylight timezone · IANA</label>
+        <form class="tz-form" data-tz-form>
+          <input id="tz-input" data-tz-input type="text" value="UTC" spellcheck="false" autocomplete="off" placeholder="Europe/London">
+          <button type="submit" data-en="Set" data-zh="设定">Set</button>
+        </form>
+        <div class="tz-presets">
+          <button type="button" data-tz-preset="UTC">UTC</button>
+          <button type="button" data-tz-preset="Europe/London">Europe/London</button>
+          <button type="button" data-tz-preset="America/New_York">America/New_York</button>
+          <button type="button" data-tz-preset="Asia/Shanghai">Asia/Shanghai</button>
+          <button type="button" data-tz-preset="Asia/Tokyo">Asia/Tokyo</button>
+        </div>
+        <p class="tz-status" data-tz-status aria-live="polite"></p>
+        <p class="impression-clock" data-theme-clock></p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-front">
+      <div class="wrap page-front-grid">
+        <div>
+          <span class="eyebrow" data-en="Field guide" data-zh="实践指南">Field guide</span>
+          <h1><span data-en="Eight readings, from weights to " data-zh="八章读本：从权重到">Eight readings, from weights to </span><em data-en="words." data-zh="词句。">words.</em></h1>
+          <p class="page-front-lede" data-en="A progressive walk through the whole module. Every MoonBit block on this page compiles against the current source and prints the output shown beneath it." data-zh="循序走完整个模块。本页每段 MoonBit 代码都针对当前源码实编，并在下方附上真实输出。">A progressive walk through the whole module. Every MoonBit block on this page compiles against the current source and prints the output shown beneath it.</p>
+        </div>
+        <div class="page-meta">
+          <span><span data-en="Edition" data-zh="版本">Edition</span> <strong>v<!-- version -->0.2.0<!-- /version --></strong></span>
+          <span><span data-en="Packages" data-zh="公开包">Packages</span> <strong><!-- packages -->9<!-- /packages --></strong></span>
+          <span><span data-en="Entries" data-zh="接口条目">Entries</span> <strong><!-- items -->147<!-- /items --></strong></span>
+          <span><span data-en="Targets" data-zh="构建目标">Targets</span> <strong><!-- targets -->4<!-- /targets --></strong></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap guide-shell">
+      <aside class="guide-side" aria-label="Guide contents">
+        <p class="side-title" data-en="Contents" data-zh="章目">Contents</p>
+        <ol class="side-list">
+          <li><a href="#build"><span class="toc-no">01</span><span data-en="Install and build a model" data-zh="安装并构建模型">Install and build a model</span></a></li>
+          <li><a href="#paged-kv"><span class="toc-no">02</span><span data-en="Share a prefix with paged KV" data-zh="用分页 KV 共享前缀">Share a prefix with paged KV</span></a></li>
+          <li><a href="#ring-kv"><span class="toc-no">03</span><span data-en="Slide a window with ring KV" data-zh="用环形 KV 滑动窗口">Slide a window with ring KV</span></a></li>
+          <li><a href="#sampling"><span class="toc-no">04</span><span data-en="Shape a distribution" data-zh="塑造采样分布">Shape a distribution</span></a></li>
+          <li><a href="#constrained"><span class="toc-no">05</span><span data-en="Bind decoding to JSON Schema" data-zh="以 JSON Schema 约束解码">Bind decoding to JSON Schema</span></a></li>
+          <li><a href="#batching"><span class="toc-no">06</span><span data-en="Batch streams under a budget" data-zh="在预算内连续批处理">Batch streams under a budget</span></a></li>
+          <li><a href="#speculation"><span class="toc-no">07</span><span data-en="Speculate, then verify" data-zh="先投机，再校验">Speculate, then verify</span></a></li>
+          <li><a href="#backends"><span class="toc-no">08</span><span data-en="Swap backends and chat templates" data-zh="切换后端与对话模板">Swap backends and chat templates</span></a></li>
+        </ol>
+        <div class="side-card">
+          <strong data-en="Live engine" data-zh="实编引擎">Live engine</strong>
+          <span data-en="Every mechanism in this guide can be driven by hand in the " data-zh="本指南中的每个机制都可以在">Every mechanism in this guide can be driven by hand in the </span><a href="showcase.html" data-en="working folio" data-zh="交互工作台">working folio</a><span data-en="." data-zh="中亲手驱动。">.</span>
+        </div>
+        <div class="side-card">
+          <strong data-en="Looking for a symbol?" data-zh="查找符号？">Looking for a symbol?</strong>
+          <span data-en="The " data-zh="查阅 ">The </span><a href="api.html" data-en="API reference" data-zh="API 参考">API reference</a><span data-en=" lists every package, type and method." data-zh="，其中列出全部包、类型与方法。"> lists every package, type and method.</span>
+        </div>
+      </aside>
+
+      <article class="doc-main">
+        <section class="chapter" id="build">
+          <div class="chapter-head"><span class="chapter-no">01</span><h2 data-en="Install and build a model" data-zh="安装并构建模型">Install and build a model</h2></div>
+          <p class="chapter-lede" data-en="Add the module, configure a tiny Llama, build a deterministic GGUF in memory, load it through the real loader, and sample three tokens." data-zh="添加模块、配置一个微型 Llama、在内存中生成确定性 GGUF、经真实加载器读入，然后采样三个 token。">Add the module, configure a tiny Llama, build a deterministic GGUF in memory, load it through the real loader, and sample three tokens.</p>
+          <div class="code-plate">
+            <div class="code-plate-bar"><span>Shell</span><span class="marks" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <pre><code>moon add moonbitstack/mooninfer</code></pre>
+          </div>
+          <p data-en="The root package re-exports the facade. The synthetic builder writes metadata and F32 tensors from a seeded generator, so the same bytes can be replayed on every platform." data-zh="根包重导出便捷门面。合成构造器用带种子的生成器写入元数据与 F32 张量，因此同一批字节可在各平台复现。">The root package re-exports the facade. The synthetic builder writes metadata and F32 tensors from a seeded generator, so the same bytes can be replayed on every platform.</p>
+          <div class="code-plate">
+            <div class="code-plate-bar"><span>MoonBit · test</span><span class="marks" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <pre data-lang="mbt"><code>test {
+  let vocab = ["&lt;unk&gt;", "&lt;s&gt;", "&lt;/s&gt;", "a", "b", "c", "d", "e"]
+  let cfg = @mooninfer.ModelConfig::new(
+    arch=@mooninfer.Arch::Llama,
+    vocab_size=8,
+    hidden_size=8,
+    intermediate_size=16,
+    num_layers=1,
+    num_heads=2,
+    num_kv_heads=1,
+    head_dim=4,
+  )
+  let gguf = @mooninfer.build_synthetic_gguf(cfg, vocab~)
+  let engine = @mooninfer.Engine::from_gguf(gguf[:])
+  let res = engine.generate_tokens([1, 3, 4][:], max_tokens=3)
+  println("tokens=\{res.tokens} generated=\{res.generated_tokens} text=\{res.text}")
+}</code></pre>
+          </div>
+          <div class="output-plate">
+            <div class="output-head"><strong data-en="Printed output" data-zh="实际输出">Printed output</strong><span>native · all four targets</span></div>
+            <pre class="output-body">tokens=[5, 1, 7] generated=3 text=c&lt;s&gt;e</pre>
+          </div>
+          <div class="callout">
+            <strong data-en="Four targets" data-zh="四个目标">Four targets</strong>
+            <p data-en="The package builds on wasm, wasm-gc, js and native without a feature flag. Browser specimens compile the same package to an ES module." data-zh="该包无需特性开关即可在 wasm、wasm-gc、js 与 native 上构建；浏览器样本把同一份源码编译为 ES 模块。">The package builds on wasm, wasm-gc, js and native without a feature flag. Browser specimens compile the same package to an ES module.</p>
+          </div>
+        </section>
+
+        <section class="chapter" id="paged-kv">
+          <div class="chapter-head"><span class="chapter-no">02</span><h2 data-en="Share a prefix with paged KV" data-zh="用分页 KV 共享前缀">Share a prefix with paged KV</h2></div>
+          <p class="chapter-lede" data-en="PagedKvCache allocates physical blocks of fixed token slots. Forking a sequence shares every block by reference; the next append copies only the shared tail block it actually writes." data-zh="PagedKvCache 按固定 token 槽位分配物理块。分叉序列时按引用共享全部块；下一次追加只会复制真正写入的共享尾块。">PagedKvCache allocates physical blocks of fixed token slots. Forking a sequence shares every block by reference; the next append copies only the shared tail block it actually writes.</p>
+          <div class="code-plate">
+            <div class="code-plate-bar"><span>MoonBit · test</span><span class="marks" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <pre data-lang="mbt"><code>test {
+  let kv = @kv.PagedKvCache::new(
+    num_layers=1, kv_dim=2, block_size=2, num_blocks=6,
+  )
+  let k : Array[Float] = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5]
+  let v : Array[Float] = [2.0, 1.0, 4.0, 2.0, 6.0, 3.0]
+  @spec.KvCache::append(kv, 1, 0, k[:], v[:])
+  kv.fork_sequence(1, 2)
+  println("used=\{kv.used_blocks()} s1=\{kv.block_table(1)} s2=\{kv.block_table(2)}")
+  @spec.KvCache::append(kv, 2, 0, [4.0F, 4.5F][:], [8.0F, 4.0F][:])
+  println("used=\{kv.used_blocks()} s1=\{kv.block_table(1)} s2=\{kv.block_table(2)}")
+  println("read_k=\{@spec.KvCache::read_k(kv, 1, 0, 3)}")
+  @spec.KvCache::free_sequence(kv, 1)
+  println("used=\{kv.used_blocks()} free=\{kv.free_blocks()}")
+}</code></pre>
+          </div>
+          <div class="output-plate">
+            <div class="output-head"><strong data-en="Printed output" data-zh="实际输出">Printed output</strong><span>native · assert passed</span></div>
+            <pre class="output-body">used=2 s1=[0, 1] s2=[0, 1]
+used=3 s1=[0, 1] s2=[0, 2]
+read_k=[1, 1.5, 2, 2.5, 3, 3.5]
+used=2 free=4</pre>
+          </div>
+          <p data-en="After the fork both block tables are identical. Appending to sequence 2 detaches logical block 1 into physical block 2 and leaves sequence 1's values untouched; freeing sequence 1 returns its unshared block to the pool." data-zh="分叉后两张块表完全相同。向序列 2 追加会把逻辑块 1 分离到物理块 2，序列 1 的值保持不变；释放序列 1 后其独占块归还池中。">After the fork both block tables are identical. Appending to sequence 2 detaches logical block 1 into physical block 2 and leaves sequence 1's values untouched; freeing sequence 1 returns its unshared block to the pool.</p>
+        </section>
+
+        <section class="chapter" id="ring-kv">
+          <div class="chapter-head"><span class="chapter-no">03</span><h2 data-en="Slide a window with ring KV" data-zh="用环形 KV 滑动窗口">Slide a window with ring KV</h2></div>
+          <p class="chapter-lede" data-en="RingKvCache keeps a fixed number of recent token slots per layer. Old positions are overwritten in place, so memory stays bounded during long streaming sessions." data-zh="RingKvCache 每层保留固定数量的最近 token 槽位，旧位置被原地覆盖，因此长流式会话的内存有界。">RingKvCache keeps a fixed number of recent token slots per layer. Old positions are overwritten in place, so memory stays bounded during long streaming sessions.</p>
+          <div class="code-plate">
+            <div class="code-plate-bar"><span>MoonBit · test</span><span class="marks" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <pre data-lang="mbt"><code>test {
+  let ring = @kv.RingKvCache::new(
+    num_layers=1, kv_dim=2, window_size=3,
+  )
+  for t in 1..=6 {
+    let f = Float::from_int(t)
+    @spec.KvCache::append(
+      ring,
+      7,
+      0,
+      [f, Float::from_double(f.to_double() + 0.5)][:],
+      [Float::from_double(f.to_double() * 2.0), f][:],
+    )
+  }
+  println("len=\{@spec.KvCache::seq_len(ring, 7)} read=\{@spec.KvCache::read_k(ring, 7, 0, 3)}")
+}</code></pre>
+          </div>
+          <div class="output-plate">
+            <div class="output-head"><strong data-en="Printed output" data-zh="实际输出">Printed output</strong><span>native · assert passed</span></div>
+            <pre class="output-body">len=3 read=[4, 4.5, 5, 5.5, 6, 6.5]</pre>
+          </div>
+          <p data-en="Six tokens were appended, yet read_k returns exactly the three most recent key vectors in chronological order, with their surviving value vectors available through read_v." data-zh="共追加六个 token，read_k 按时间顺序恰好返回最近三组键向量，对应的值向量可通过 read_v 读取。">Six tokens were appended, yet read_k returns exactly the three most recent key vectors in chronological order, with their surviving value vectors available through read_v.</p>
+        </section>
+
+        <section class="chapter" id="sampling">
+          <div class="chapter-head"><span class="chapter-no">04</span><h2 data-en="Shape a distribution" data-zh="塑造采样分布">Shape a distribution</h2></div>
+          <p class="chapter-lede" data-en="StandardSampler reads a value-type SamplingParams record. Temperature zero selects argmax; otherwise the sampler applies repeat penalty, temperature, Top-K, Top-P and Min-P in order with a seeded MoonRand generator." data-zh="StandardSampler 接收值类型采样参数 SamplingParams。温度为零时取 argmax；否则用带种子的 MoonRand 生成器依次施加重复惩罚、温度、Top-K、Top-P 与 Min-P。">StandardSampler reads a value-type SamplingParams record. Temperature zero selects argmax; otherwise the sampler applies repeat penalty, temperature, Top-K, Top-P and Min-P in order with a seeded MoonRand generator.</p>
+          <div class="code-plate">
+            <div class="code-plate-bar"><span>MoonBit · test</span><span class="marks" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <pre data-lang="mbt"><code>test {
+  let greedy = @sample.StandardSampler::new(@sample.SamplingParams::greedy())
+  let logits : Array[Float] = [0.2, 2.4, 1.5, 0.1]
+  let pick = @spec.Sampler::sample(greedy, logits.copy(), [][:])
+  println("greedy=\{pick}")
+
+  let params = @sample.SamplingParams::new(
+    temperature=0.8,
+    top_k=2,
+    top_p=0.95,
+    min_p=0.05,
+    repeat_penalty=1.2,
+    seed=123UL,
+  )
+  let a = @sample.StandardSampler::new(params)
+  let b = @sample.StandardSampler::new(params)
+  let l1 : Array[Float] = [1.0, 2.0, 1.8, 0.2]
+  let l2 = l1.copy()
+  let t1 = @spec.Sampler::sample(a, l1, [1][:])
+  let t2 = @spec.Sampler::sample(b, l2, [1][:])
+  println("equal=\{t1 == t2} token=\{t1}")
+
+  let probs : Array[Float] = [1.0, 2.0, 3.0]
+  @sample.softmax_inplace(probs, 2.0)
+  println("softmax=\{probs}")
+}</code></pre>
+          </div>
+          <div class="output-plate">
+            <div class="output-head"><strong data-en="Printed output" data-zh="实际输出">Printed output</strong><span>native · assert passed</span></div>
+            <pre class="output-body">greedy=1
+equal=true token=2
+softmax=[0.18632373, 0.3071959, 0.5064804]</pre>
+          </div>
+          <p data-en="Two samplers built from the same params and history draw the same token, which is what makes browser specimens and regression vectors reproducible." data-zh="由相同参数与历史构造的两个采样器抽出相同 token，这正是浏览器样本与回归向量可复现的原因。">Two samplers built from the same params and history draw the same token, which is what makes browser specimens and regression vectors reproducible.</p>
+        </section>
+
+        <section class="chapter" id="constrained">
+          <div class="chapter-head"><span class="chapter-no">05</span><h2 data-en="Bind decoding to JSON Schema" data-zh="以 JSON Schema 约束解码">Bind decoding to JSON Schema</h2></div>
+          <p class="chapter-lede" data-en="JsonSchemaProcessor wraps a GrammarProcessor built on the moonpsec JSON prefix grammar and validates completed documents with moonschema. Tokens that would break the prefix or the final schema have their logits driven below minus one times ten to the twentieth." data-zh="JsonSchemaProcessor 包装基于 moonpsec JSON 前缀文法的 GrammarProcessor，并用 moonschema 校验完成的文档；会破坏前缀或最终 schema 的 token，其 logit 被压到负十的二十次方以下。">JsonSchemaProcessor wraps a GrammarProcessor built on the moonpsec JSON prefix grammar and validates completed documents with moonschema. Tokens that would break the prefix or the final schema have their logits driven below minus one times ten to the twentieth.</p>
+          <div class="code-plate">
+            <div class="code-plate-bar"><span>MoonBit · test</span><span class="marks" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <pre data-lang="mbt"><code>test {
+  let vocab = ["{", "\"ok\"", ":", "true", "false", "}", "bad"]
+  let raw =
+    #|{"type":"object","required":["ok"],"properties":{"ok":{"type":"boolean"}}}
+  let schema = @moonschema.Schema::new(
+    @moonjson.loads(raw[:], @moonjson.strict),
+  )
+  let proc = @sample.JsonSchemaProcessor::new(schema, vocab)
+  let logits = Array::make(vocab.length(), Float::from_int(1))
+  logits[6] = 100.0
+  @spec.LogitsProcessor::process(proc, logits, [][:])
+  println("bad_masked=\{logits[6] &lt; -1.0e20} first=\{@sample.argmax(logits[:])}")
+  for tid in [0, 1, 2, 3, 5] {
+    let step_logits = Array::make(vocab.length(), Float::from_int(1))
+    @spec.LogitsProcessor::process(proc, step_logits, [][:])
+    @spec.GrammarMask::advance(proc, tid, vocab[tid][:])
+  }
+  println("prefix=\{proc.prefix()} complete=\{@spec.GrammarMask::is_complete(proc)}")
+}</code></pre>
+          </div>
+          <div class="output-plate">
+            <div class="output-head"><strong data-en="Printed output" data-zh="实际输出">Printed output</strong><span>native · assert passed</span></div>
+            <pre class="output-body">bad_masked=true first=0
+prefix={"ok":true} complete=true</pre>
+          </div>
+          <p data-en="Even a logit of 100 on the token bad cannot survive the mask. For non-JSON languages, construct GrammarProcessor directly with any moonpsec Parser[Unit]; both processors implement LogitsProcessor and compose inside ProcessorChain." data-zh="即使给非法 token bad 设置 100 的 logit 也无法穿过掩码。对于非 JSON 语言，可直接用任意 moonpsec Parser[Unit] 构造 GrammarProcessor；两个处理器都实现 LogitsProcessor，可在 ProcessorChain 中组合。">Even a logit of 100 on the token bad cannot survive the mask. For non-JSON languages, construct GrammarProcessor directly with any moonpsec Parser[Unit]; both processors implement LogitsProcessor and compose inside ProcessorChain.</p>
+        </section>
+
+        <section class="chapter" id="batching">
+          <div class="chapter-head"><span class="chapter-no">06</span><h2 data-en="Batch streams under a budget" data-zh="在预算内连续批处理">Batch streams under a budget</h2></div>
+          <p class="chapter-lede" data-en="BatchScheduler advances decode steps for running sequences first, then admits waiting prompts while the step's token budget can hold their prefill. Completed sequences free their KV blocks immediately." data-zh="BatchScheduler 先为运行中序列推进一步解码，再在单步 token 预算足以容纳预填充时接纳等待提示词；完成的序列立即释放其 KV 块。">BatchScheduler advances decode steps for running sequences first, then admits waiting prompts while the step's token budget can hold their prefill. Completed sequences free their KV blocks immediately.</p>
+          <div class="code-plate">
+            <div class="code-plate-bar"><span>MoonBit · test</span><span class="marks" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <pre data-lang="mbt"><code>test {
+  let cfg = @spec.ModelConfig::new(
+    arch=@spec.Llama,
+    vocab_size=16,
+    hidden_size=8,
+    intermediate_size=16,
+    num_layers=1,
+    num_heads=2,
+    num_kv_heads=1,
+    head_dim=4,
+    max_seq_len=64,
+  )
+  let gguf = @weights.build_synthetic_gguf(cfg, seed=42UL)
+  let w = @weights.load_gguf(gguf[:])
+  let runner = @model.TransformerRunner::new(w)
+  let kv = @kv.PagedKvCache::new(num_layers=1, kv_dim=4, num_blocks=16)
+  let sampler = @sample.StandardSampler::new(@sample.SamplingParams::greedy())
+  let sched = @batch.BatchScheduler::new(max_batch_tokens=8, eos_token=2)
+  sched.enqueue(seq_id=10, prompt_tokens=[1, 9], max_tokens=2)
+  sched.enqueue(seq_id=20, prompt_tokens=[1, 4, 5], max_tokens=2)
+  let step1 = sched.step(runner, kv, sampler)
+  println("step1=\{step1} waiting=\{sched.waiting_count()} active=\{sched.active_count()}")
+  let step2 = sched.step(runner, kv, sampler)
+  println("step2=\{step2} finished=\{sched.finished_count()} used=\{kv.used_blocks()}")
+}</code></pre>
+          </div>
+          <div class="output-plate">
+            <div class="output-head"><strong data-en="Printed output" data-zh="实际输出">Printed output</strong><span>native · assert passed</span></div>
+            <pre class="output-body">step1=[(10, 3), (20, 11)] waiting=0 active=2
+step2=[(10, 12), (20, 4)] finished=2 used=0</pre>
+          </div>
+          <p data-en="Both sequences are admitted in the first step because their prompts fit inside the budget of eight tokens. Their second tokens complete max_tokens and release the paged blocks back to zero used." data-zh="两条序列的提示词都在八 token 预算内，因此首步即被接纳；第二步生成各自第二枚 token 后达到 max_tokens，分页块占用归零。">Both sequences are admitted in the first step because their prompts fit inside the budget of eight tokens. Their second tokens complete max_tokens and release the paged blocks back to zero used.</p>
+        </section>
+
+        <section class="chapter" id="speculation">
+          <div class="chapter-head"><span class="chapter-no">07</span><h2 data-en="Speculate, then verify" data-zh="先投机，再校验">Speculate, then verify</h2></div>
+          <p class="chapter-lede" data-en="SpeculativeDecoder drafts gamma tokens with a draft runner, then verifies them position by position against a target runner. At temperature zero a draft token is accepted exactly when the target argmax agrees; otherwise residual sampling corrects the distribution." data-zh="SpeculativeDecoder 先用草稿执行器生成 gamma 个 token，再由目标执行器逐位置校验。零温度下，草稿 token 仅在目标 argmax 一致时被接受；否则通过残差采样纠正分布。">SpeculativeDecoder drafts gamma tokens with a draft runner, then verifies them position by position against a target runner. At temperature zero a draft token is accepted exactly when the target argmax agrees; otherwise residual sampling corrects the distribution.</p>
+          <div class="code-plate">
+            <div class="code-plate-bar"><span>MoonBit · test</span><span class="marks" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <pre data-lang="mbt"><code>test {
+  let cfg = @spec.ModelConfig::new(
+    arch=@spec.Llama,
+    vocab_size=16,
+    hidden_size=8,
+    intermediate_size=16,
+    num_layers=1,
+    num_heads=2,
+    num_kv_heads=1,
+    head_dim=4,
+    max_seq_len=64,
+  )
+  let w = @weights.load_gguf(@weights.build_synthetic_gguf(cfg, seed=42UL)[:])
+  let runner = @model.TransformerRunner::new(w)
+  let draft_kv = @kv.PagedKvCache::new(num_layers=1, kv_dim=4, num_blocks=8)
+  let target_kv = @kv.PagedKvCache::new(num_layers=1, kv_dim=4, num_blocks=8)
+  let spec = @batch.SpeculativeDecoder::new(gamma=3)
+  let (tokens, accepted) = spec.step(
+    runner, draft_kv, runner, target_kv, 1, 1, 0, temperature=0.0,
+  )
+  println("accepted=\{accepted} tokens=\{tokens}")
+}</code></pre>
+          </div>
+          <div class="output-plate">
+            <div class="output-head"><strong data-en="Printed output" data-zh="实际输出">Printed output</strong><span>native · assert passed</span></div>
+            <pre class="output-body">accepted=3 tokens=[9, 3, 12, 11]</pre>
+          </div>
+          <p data-en="When draft and target are the same runner every one of the three drafts is accepted and a bonus token is sampled from the target: four tokens for three verification passes." data-zh="当草稿与目标为同一执行器时，三个草稿全部被接受，再由目标采样一枚奖励 token：三轮校验得到四个 token。">When draft and target are the same runner every one of the three drafts is accepted and a bonus token is sampled from the target: four tokens for three verification passes.</p>
+        </section>
+
+        <section class="chapter" id="backends">
+          <div class="chapter-head"><span class="chapter-no">08</span><h2 data-en="Swap backends and chat templates" data-zh="切换后端与对话模板">Swap backends and chat templates</h2></div>
+          <p class="chapter-lede" data-en="Engine::from_gguf takes a BackendKind; the CPU and WebNN paths agree token for token on the same weights. Chat templates, tokenization and GenerateRequest merging stay above the runner contract." data-zh="Engine::from_gguf 接受 BackendKind；在同一权重上 CPU 与 WebNN 路径 token 逐一一致。对话模板、分词与 GenerateRequest 合并位于执行器契约之上。">Engine::from_gguf takes a BackendKind; the CPU and WebNN paths agree token for token on the same weights. Chat templates, tokenization and GenerateRequest merging stay above the runner contract.</p>
+          <div class="code-plate">
+            <div class="code-plate-bar"><span>MoonBit · test</span><span class="marks" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <pre data-lang="mbt"><code>test {
+  let cfg = @spec.ModelConfig::new(
+    arch=@spec.Qwen2,
+    vocab_size=16,
+    hidden_size=8,
+    intermediate_size=16,
+    num_layers=1,
+    num_heads=2,
+    num_kv_heads=1,
+    head_dim=4,
+    max_seq_len=64,
+    qkv_bias=true,
+    rope=@spec.RopeSpec::new(n_dims=4, neox=true),
+  )
+  let gguf = @weights.build_synthetic_gguf(cfg, seed=42UL)
+  let cpu = @mooninfer.Engine::from_gguf(gguf[:], backend=@spec.BackendKind::Cpu)
+  let npu = @mooninfer.Engine::from_gguf(gguf[:], backend=@spec.BackendKind::Wnpu)
+  let a = cpu.generate_tokens([1, 3, 5][:], max_tokens=4)
+  let b = npu.generate_tokens([1, 3, 5][:], max_tokens=4)
+  println("same=\{a.tokens == b.tokens} tokens=\{a.tokens}")
+  let prompt = @mooninfer.render_chat(
+    [@mooninfer.ChatMessage::new(role="user", content="Hi")][:],
+    template=@mooninfer.ChatTemplate::ChatMl,
+  )
+  println("chat_ok=\{prompt.has_prefix("&lt;|im_start|&gt;user") &amp;&amp; prompt.has_suffix("&lt;|im_start|&gt;assistant\n")}")
+  let req = @spec.GenerateRequest::new(prompt="hi", max_tokens=4)
+  let resolved = @spec.GenerateRequest::resolve(config=req, max_tokens=8)
+  println("resolved=\{resolved.max_tokens} prompt=\{resolved.prompt}")
+}</code></pre>
+          </div>
+          <div class="output-plate">
+            <div class="output-head"><strong data-en="Printed output" data-zh="实际输出">Printed output</strong><span>native · assert passed</span></div>
+            <pre class="output-body">same=true tokens=[9, 1, 7, 9]
+chat_ok=true
+resolved=8 prompt=hi</pre>
+          </div>
+          <div class="callout">
+            <strong data-en="Chat template" data-zh="对话模板">Chat template</strong>
+            <p data-en="render_chat with ChatMl emits &lt;|im_start|&gt;user / Hi / &lt;|im_end|&gt; followed by the assistant turn; the same text is passed to GenerateRequest and then encoded by the engine." data-zh="render_chat 使用 ChatMl 时输出 &lt;|im_start|&gt;user / Hi / &lt;|im_end|&gt;，随后接助手回合；这段文本交给 GenerateRequest 后由引擎编码。">render_chat with ChatMl emits &lt;|im_start|&gt;user / Hi / &lt;|im_end|&gt; followed by the assistant turn; the same text is passed to GenerateRequest and then encoded by the engine.</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap">
+      <div class="colophon-grid">
+        <div class="colophon-brand">
+          <img src="assets/logo.svg" alt="" width="38" height="38">
+          <div>
+            <strong>mooninfer</strong>
+            <p data-en="A lightweight inference press for MoonBit, set in Cormorant Garamond and EB Garamond and bound to run on four targets." data-zh="面向 MoonBit 的轻量推理印本，以 Cormorant Garamond 与 EB Garamond 排印，可在四个目标上运行。">A lightweight inference press for MoonBit, set in Cormorant Garamond and EB Garamond and bound to run on four targets.</p>
+          </div>
+        </div>
+        <div>
+          <h2 data-en="Contents" data-zh="目录">Contents</h2>
+          <div class="colophon-links">
+            <a href="index.html" data-en="Overview" data-zh="总览">Overview</a>
+            <a href="guide.html" data-en="Guide" data-zh="指南">Guide</a>
+            <a href="api.html" data-en="API" data-zh="接口">API</a>
+            <a href="showcase.html" data-en="Workbench" data-zh="工作台">Workbench</a>
+          </div>
+        </div>
+        <div>
+          <h2 data-en="Imprint" data-zh="出版信息">Imprint</h2>
+          <div class="colophon-links">
+            <a href="https://github.com/moonbitstack/mooninfer" target="_blank" rel="noopener">GitHub repository</a>
+            <a href="https://mooncakes.io/docs/moonbitstack/mooninfer" target="_blank" rel="noopener">mooncakes.io</a>
+            <a href="LICENSE" data-en="Apache-2.0 licence" data-zh="Apache-2.0 许可">Apache-2.0 licence</a>
+          </div>
+          <p class="colophon-small" data-en="Clarendon Series in Computing · moonbitstack" data-zh="Clarendon 计算丛书 · moonbitstack">Clarendon Series in Computing · moonbitstack</p>
+        </div>
+      </div>
+      <div class="colophon-rule">
+        <span>Clarendon Series in Computing</span>
+        <span data-en="Four targets · wasm · wasm-gc · js · native" data-zh="四目标 · wasm · wasm-gc · js · native">Four targets · wasm · wasm-gc · js · native</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

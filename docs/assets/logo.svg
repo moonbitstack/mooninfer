@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="mooninfer-logo-title mooninfer-logo-desc">
+  <title id="mooninfer-logo-title">mooninfer</title>
+  <desc id="mooninfer-logo-desc">A flowing quill feather with a burnished gold shaft and nib, its vane slit by negative space into a quiet italic i.</desc>
+  <defs>
+    <linearGradient id="mi-vane" x1="46" y1="198" x2="212" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#07182e"/>
+      <stop offset="0.4" stop-color="#144675"/>
+      <stop offset="0.76" stop-color="#3b78ad"/>
+      <stop offset="1" stop-color="#f0d69f"/>
+    </linearGradient>
+    <linearGradient id="mi-gold" x1="34" y1="208" x2="208" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7d5420"/>
+      <stop offset="0.48" stop-color="#d8b16c"/>
+      <stop offset="1" stop-color="#f9eccd"/>
+    </linearGradient>
+    <mask id="mi-plume">
+      <path fill="black" d="M0 0H240V240H0Z"/>
+      <path fill="white" d="M214 22 C184 24 148 34 118 52 C92 66 70 88 58 116 C50 136 48 160 54 184 C62 174 72 166 84 160 C78 156 74 150 72 144 C84 150 100 152 112 148 C124 144 136 136 146 126 C150 132 150 140 146 148 C160 140 174 124 184 106 C198 84 208 56 214 22 Z"/>
+      <path fill="none" stroke="black" stroke-width="4.2" stroke-linecap="round" d="M196 42 C164 52 134 68 108 92"/>
+      <path fill="none" stroke="black" stroke-width="3.8" stroke-linecap="round" d="M178 96 C154 108 132 124 112 144"/>
+      <path fill="none" stroke="black" stroke-width="3.6" stroke-linecap="round" d="M109 113 C98 132 90 154 86 176"/>
+      <path fill="none" stroke="black" stroke-width="3.2" stroke-linecap="round" d="M78 84 C74 102 72 122 74 140"/>
+    </mask>
+  </defs>
+  <path fill="url(#mi-vane)" stroke="#f3ddb0" stroke-opacity="0.38" stroke-width="1.4" stroke-linejoin="round" mask="url(#mi-plume)" d="M214 22 C184 24 148 34 118 52 C92 66 70 88 58 116 C50 136 48 160 54 184 C62 174 72 166 84 160 C78 156 74 150 72 144 C84 150 100 152 112 148 C124 144 136 136 146 126 C150 132 150 140 146 148 C160 140 174 124 184 106 C198 84 208 56 214 22 Z"/>
+  <path fill="none" stroke="url(#mi-gold)" stroke-width="7.5" stroke-linecap="round" d="M48 198 C96 160 148 110 206 30"/>
+  <g transform="rotate(40 44 204)">
+    <path fill="url(#mi-gold)" stroke="#fbf3e0" stroke-width="1.6" stroke-linejoin="round" d="M44 222 C36 212 32 200 34 188 C36 180 40 174 44 170 C48 174 52 180 54 188 C56 200 52 212 44 222 Z"/>
+    <path fill="#081a31" d="M44 220 L45.2 198 L42.8 198 Z"/>
+    <circle cx="44" cy="195" r="3.1" fill="#081a31"/>
+  </g>
+</svg>
