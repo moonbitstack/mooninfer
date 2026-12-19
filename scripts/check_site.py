@@ -122,7 +122,7 @@ def check_pages(errors: list[str]) -> dict[str, str]:
             ('name="description"', "description meta missing"),
             ('href="assets/site.css"', "site.css not linked"),
             ("assets/site.js", "site.js not loaded"),
-            ("assets/logo.svg", "logo not wired into the page chrome"),
+            ('viewBox="0 0 240 240"', "inline logo SVG missing from page chrome"),
             ("data-read-progress", "reading progress marker missing"),
             ("data-lang-toggle", "language toggle missing"),
             ("data-theme-switch", "edition trigger missing"),

@@ -188,9 +188,10 @@ input, textarea, select, [contenteditable="true"] {
   height: 30px;
 }
 
-html[data-theme="dark"] .imprint-mark,
-html[data-theme="dark"] .colophon-brand img {
-  filter: invert(0.94);
+.imprint-mark,
+.colophon-mark {
+  color: var(--ink);
+  flex: 0 0 auto;
 }
 
 .imprint-word {
@@ -543,13 +544,13 @@ body::-webkit-scrollbar,
 /* ── Homepage ── */
 
 .frontispiece {
-  padding: 112px 0 72px;
+  padding: 56px 0 48px;
 }
 
 .frontispiece-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 72px;
+  gap: 44px;
 }
 
 .entry-meta {
@@ -622,7 +623,7 @@ body::-webkit-scrollbar,
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
-  margin: 64px 0 0;
+  margin: 36px 0 0;
   padding-top: 24px;
   border-top: 1px solid var(--rule);
 }
@@ -2139,7 +2140,7 @@ figcaption {
   align-items: start;
 }
 
-.colophon-brand img {
+.colophon-brand svg {
   width: 30px;
   height: 30px;
 }

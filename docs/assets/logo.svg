@@ -1,10 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="mooninfer-logo-title mooninfer-logo-desc">
   <title id="mooninfer-logo-title">mooninfer</title>
   <desc id="mooninfer-logo-desc">Four interlocking round loops in a pinwheel, each with a tangential arm turning toward one central dot. The loops read as the four build targets wasm, wasm-gc, js and native converging on a single decoded token.</desc>
+  <style>
+    .mi-a { stop-color: #262623; }
+    .mi-b { stop-color: #0f0f0e; }
+    @media (prefers-color-scheme: dark) {
+      .mi-a { stop-color: #f4f4f6; }
+      .mi-b { stop-color: #d4d4d8; }
+    }
+  </style>
   <defs>
     <linearGradient id="mi-ink" x1="42" y1="42" x2="198" y2="198" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#262623"/>
-      <stop offset="1" stop-color="#0f0f0e"/>
+      <stop class="mi-a" offset="0" stop-color="#262623"/>
+      <stop class="mi-b" offset="1" stop-color="#0f0f0e"/>
     </linearGradient>
   </defs>
   <g fill="none" stroke="url(#mi-ink)" stroke-width="17.5" stroke-linecap="butt" stroke-linejoin="round">
