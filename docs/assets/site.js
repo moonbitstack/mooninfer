@@ -169,7 +169,7 @@
     root.setAttribute("data-mode", mode);
     root.style.colorScheme = resolved;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", resolved === "dark" ? "#081426" : "#f2ebda");
+    if (meta) meta.setAttribute("content", resolved === "dark" ? "#0e0e0d" : "#ffffff");
     paintThemeControls();
   }
 

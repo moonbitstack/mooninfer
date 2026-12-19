@@ -5,11 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>API Reference — mooninfer</title>
   <meta name="description" content="Complete API reference for mooninfer generated from package interfaces and doc comments: every package, type, function, method, error, trait and re-export.">
-  <meta name="theme-color" content="#f2ebda">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cpath%20fill='%230e3a66'%20stroke='%23f3ddb0'%20stroke-width='1.4'%20d='M56%205C41%208%2027%2015%2018%2027C12%2035%209%2045%2010%2055C17%2050%2025%2046%2032%2040C43%2031%2051%2020%2056%205Z'/%3E%3Cpath%20fill='none'%20stroke='%23b68a45'%20stroke-width='3'%20stroke-linecap='round'%20d='M13%2053C26%2041%2040%2027%2052%2011'/%3E%3Cpath%20fill='%23b68a45'%20d='M8%2057C8%2052%2011%2049%2015%2048C15%2053%2013%2057%209%2059Z'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23141413'/%3E%3Ccircle%20cx='30'%20cy='32'%20r='17'%20fill='none'%20stroke='%23ffffff'%20stroke-width='5'/%3E%3Cpath%20d='M26%2032H48M41%2025L48%2032L41%2039'%20fill='none'%20stroke='%23ffffff'%20stroke-width='5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/site.css">
   <script>
     (function () {
@@ -34,12 +31,6 @@
 </head>
 <body>
   <header class="masthead">
-    <div class="imprint-strip">
-      <div class="wrap">
-        <span>Clarendon Series in Computing · Vol. I</span>
-        <span data-en="MoonBit · Folio 03" data-zh="MoonBit · 第 03 对开页">MoonBit · Folio 03</span>
-      </div>
-    </div>
     <div class="wrap masthead-main">
       <a class="imprint" href="index.html" aria-label="mooninfer home">
         <img class="imprint-mark" src="assets/logo.svg" alt="" width="48" height="48">
@@ -54,9 +45,9 @@
       </nav>
       <div class="masthead-tools">
         <button class="tool-btn lang-toggle" type="button" data-lang-toggle aria-label="Read this page in Chinese">ZH</button>
-        <button class="impression-trigger" type="button" data-theme-switch aria-expanded="false" aria-controls="impression-panel" title="Edition and daylight timezone">
+        <button class="impression-trigger" type="button" data-theme-switch aria-expanded="false" aria-controls="impression-panel" title="Theme and daylight timezone">
           <span class="swatch" aria-hidden="true"></span>
-          <span><span class="impression-word" data-en="Edition" data-zh="版式">Edition</span> · <span data-theme-label>System</span></span>
+          <span><span class="impression-word" data-en="Theme" data-zh="主题">Theme</span> · <span data-theme-label>System</span></span>
           <span class="chev" aria-hidden="true"></span>
         </button>
         <a class="tool-btn" href="https://github.com/moonbitstack/mooninfer" target="_blank" rel="noopener" aria-label="GitHub repository">
@@ -66,10 +57,10 @@
     </div>
     <span class="reading-rule" data-read-progress aria-hidden="true"></span>
     <div class="impression-panel" id="impression-panel" data-theme-panel hidden>
-      <h2 data-en="Paper &amp; hour" data-zh="纸面与时辰">Paper &amp; hour</h2>
-      <p class="panel-lead" data-en="Follow the system, pin a surface, or let the page turn with daylight hours in an IANA timezone." data-zh="跟随系统、固定纸面，或按指定 IANA 时区的白昼与夜间自动切换。">Follow the system, pin a surface, or let the page turn with daylight hours in an IANA timezone.</p>
+      <h2 data-en="Theme &amp; time" data-zh="主题与时间">Theme &amp; time</h2>
+      <p class="panel-lead" data-en="Follow the system, pin light or dark, or switch automatically with daylight hours in an IANA timezone." data-zh="跟随系统、固定浅色或深色，或按指定 IANA 时区的白昼时段自动切换。">Follow the system, pin a surface, or let the page turn with daylight hours in an IANA timezone.</p>
       <div class="impression-group">
-        <span class="impression-label" data-en="Surface" data-zh="纸面">Surface</span>
+        <span class="impression-label" data-en="Appearance" data-zh="外观">Appearance</span>
         <div class="impression-grid" role="group" aria-label="Theme">
           <button class="impression-option" type="button" data-theme-option="system" data-en="System" data-zh="系统">System</button>
           <button class="impression-option" type="button" data-theme-option="light" data-en="Light" data-zh="浅色">Light</button>
@@ -104,7 +95,7 @@
           <p class="page-front-lede" data-en="Generated from every pkg.generated.mbti interface and /// doc comment. Grouped by package, with the full signature of each type, value, error, trait, re-export and implementation." data-zh="由各包 pkg.generated.mbti 与 /// 文档注释生成，按包分组，完整列出每个类型、值、错误、trait、重导出与实现的签名。">Generated from every pkg.generated.mbti interface and /// doc comment. Grouped by package, with the full signature of each type, value, error, trait, re-export and implementation.</p>
         </div>
         <div class="page-meta">
-          <span><span data-en="Edition" data-zh="版本">Edition</span> <strong>v<!-- version -->0.2.0<!-- /version --></strong></span>
+          <span><span data-en="Version" data-zh="版本">Version</span> <strong>v<!-- version -->0.2.0<!-- /version --></strong></span>
           <span><span data-en="Packages" data-zh="公开包">Packages</span> <strong><!-- packages -->9<!-- /packages --></strong></span>
           <span><span data-en="Entries" data-zh="接口条目">Entries</span> <strong><!-- items -->147<!-- /items --></strong></span>
           <span><span data-en="Targets" data-zh="构建目标">Targets</span> <strong><!-- targets -->4<!-- /targets --></strong></span>
@@ -1174,7 +1165,7 @@ pub(all) struct TokenDelta {
           <img src="assets/logo.svg" alt="" width="38" height="38">
           <div>
             <strong>mooninfer</strong>
-            <p data-en="A lightweight inference press for MoonBit, set in Cormorant Garamond and EB Garamond and bound to run on four targets." data-zh="面向 MoonBit 的轻量推理印本，以 Cormorant Garamond 与 EB Garamond 排印，可在四个目标上运行。">A lightweight inference press for MoonBit, set in Cormorant Garamond and EB Garamond and bound to run on four targets.</p>
+            <p data-en="A small inference engine for MoonBit: GGUF and Safetensors weights, paged KV caches, constrained decoding, compiled to four targets." data-zh="面向 MoonBit 的小型推理引擎：GGUF 与 Safetensors 权重、分页 KV 缓存、受限解码，编译到四个目标。">A small inference engine for MoonBit: GGUF and Safetensors weights, paged KV caches, constrained decoding, compiled to four targets.</p>
           </div>
         </div>
         <div>
@@ -1187,17 +1178,17 @@ pub(all) struct TokenDelta {
           </div>
         </div>
         <div>
-          <h2 data-en="Imprint" data-zh="出版信息">Imprint</h2>
+          <h2 data-en="Links" data-zh="链接">Links</h2>
           <div class="colophon-links">
             <a href="https://github.com/moonbitstack/mooninfer" target="_blank" rel="noopener">GitHub repository</a>
             <a href="https://mooncakes.io/docs/moonbitstack/mooninfer" target="_blank" rel="noopener">mooncakes.io</a>
             <a href="LICENSE" data-en="Apache-2.0 licence" data-zh="Apache-2.0 许可">Apache-2.0 licence</a>
           </div>
-          <p class="colophon-small" data-en="Clarendon Series in Computing · moonbitstack" data-zh="Clarendon 计算丛书 · moonbitstack">Clarendon Series in Computing · moonbitstack</p>
+          <p class="colophon-small" data-en="moonbitstack · mooninfer" data-zh="moonbitstack · mooninfer">moonbitstack · mooninfer</p>
         </div>
       </div>
       <div class="colophon-rule">
-        <span>Clarendon Series in Computing</span>
+        <span>moonbitstack/mooninfer</span>
         <span data-en="Four targets · wasm · wasm-gc · js · native" data-zh="四目标 · wasm · wasm-gc · js · native">Four targets · wasm · wasm-gc · js · native</span>
       </div>
     </div>
