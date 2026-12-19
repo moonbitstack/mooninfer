@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooninfer/examples/browser"
+
+// Values
+pub fn demo_batch(Int32, Int32) -> String
+
+pub fn demo_kv(Int32, Int32, Int32) -> String
+
+pub fn demo_sampling(Double, Int32, Double, Double, Double) -> String
+
+pub fn demo_schema(Int32) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

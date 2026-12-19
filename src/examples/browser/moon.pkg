@@ -1,0 +1,17 @@
+import {
+  "moonbitlang/core/json",
+  "moonbitstack/mooninfer/batch",
+  "moonbitstack/mooninfer/kv",
+  "moonbitstack/mooninfer/model",
+  "moonbitstack/mooninfer/sample",
+  "moonbitstack/mooninfer/spec",
+  "moonbitstack/mooninfer/weights",
+  "moonbitstack/moonjson",
+  "moonbitstack/moonschema",
+}
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+pkgtype(kind: "foreign_library")
