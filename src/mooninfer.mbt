@@ -49,6 +49,7 @@ pub using @model {type TransformerRunner}
 pub using @batch {type BatchScheduler, type SeqEntry, type SpeculativeDecoder}
 
 ///|
+/// Stateful inference facade binding weights, a model runner, a KV cache and optional tokenizer.
 pub struct Engine {
   weights : @weights.Weights
   runner : &@spec.ModelRunner
@@ -99,6 +100,7 @@ fn build_piece_tokenizer(vocab : Array[String]) -> @moontoken.Tokenizer? {
 }
 
 ///|
+/// Load a GGUF buffer, build a runner on `backend`, allocate a paged KV cache and construct an engine.
 pub fn Engine::from_gguf(
   data : BytesView,
   backend~ : @spec.BackendKind = @spec.Cpu,
@@ -125,6 +127,7 @@ pub fn Engine::from_gguf(
 }
 
 ///|
+/// Load Safetensors with explicit configuration and vocabulary into an engine.
 pub fn Engine::from_safetensors(
   data : BytesView,
   config : @spec.ModelConfig,
@@ -152,6 +155,7 @@ pub fn Engine::from_safetensors(
 }
 
 ///|
+/// Assemble an engine from already-built weights, runner, KV cache and an optional tokenizer.
 pub fn Engine::from_runner(
   weights : @weights.Weights,
   runner : &@spec.ModelRunner,
@@ -162,11 +166,13 @@ pub fn Engine::from_runner(
 }
 
 ///|
+/// Return the underlying model configuration.
 pub fn Engine::config(self : Engine) -> @spec.ModelConfig {
   self.weights.config()
 }
 
 ///|
+/// Encode text into token ids using the piece tokenizer, optional BOS and vocabulary bounds.
 pub fn Engine::encode(
   self : Engine,
   text : StringView,
@@ -200,6 +206,7 @@ pub fn Engine::encode(
 }
 
 ///|
+/// Decode token ids into text using the vocabulary or tokenizer, falling back to bracket ids.
 pub fn Engine::decode(self : Engine, tokens : ArrayView[Int32]) -> String {
   let vocab = self.weights.vocab()
   if vocab.length() > 0 {
@@ -224,6 +231,7 @@ pub fn Engine::decode(self : Engine, tokens : ArrayView[Int32]) -> String {
 }
 
 ///|
+/// Decode a single token id into its text piece.
 pub fn Engine::decode_token(self : Engine, token_id : Int32) -> String {
   self.decode([token_id][:])
 }
@@ -239,6 +247,7 @@ fn ends_with_any(text : String, stops : Array[String]) -> Bool {
 }
 
 ///|
+/// Run autoregressive decoding over prompt tokens with sampling, processors, stop sequences and a token callback.
 pub fn Engine::generate_tokens(
   self : Engine,
   prompt_tokens : ArrayView[Int32],
@@ -314,6 +323,7 @@ pub fn Engine::generate_tokens(
 }
 
 ///|
+/// Encode a `GenerateRequest` prompt and generate from it.
 pub fn Engine::generate(
   self : Engine,
   request : @spec.GenerateRequest,
@@ -333,6 +343,7 @@ pub fn Engine::generate(
 }
 
 ///|
+/// Render chat messages into a prompt string using ChatML, Llama3 or plain template formatting.
 pub fn render_chat(
   messages : ArrayView[@spec.ChatMessage],
   template~ : @spec.ChatTemplate = @spec.ChatMl,
@@ -365,6 +376,7 @@ pub fn render_chat(
 }
 
 ///|
+/// Render chat messages with a template and generate the assistant reply.
 pub fn Engine::chat(
   self : Engine,
   messages : ArrayView[@spec.ChatMessage],

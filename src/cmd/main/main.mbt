@@ -1,4 +1,5 @@
 ///|
+/// Build the mooninfer command specification with `run` and `inspect` subcommands.
 pub fn cli_spec() -> @mooncli.Spec {
   let run_cmd = @mooncli.Spec::of(
     "run",

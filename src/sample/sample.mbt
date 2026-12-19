@@ -1,4 +1,5 @@
 ///|
+/// Sampling controls: temperature, Top-K, Top-P, Min-P, repeat penalty and PRNG seed.
 pub(all) struct SamplingParams {
   temperature : Float
   top_k : Int32
@@ -9,6 +10,7 @@ pub(all) struct SamplingParams {
 }
 
 ///|
+/// Construct sampling parameters with library defaults (temperature 0, Top-K 40, Top-P 0.95).
 pub fn SamplingParams::new(
   temperature~ : Float = 0.0,
   top_k~ : Int32 = 40,
@@ -21,11 +23,13 @@ pub fn SamplingParams::new(
 }
 
 ///|
+/// Return parameters for deterministic greedy argmax decoding.
 pub fn SamplingParams::greedy() -> SamplingParams {
   SamplingParams::new(temperature=0.0, top_k=1, top_p=1.0)
 }
 
 ///|
+/// Seeded sampler implementing `Sampler` with temperature, Top-K, Top-P, Min-P and repeat penalty.
 pub struct StandardSampler {
   params : SamplingParams
   rng : @moonrand.StdRng
@@ -41,6 +45,7 @@ fn seed_bytes(seed : UInt64) -> Bytes {
 }
 
 ///|
+/// Create a seeded sampler from `SamplingParams`.
 pub fn StandardSampler::new(params : SamplingParams) -> StandardSampler {
   { params, rng: @moonrand.seeded(seed_bytes(params.seed)[:]), }
 }
@@ -65,6 +70,7 @@ fn apply_repeat_penalty(
 }
 
 ///|
+/// Return the index of the largest logit or raise `InvalidRequest` for empty logits.
 pub fn argmax(logits : ArrayView[Float]) -> Int32 raise @spec.Refused {
   if logits.length() == 0 {
     raise @spec.InvalidRequest("empty logits")
@@ -81,6 +87,7 @@ pub fn argmax(logits : ArrayView[Float]) -> Int32 raise @spec.Refused {
 }
 
 ///|
+/// Replace logits with temperature-scaled softmax probabilities in place.
 pub fn softmax_inplace(logits : Array[Float], temperature : Float) -> Unit {
   if logits.length() == 0 {
     return
@@ -185,6 +192,7 @@ pub struct ProcessorChain {
 }
 
 ///|
+/// Create a processor chain from an initial list of `LogitsProcessor` references.
 pub fn ProcessorChain::new(
   processors : Array[&@spec.LogitsProcessor],
 ) -> ProcessorChain {
@@ -192,6 +200,7 @@ pub fn ProcessorChain::new(
 }
 
 ///|
+/// Append a processor to the chain.
 pub fn ProcessorChain::push(
   self : ProcessorChain,
   processor : &@spec.LogitsProcessor,
@@ -220,6 +229,7 @@ pub struct GrammarProcessor {
 }
 
 ///|
+/// Create a grammar mask processor from a moonpsec parser and vocabulary pieces.
 pub fn GrammarProcessor::new(
   parser : @moonpsec.Parser[Unit],
   vocab : Array[String],
@@ -228,6 +238,7 @@ pub fn GrammarProcessor::new(
 }
 
 ///|
+/// Return the generated prefix currently accepted by the parser.
 pub fn GrammarProcessor::prefix(self : GrammarProcessor) -> String {
   self.prefix
 }
@@ -361,6 +372,7 @@ pub struct JsonSchemaProcessor {
 }
 
 ///|
+/// Create a schema-constrained processor combining the JSON prefix grammar with `moonschema` validation.
 pub fn JsonSchemaProcessor::new(
   schema : @moonschema.Schema,
   vocab : Array[String],
@@ -369,6 +381,7 @@ pub fn JsonSchemaProcessor::new(
 }
 
 ///|
+/// Return the constrained JSON prefix generated so far.
 pub fn JsonSchemaProcessor::prefix(self : JsonSchemaProcessor) -> String {
   self.grammar.prefix()
 }

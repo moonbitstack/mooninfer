@@ -1,4 +1,5 @@
 ///|
+/// Errors caused by invalid configuration, missing weights, shape mismatch, unsupported architecture, backend failure, tokenization, grammar or request validation.
 #derive(Eq, @debug.Debug)
 pub(all) suberror Refused {
   InvalidConfig(String)
@@ -26,6 +27,7 @@ pub impl Show for Refused with fn output(self, logger) {
 }
 
 ///|
+/// Capacity limits exceeded: context length, paged KV capacity or batch token budget.
 #derive(Eq, @debug.Debug)
 pub(all) suberror Exceeded {
   ContextLength(limit~ : Int32, got~ : Int32)
@@ -46,6 +48,7 @@ pub impl Show for Exceeded with fn output(self, logger) {
 }
 
 ///|
+/// Transformer architecture family understood by the runtime.
 #derive(Eq, @debug.Debug)
 pub(all) enum Arch {
   Llama
@@ -55,6 +58,7 @@ pub(all) enum Arch {
 }
 
 ///|
+/// Return the GGUF architecture prefix such as `llama`, `qwen2` or `qwen3`.
 pub fn Arch::prefix(self : Arch) -> String {
   match self {
     Llama => "llama"
@@ -70,6 +74,7 @@ pub impl Show for Arch with fn output(self, logger) {
 }
 
 ///|
+/// Rotary position embedding parameters.
 #derive(Eq, @debug.Debug)
 pub(all) struct RopeSpec {
   n_dims : Int32
@@ -79,6 +84,7 @@ pub(all) struct RopeSpec {
 }
 
 ///|
+/// Build a `RopeSpec` with `n_dims` rotated dimensions and optional frequency base, scale and NeoX pairing.
 pub fn RopeSpec::new(
   n_dims~ : Int32,
   freq_base~ : Float = 10000.0,
@@ -89,6 +95,7 @@ pub fn RopeSpec::new(
 }
 
 ///|
+/// Complete transformer hyperparameters needed to build weights, caches and forward graphs.
 #derive(Eq, @debug.Debug)
 pub(all) struct ModelConfig {
   arch : Arch
@@ -110,6 +117,7 @@ pub(all) struct ModelConfig {
 }
 
 ///|
+/// Validate dimensions and build a `ModelConfig`; rejects impossible shapes and odd RoPE widths.
 pub fn ModelConfig::new(
   arch~ : Arch,
   vocab_size~ : Int32,
@@ -165,21 +173,25 @@ pub fn ModelConfig::new(
 }
 
 ///|
+/// Width of one token key or value vector (`num_kv_heads * head_dim`).
 pub fn ModelConfig::kv_dim(self : ModelConfig) -> Int32 {
   self.num_kv_heads * self.head_dim
 }
 
 ///|
+/// Width of the per-token query projection (`num_heads * head_dim`).
 pub fn ModelConfig::q_dim(self : ModelConfig) -> Int32 {
   self.num_heads * self.head_dim
 }
 
 ///|
+/// Number of query heads sharing one KV head in grouped-query attention.
 pub fn ModelConfig::kv_group_size(self : ModelConfig) -> Int32 {
   self.num_heads / self.num_kv_heads
 }
 
 ///|
+/// Execution backend selector passed to weight loading and `Engine::from_gguf`.
 #derive(Eq, @debug.Debug)
 pub(all) enum BackendKind {
   Cpu
@@ -189,6 +201,7 @@ pub(all) enum BackendKind {
 }
 
 ///|
+/// Why generation ended.
 #derive(Eq, @debug.Debug)
 pub(all) enum StopReason {
   Eos
@@ -198,6 +211,7 @@ pub(all) enum StopReason {
 }
 
 ///|
+/// Prompt and decoding request passed to `Engine::generate`.
 #derive(Eq, @debug.Debug)
 pub(all) struct GenerateRequest {
   prompt : String
@@ -207,6 +221,7 @@ pub(all) struct GenerateRequest {
 }
 
 ///|
+/// Create a generation request with default maximum tokens, empty stop sequences and BOS enabled.
 pub fn GenerateRequest::new(
   prompt~ : String,
   max_tokens~ : Int32 = 64,
@@ -302,6 +317,7 @@ pub fn GenerateRequest::resolve(
 }
 
 ///|
+/// One streamed token emitted by a generation callback.
 #derive(Eq, @debug.Debug)
 pub(all) struct TokenDelta {
   token_id : Int32
@@ -310,6 +326,7 @@ pub(all) struct TokenDelta {
 }
 
 ///|
+/// Completed generation output: decoded text, token ids, prompt length, generated count and stop reason.
 #derive(Eq, @debug.Debug)
 pub(all) struct GenerateResult {
   text : String
@@ -320,6 +337,7 @@ pub(all) struct GenerateResult {
 }
 
 ///|
+/// A single chat turn with a role and content string.
 #derive(Eq, @debug.Debug)
 pub(all) struct ChatMessage {
   role : String
@@ -327,11 +345,13 @@ pub(all) struct ChatMessage {
 }
 
 ///|
+/// Create a chat message from a role and content.
 pub fn ChatMessage::new(role~ : String, content~ : String) -> ChatMessage {
   { role, content, }
 }
 
 ///|
+/// Chat prompt formatting family: ChatML, Llama3, plain or a named custom template.
 #derive(Eq, @debug.Debug)
 pub(all) enum ChatTemplate {
   ChatMl
@@ -381,6 +401,7 @@ pub(open) trait ModelRunner {
 }
 
 ///|
+/// Extract an owned `Array[Float]` from a tensor, converting any tensor error into `ShapeMismatch`.
 pub fn require_ggml_f32(t : @tensor.Tensor) -> Array[Float] raise Refused {
   t.to_f32() catch {
     err => raise ShapeMismatch("\{err}")

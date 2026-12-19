@@ -1,4 +1,5 @@
 ///|
+/// Model runner that builds and executes moonggml forward graphs on a backend schedule.
 pub struct TransformerRunner {
   weights : @weights.Weights
   backends : Array[&@backend.Backend]
@@ -18,6 +19,7 @@ fn make_sched(backends : Array[&@backend.Backend]) -> @sched.Sched {
 }
 
 ///|
+/// Create a runner from weights and backend references, defaulting to the CPU backend.
 pub fn TransformerRunner::new(
   weights : @weights.Weights,
   backends~ : Array[&@backend.Backend] = [@cpu.Cpu::new()],
@@ -26,6 +28,7 @@ pub fn TransformerRunner::new(
 }
 
 ///|
+/// Create a runner using a provided `moonwgpu.Device` followed by a CPU fallback.
 pub fn TransformerRunner::from_wgpu_device(
   weights : @weights.Weights,
   device : @moonwgpu.Device,
@@ -39,6 +42,7 @@ pub fn TransformerRunner::from_wgpu_device(
 }
 
 ///|
+/// Create a runner configured from a `BackendKind` (CPU, Wgpu, Wnpu or Auto).
 pub fn TransformerRunner::from_kind(
   weights : @weights.Weights,
   kind : @spec.BackendKind,

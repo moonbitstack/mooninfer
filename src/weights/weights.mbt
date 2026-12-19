@@ -1,4 +1,5 @@
 ///|
+/// Loaded model weights: validated config, canonical GGUF-named tensors, vocabulary and optional chat template.
 pub struct Weights {
   config : @spec.ModelConfig
   tensors : Map[String, @tensor.Tensor]
@@ -7,26 +8,31 @@ pub struct Weights {
 }
 
 ///|
+/// Return the model configuration inferred when the weights were loaded.
 pub fn Weights::config(self : Weights) -> @spec.ModelConfig {
   self.config
 }
 
 ///|
+/// Return the vocabulary strings read from GGUF metadata, or an empty array when absent.
 pub fn Weights::vocab(self : Weights) -> Array[String] {
   self.vocab
 }
 
 ///|
+/// Return the raw chat template metadata string, if the file carried one.
 pub fn Weights::chat_template(self : Weights) -> String? {
   self.chat_template
 }
 
 ///|
+/// Look up an optional tensor by canonical GGUF name.
 pub fn Weights::get(self : Weights, name : String) -> @tensor.Tensor? {
   self.tensors.get(name)
 }
 
 ///|
+/// Return a tensor by canonical GGUF name or raise `MissingWeight`.
 pub fn Weights::require(
   self : Weights,
   name : String,
@@ -38,6 +44,7 @@ pub fn Weights::require(
 }
 
 ///|
+/// List all stored tensor names.
 pub fn Weights::tensor_names(self : Weights) -> Array[String] {
   let out : Array[String] = []
   for k, _ in self.tensors {

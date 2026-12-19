@@ -16,6 +16,7 @@ pub struct PagedKvCache {
 }
 
 ///|
+/// Allocate `num_blocks` physical blocks of `block_size * kv_dim` slots per layer with an empty free list.
 pub fn PagedKvCache::new(
   num_layers~ : Int32,
   kv_dim~ : Int32,
@@ -57,16 +58,19 @@ pub fn PagedKvCache::new(
 }
 
 ///|
+/// Number of physical blocks not currently in the free list.
 pub fn PagedKvCache::used_blocks(self : PagedKvCache) -> Int32 {
   self.num_blocks - self.free_list.length()
 }
 
 ///|
+/// Number of physical blocks available for allocation.
 pub fn PagedKvCache::free_blocks(self : PagedKvCache) -> Int32 {
   self.free_list.length()
 }
 
 ///|
+/// Return the logical-to-physical block table of a sequence (empty when unknown).
 pub fn PagedKvCache::block_table(
   self : PagedKvCache,
   seq_id : Int32,
@@ -296,6 +300,7 @@ pub struct RingKvCache {
 }
 
 ///|
+/// Per-sequence ring storage: total tokens seen plus per-layer key and value windows.
 pub struct RingSeq {
   mut total_seen : Int32
   k : Array[Array[Float]]
@@ -303,6 +308,7 @@ pub struct RingSeq {
 }
 
 ///|
+/// Create a sliding ring cache with `window_size` recent token slots per layer.
 pub fn RingKvCache::new(
   num_layers~ : Int32,
   kv_dim~ : Int32,

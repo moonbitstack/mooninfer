@@ -1,4 +1,5 @@
 ///|
+/// Scheduling state for one queued or running sequence.
 pub struct SeqEntry {
   seq_id : Int32
   prompt_tokens : Array[Int32]
@@ -11,16 +12,19 @@ pub struct SeqEntry {
 }
 
 ///|
+/// Return a copy of the tokens generated so far.
 pub fn SeqEntry::tokens(self : SeqEntry) -> Array[Int32] {
   self.generated.copy()
 }
 
 ///|
+/// Return whether the sequence has reached a stop condition.
 pub fn SeqEntry::is_finished(self : SeqEntry) -> Bool {
   self.finished
 }
 
 ///|
+/// Return the stop reason once finished, or `None` while still running.
 pub fn SeqEntry::stop_reason(self : SeqEntry) -> @spec.StopReason? {
   self.stop_reason
 }
@@ -36,6 +40,7 @@ pub struct BatchScheduler {
 }
 
 ///|
+/// Create a scheduler with a per-step token budget and EOS token id.
 pub fn BatchScheduler::new(
   max_batch_tokens~ : Int32 = 256,
   eos_token~ : Int32 = 2,
@@ -47,6 +52,7 @@ pub fn BatchScheduler::new(
 }
 
 ///|
+/// Queue a sequence with prompt tokens and a maximum generated length.
 pub fn BatchScheduler::enqueue(
   self : BatchScheduler,
   seq_id~ : Int32,
@@ -72,21 +78,25 @@ pub fn BatchScheduler::enqueue(
 }
 
 ///|
+/// Number of queued prompts not yet admitted.
 pub fn BatchScheduler::waiting_count(self : BatchScheduler) -> Int32 {
   self.waiting.length()
 }
 
 ///|
+/// Number of running sequences being decoded.
 pub fn BatchScheduler::active_count(self : BatchScheduler) -> Int32 {
   self.running.length()
 }
 
 ///|
+/// Number of completed sequences available through `result`.
 pub fn BatchScheduler::finished_count(self : BatchScheduler) -> Int32 {
   self.finished.length()
 }
 
 ///|
+/// Return the finished entry for `seq_id`, if it has completed.
 pub fn BatchScheduler::result(
   self : BatchScheduler,
   seq_id : Int32,
@@ -220,6 +230,7 @@ fn spec_seed_bytes(seed : UInt64) -> Bytes {
 }
 
 ///|
+/// Create a speculative decoder with draft length `gamma` and a seeded PRNG.
 pub fn SpeculativeDecoder::new(
   gamma~ : Int32 = 4,
   seed~ : UInt64 = 42UL,
