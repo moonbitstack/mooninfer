@@ -1,18 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="mooninfer-logo-title mooninfer-logo-desc">
   <title id="mooninfer-logo-title">mooninfer</title>
-  <desc id="mooninfer-logo-desc">A single continuous hand-drawn line: a crescent moon passing through a simple inference glyph, drawn with rounded caps in quiet graphite.</desc>
+  <desc id="mooninfer-logo-desc">Four interlocking round loops in a pinwheel, each with a tangential arm turning toward one central dot. The loops read as the four build targets wasm, wasm-gc, js and native converging on a single decoded token.</desc>
   <defs>
-    <linearGradient id="mi-graphite" x1="40" y1="40" x2="200" y2="200" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#111111"/>
-      <stop offset="1" stop-color="#3a3a3a"/>
+    <linearGradient id="mi-ink" x1="42" y1="42" x2="198" y2="198" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#262623"/>
+      <stop offset="1" stop-color="#0f0f0e"/>
     </linearGradient>
   </defs>
-  <g fill="none" stroke="url(#mi-graphite)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M156 36 C104 34 66 74 66 122 C66 170 104 208 156 204 C126 192 106 160 106 122 C106 84 126 50 156 36 Z"/>
-    <path d="M120 122 H196"/>
-    <path d="M168 94 L196 122 L168 150"/>
+  <g fill="none" stroke="url(#mi-ink)" stroke-width="17.5" stroke-linecap="butt" stroke-linejoin="round">
+    <path d="M75.92 116.47 A35 35 0 1 1 108.01 58.58 L141.47 95.74"/>
+    <path d="M123.53 75.92 A35 35 0 1 1 181.42 108.01 L144.26 141.47"/>
+    <path d="M164.08 123.53 A35 35 0 1 1 131.99 181.42 L98.53 144.26"/>
+    <path d="M116.47 164.08 A35 35 0 1 1 58.58 131.99 L95.74 98.53"/>
   </g>
-  <g fill="none" stroke="url(#mi-graphite)" stroke-width="5" stroke-linecap="round">
-    <circle cx="120" cy="122" r="7"/>
-  </g>
+  <circle cx="120" cy="120" r="12.5" fill="url(#mi-ink)"/>
 </svg>

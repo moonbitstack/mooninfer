@@ -188,6 +188,11 @@ input, textarea, select, [contenteditable="true"] {
   height: 30px;
 }
 
+html[data-theme="dark"] .imprint-mark,
+html[data-theme="dark"] .colophon-brand img {
+  filter: invert(0.94);
+}
+
 .imprint-word {
   font-size: 1.18rem;
   font-weight: 600;
