@@ -93,6 +93,13 @@ jobs:
         if: ${{ runner.os == 'Linux' }}
         run: python3 scripts/check_snippets.py
 
+      - name: the site and generated reference are current
+        if: ${{ runner.os == 'Linux' }}
+        run: |
+          python3 scripts/gen_api.py
+          git diff --exit-code -- docs
+          python3 scripts/check_site.py
+
   conformance:
     permissions:
       contents: read
