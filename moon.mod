@@ -1,6 +1,6 @@
 name = "moonbitstack/mooninfer"
 
-version = "0.2.1"
+version = "0.2.2"
 
 readme = "README.md"
 
@@ -29,16 +29,16 @@ keywords = [
 description = "Zero-training-dependency inference engine for MoonBit: GGUF/Safetensors weights, paged KV cache, constrained sampling, speculative decoding and multi-backend execution."
 
 import {
-  "moonbitstack/mooncli@0.1.0",
-  "moonbitstack/moonggml@0.1.2",
-  "moonbitstack/moongguf@0.1.4",
+  "moonbitstack/mooncli@0.1.1",
+  "moonbitstack/moonggml@0.1.3",
+  "moonbitstack/moongguf@0.1.5",
   "moonbitstack/moonpsec@0.3.1",
   "moonbitstack/moonrand@0.2.3",
   "moonbitstack/moonschema@0.3.3",
-  "moonbitstack/moonsft@0.1.0",
-  "moonbitstack/moontoken@0.3.3",
-  "moonbitstack/moonwgpu@0.1.5",
-  "moonbitstack/moonwnpu@0.1.2",
+  "moonbitstack/moonsft@0.1.1",
+  "moonbitstack/moontoken@0.3.4",
+  "moonbitstack/moonwgpu@0.1.6",
+  "moonbitstack/moonwnpu@0.1.4",
   "moonbitstack/moonjson@0.5.4",
   "moonbitstack/moonknob@0.3.1",
 }

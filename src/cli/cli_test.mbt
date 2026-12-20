@@ -11,7 +11,7 @@ test "run_cli handles help, version, empty args, inspect and run" {
   assert_true(
     @cli.run_cli(["--help"], bin_name="mooninfer").contains("mooninfer"),
   )
-  assert_eq(@cli.run_cli(["--version"], bin_name="minfer"), "0.2.1")
+  assert_eq(@cli.run_cli(["--version"], bin_name="minfer"), "0.2.2")
   assert_true(@cli.run_cli([], bin_name="mif").contains("mif"))
   let insp = @cli.run_cli(["inspect"], bin_name="minfer")
   assert_true(insp.contains("minfer inspect:"))
