@@ -55,7 +55,7 @@ pub fn cli_spec(bin_name~ : String = "mooninfer") -> @mooncli.Spec {
   )
   @mooncli.Spec::of(
     bin_name,
-    version="0.2.0",
+    version="0.2.1",
     about="Zero-training-dependency inference engine for MoonBit.",
     subcommands=[run_cmd, inspect_cmd],
   )
