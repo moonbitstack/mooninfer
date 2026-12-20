@@ -1,0 +1,35 @@
+midsceneVersion: 1.17.7
+cacheId: mooninfer-site
+caches:
+  - type: plan
+    prompt: Click the Live workbench link
+    yamlWorkflow: |
+      tasks:
+        - name: Click the Live workbench link
+          flow:
+            - aiTap: ''
+              locate: the "Live workbench" link next to the Get started button
+            - aiTap: ''
+              locate: the "Live workbench" link text next to the Get started button
+            - aiTap: ''
+              locate: the "Live workbench" link text to the right of the Get started button
+  - type: locate
+    prompt: the "Live workbench" link next to the Get started button
+    cache:
+      xpaths:
+        - /html/body/main[1]/section[1]/div[1]/div[normalize-space()="MoonBit inference engine mooninfer Get started Live workbench"]
+  - type: locate
+    prompt: the "Live workbench" link text next to the Get started button
+    cache:
+      xpaths:
+        - /html/body/main[1]/section[1]/div[normalize-space()="MoonBit inference engine mooninfer Get started Live workbench"]
+  - type: locate
+    prompt: the "Live workbench" link text to the right of the Get started button
+    cache:
+      xpaths:
+        - /html/body/main[1]/section[1]/div[1]/div[1]/div[1]/a[2]/span[1]
+  - type: locate
+    prompt: the "02 Paged & ring KV" tab button
+    cache:
+      xpaths:
+        - /html/body/main[1]/section[2]/div[2]/button[2]/span[normalize-space()="Paged & ring KV"]
