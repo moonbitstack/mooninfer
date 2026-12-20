@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooninfer/cli"
+
+import {
+  "moonbitstack/mooncli",
+}
+
+// Values
+pub fn cli_spec(bin_name? : String) -> @mooncli.Spec
+
+pub fn run_cli(ArrayView[String], bin_name? : String) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

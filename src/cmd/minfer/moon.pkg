@@ -1,0 +1,7 @@
+// Executable entry point for the minfer command.
+import {
+  "moonbitlang/core/env",
+  "moonbitstack/mooninfer/cli",
+}
+
+pkgtype(kind: "executable")

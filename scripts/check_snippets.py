@@ -65,10 +65,13 @@ def backends(src):
 def packages(module, src, deps):
     """Alias to package path: this module's packages first, then what its dependencies publish."""
     found = {}
-    for pkg in sorted(src.rglob("moon.pkg")):
+    pkgs = []
+    for pkg in src.rglob("moon.pkg"):
         rel = pkg.parent.relative_to(src).as_posix()
         if rel.startswith("snippet_check") or "examples" in rel.split("/") or "internal" in rel.split("/"):
             continue
+        pkgs.append((rel != ".", rel.count("/"), rel))
+    for _, _, rel in sorted(pkgs):
         path = module if rel == "." else f"{module}/{rel}"
         found.setdefault(path.rsplit("/", 1)[-1], path)
     for dep in deps:

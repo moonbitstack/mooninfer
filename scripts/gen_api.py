@@ -30,7 +30,7 @@ PACKAGES = [
     ("model", "model", "TransformerRunner: moonggml forward graphs for Llama, Qwen2 and Qwen3."),
     ("batch", "batch", "BatchScheduler continuous batching and SpeculativeDecoder verification."),
     ("laws", "laws", "Proof-carrying invariants for paged blocks, token budgets, speculation and GQA."),
-    ("cmd/main", "cmd/main", "The mooninfer command-line specification."),
+    ("cli", "cli", "Shared mooninfer/minfer/mif command-line specification and runner."),
 ]
 
 SECTION_LABELS = {

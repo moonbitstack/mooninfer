@@ -97,18 +97,18 @@
         <div class="page-meta">
           <span><span data-en="Version" data-zh="版本">Version</span> <strong>v<!-- version -->0.2.0<!-- /version --></strong></span>
           <span><span data-en="Packages" data-zh="公开包">Packages</span> <strong><!-- packages -->9<!-- /packages --></strong></span>
-          <span><span data-en="Entries" data-zh="接口条目">Entries</span> <strong><!-- items -->147<!-- /items --></strong></span>
+          <span><span data-en="Entries" data-zh="接口条目">Entries</span> <strong><!-- items -->148<!-- /items --></strong></span>
           <span><span data-en="Targets" data-zh="构建目标">Targets</span> <strong><!-- targets -->4<!-- /targets --></strong></span>
         </div>
       </div>
     </section>
 
-    <div class="wrap api-shell" data-total-entries="147">
+    <div class="wrap api-shell" data-total-entries="148">
       <aside class="api-side" aria-label="API packages and filter">
         <div class="api-search-wrap">
           <label class="side-title" for="api-filter" data-en="Filter" data-zh="筛选">Filter</label>
           <input class="api-search" id="api-filter" type="search" data-api-filter placeholder="Filter entries" data-ph-en="Filter entries" data-ph-zh="筛选条目" spellcheck="false" autocomplete="off">
-          <p class="api-count" data-api-count>147 of 147 entries</p>
+          <p class="api-count" data-api-count>148 of 148 entries</p>
         </div>
         <ul class="api-pkg-nav">
 <li><a href="#pkg-mooninfer"><span>mooninfer</span><span>47</span></a></li>
@@ -119,7 +119,7 @@
 <li><a href="#pkg-model"><span>model</span><span>5</span></a></li>
 <li><a href="#pkg-batch"><span>batch</span><span>15</span></a></li>
 <li><a href="#pkg-laws"><span>laws</span><span>5</span></a></li>
-<li><a href="#pkg-cmd-main"><span>cmd/main</span><span>1</span></a></li>
+<li><a href="#pkg-cli"><span>cli</span><span>2</span></a></li>
         </ul>
         <div class="side-card">
           <strong data-en="Reading note" data-zh="阅读提示">Reading note</strong>
@@ -1139,18 +1139,23 @@ pub(all) struct TokenDelta {
     </article>
   </div>
 </section>
-<section class="api-package" id="pkg-cmd-main" data-pkg="cmd/main">
+<section class="api-package" id="pkg-cli" data-pkg="cli">
   <div class="api-package-head">
-    <h2>cmd/main</h2>
-    <span class="pkg-path">moonbitstack/mooninfer/cmd/main</span>
+    <h2>cli</h2>
+    <span class="pkg-path">moonbitstack/mooninfer/cli</span>
   </div>
-  <p class="api-package-desc">The mooninfer command-line specification.</p>
+  <p class="api-package-desc">Shared mooninfer/minfer/mif command-line specification and runner.</p>
   <div class="api-kind-group" data-kind="Values">
     <h3 class="api-kinds">Values</h3>
-    <article class="api-entry" id="api-cmd-main-1" data-entry-kind="function">
+    <article class="api-entry" id="api-cli-1" data-entry-kind="function">
       <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">cli_spec</span></div>
-      <pre class="api-sig" data-nocheck><code>pub fn cli_spec() -&gt; @mooncli.Spec</code></pre>
-      <p class="api-doc">Build the mooninfer command specification with <code>run</code> and <code>inspect</code> subcommands.</p>
+      <pre class="api-sig" data-nocheck><code>pub fn cli_spec(bin_name? : String) -&gt; @mooncli.Spec</code></pre>
+      <p class="api-doc">Builds the <code>mooninfer</code>/<code>minfer</code>/<code>mif</code> command specification with <code>run</code> and <code>inspect</code> subcommands.</p>
+    </article>
+    <article class="api-entry" id="api-cli-2" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">run_cli</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn run_cli(ArrayView[String], bin_name? : String) -&gt; String</code></pre>
+      <p class="api-doc">Parses <code>argv</code> against <code>cli_spec(bin_name~)</code> and returns the formatted output for <code>run</code>, <code>inspect</code>, <code>--help</code>, <code>--version</code>, or an error message.</p>
     </article>
   </div>
 </section>

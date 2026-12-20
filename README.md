@@ -28,7 +28,8 @@ A lightweight inference engine for MoonBit. It loads GGUF and Safetensors weight
 | `model` | `TransformerRunner` building `moonggml/graph.Ctx` forward graphs for Llama, Qwen2 and Qwen3 |
 | `batch` | `BatchScheduler` continuous batching and exact Leviathan et al. `SpeculativeDecoder` |
 | `laws` | Formally proved invariants checked with `moon prove` |
-| `cmd/main` | Command-line specification for `mooninfer run` and `inspect` |
+| `cli` | Shared command-line specification and runner (`cli_spec`, `run_cli`) for `run` and `inspect` |
+| `cmd/mooninfer`, `cmd/minfer`, `cmd/mif` | Three-tier CLI executable entry points delegating to `mooninfer/cli` |
 
 ## Quick Start
 

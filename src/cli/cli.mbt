@@ -1,6 +1,7 @@
 ///|
-/// Build the mooninfer command specification with `run` and `inspect` subcommands.
-pub fn cli_spec() -> @mooncli.Spec {
+/// Builds the `mooninfer`/`minfer`/`mif` command specification with `run` and
+/// `inspect` subcommands.
+pub fn cli_spec(bin_name~ : String = "mooninfer") -> @mooncli.Spec {
   let run_cmd = @mooncli.Spec::of(
     "run",
     about="Run text generation on a GGUF model.",
@@ -53,8 +54,8 @@ pub fn cli_spec() -> @mooncli.Spec {
     about="Print model architecture and tensor metadata.",
   )
   @mooncli.Spec::of(
-    "mooninfer",
-    version="0.0.1",
+    bin_name,
+    version="0.2.0",
     about="Zero-training-dependency inference engine for MoonBit.",
     subcommands=[run_cmd, inspect_cmd],
   )
@@ -71,31 +72,41 @@ fn parse_backend(raw : String) -> @spec.BackendKind {
 }
 
 ///|
-fn main {
-  let spec = cli_spec()
+fn synthetic_gguf() -> (Bytes, @mooninfer.ModelConfig) raise {
+  let cfg = @mooninfer.ModelConfig::new(
+    arch=@spec.Llama,
+    vocab_size=16,
+    hidden_size=8,
+    intermediate_size=16,
+    num_layers=1,
+    num_heads=2,
+    num_kv_heads=2,
+    head_dim=4,
+  )
+  let vocab : Array[String] = []
+  for i = 0; i < 16; i = i + 1 {
+    vocab.push("t\{i}")
+  }
+  (@mooninfer.build_synthetic_gguf(cfg, vocab~), cfg)
+}
+
+///|
+/// Parses `argv` against `cli_spec(bin_name~)` and returns the formatted output
+/// for `run`, `inspect`, `--help`, `--version`, or an error message.
+pub fn run_cli(
+  argv : ArrayView[String],
+  bin_name~ : String = "mooninfer",
+) -> String {
+  let spec = cli_spec(bin_name~)
   try {
-    match spec.parse(["run"][:]) {
+    match spec.parse(argv) {
       Run(resolved) =>
         match resolved.subcommand() {
           Some(("run", sub)) => {
             let backend_name = sub.get_string("backend").unwrap_or("cpu")
             let prompt = sub.get_string("prompt").unwrap_or("Hello")
             let max_tokens = sub.get_int("max-tokens").unwrap_or(8)
-            let cfg = @mooninfer.ModelConfig::new(
-              arch=@spec.Llama,
-              vocab_size=16,
-              hidden_size=8,
-              intermediate_size=16,
-              num_layers=1,
-              num_heads=2,
-              num_kv_heads=2,
-              head_dim=4,
-            )
-            let vocab : Array[String] = []
-            for i = 0; i < 16; i = i + 1 {
-              vocab.push("t\{i}")
-            }
-            let gguf = @mooninfer.build_synthetic_gguf(cfg, vocab~)
+            let (gguf, _) = synthetic_gguf()
             let engine = @mooninfer.Engine::from_gguf(
               gguf[:],
               backend=parse_backend(backend_name),
@@ -103,16 +114,18 @@ fn main {
             let res = engine.generate(
               @mooninfer.GenerateRequest::new(prompt~, max_tokens~),
             )
-            println(
-              "mooninfer[\{backend_name}]: \{res.generated_tokens} tokens -> \{res.text}",
-            )
+            "\{bin_name}[\{backend_name}]: \{res.generated_tokens} tokens -> \{res.text}"
           }
-          _ => println(spec.help())
+          Some(("inspect", _)) => {
+            let (_, cfg) = synthetic_gguf()
+            "\{bin_name} inspect: arch=Llama vocab=\{cfg.vocab_size} hidden=\{cfg.hidden_size} layers=\{cfg.num_layers} heads=\{cfg.num_heads} kv_heads=\{cfg.num_kv_heads} head_dim=\{cfg.head_dim}"
+          }
+          _ => spec.help()
         }
-      Help(txt) => println(txt)
-      Version(ver) => println(ver)
+      Help(txt) => txt
+      Version(ver) => ver
     }
   } catch {
-    err => println("error: \{err}")
+    err => "error: \{err}"
   }
 }

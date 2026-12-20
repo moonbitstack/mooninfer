@@ -1,5 +1,4 @@
-pkgtype(kind: "executable")
-
+// Command-line specification and dispatch shared by mooninfer, minfer and mif.
 import {
   "moonbitstack/mooncli",
   "moonbitstack/mooninfer",
