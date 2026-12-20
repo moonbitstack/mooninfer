@@ -10,8 +10,15 @@ Use `moonbitstack/mooninfer` for local and browser inference without training de
 ## Key Entry Points
 
 - `Engine::from_gguf(bytes, backend?)` and `Engine::from_safetensors(bytes, config, backend?)` load weights and construct a `PagedKvCache`.
-- `Engine::generate_tokens` / `Engine::generate` / `Engine::chat` run autoregressive decoding with streaming `on_token` callbacks.
+- `Engine::generate_tokens` / `Engine::generate` / `Engine::chat` run autoregressive decoding with streaming `on_token` callbacks and `GenerateRequest::resolve` option merging.
 - Implement `spec.KvCache`, `spec.Sampler`, `spec.LogitsProcessor`, `spec.GrammarMask`, or `spec.ModelRunner` for custom extensions.
+
+## CLI
+
+`moonbitstack/mooninfer/cli` exposes `cli_spec(bin_name~)` and `run_cli(argv, bin_name~)` backing the three executable entry points `mooninfer`, `minfer`, and `mif` (`src/cmd/{mooninfer,minfer,mif}`):
+
+- `run` — generate tokens (`--model`, `--prompt`, `--backend cpu|wgpu|wnpu`, `--max-tokens`, `--temp`, `--seed`)
+- `inspect` — print model architecture and tensor dimensions
 
 ## Constrained Decoding
 
