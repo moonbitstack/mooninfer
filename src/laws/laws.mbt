@@ -70,3 +70,34 @@ pub fn gqa_group_index_bound(
   let group_size = num_heads / num_kv_heads
   head / group_size
 }
+
+///|
+/// RadixKv reference count stays non-negative and only zero-ref nodes are evictable.
+pub fn radix_evictable_only_unpinned(
+  ref_count : Int32,
+) -> Bool where {
+  proof_require: ref_count >= 0,
+  proof_ensure: result => result == (ref_count == 0),
+} {
+  ref_count == 0
+}
+
+///|
+/// Chunked prefill cursor advances monotonically and preserves `consumed + remaining == total`.
+pub fn chunked_prefill_conserved(
+  cursor : Int32,
+  chunk_len : Int32,
+  total : Int32,
+) -> Int32 where {
+  proof_require: total >= 0 &&
+  total <= 1048576 &&
+  cursor >= 0 &&
+  cursor <= total &&
+  chunk_len >= 0 &&
+  chunk_len <= total - cursor,
+  proof_ensure: next => {
+    next >= cursor && next <= total && next + (total - next) == total
+  },
+} {
+  cursor + chunk_len
+}

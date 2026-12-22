@@ -26,6 +26,32 @@ pub fn BatchScheduler::result(Self, Int32) -> SeqEntry?
 pub fn BatchScheduler::step(Self, &@spec.ModelRunner, &@spec.KvCache, &@spec.Sampler, processors? : Array[&@spec.LogitsProcessor]) -> Array[(Int32, Int32)] raise @spec.Refused
 pub fn BatchScheduler::waiting_count(Self) -> Int32
 
+pub struct ChunkedPrefill {
+  seq_id : Int32
+  prompt : Array[Int32]
+  chunk_size : Int32
+  mut cursor : Int32
+}
+pub fn ChunkedPrefill::consumed(Self) -> Int32
+pub fn ChunkedPrefill::is_done(Self) -> Bool
+pub fn ChunkedPrefill::new(seq_id~ : Int32, prompt~ : Array[Int32], chunk_size? : Int32) -> Self raise @spec.Refused
+pub fn ChunkedPrefill::next_chunk(Self, budget~ : Int32) -> PrefillChunk?
+pub fn ChunkedPrefill::remaining(Self) -> Int32
+
+pub struct NgramDraft {
+  n : Int32
+}
+pub fn NgramDraft::new(n? : Int32) -> Self
+pub impl DraftSource for NgramDraft
+
+pub(all) struct PrefillChunk {
+  seq_id : Int32
+  start : Int32
+  end : Int32
+  tokens : Array[Int32]
+  is_final : Bool
+}
+
 pub struct SeqEntry {
   seq_id : Int32
   prompt_tokens : Array[Int32]
@@ -50,3 +76,6 @@ pub fn SpeculativeDecoder::step(Self, &@spec.ModelRunner, &@spec.KvCache, &@spec
 // Type aliases
 
 // Traits
+pub(open) trait DraftSource {
+  fn propose(Self, Array[Int32], Int32) -> Array[Int32]
+}

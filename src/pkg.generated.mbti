@@ -17,6 +17,8 @@ pub fn argmax(ArrayView[Float]) -> Int32 raise @spec.Refused
 
 pub fn build_synthetic_gguf(@spec.ModelConfig, vocab? : Array[String], seed? : UInt64) -> Bytes raise @spec.Refused
 
+pub fn embed_pool(Array[Array[Float]], mode? : @model.PoolingMode, normalize? : Bool) -> Array[Float] raise @spec.Refused
+
 pub fn json_grammar_parser() -> @moonpsec.Parser[Unit]
 
 pub fn load_gguf(BytesView) -> @weights.Weights raise @spec.Refused
@@ -24,6 +26,8 @@ pub fn load_gguf(BytesView) -> @weights.Weights raise @spec.Refused
 pub fn load_safetensors(BytesView, @spec.ModelConfig, vocab? : Array[String]) -> @weights.Weights raise @spec.Refused
 
 pub fn render_chat(ArrayView[@spec.ChatMessage], template? : @spec.ChatTemplate) -> String
+
+pub fn rerank_score(Array[Float], Array[Float]) -> Float raise @spec.Refused
 
 pub fn softmax_inplace(Array[Float], Float) -> Unit
 
@@ -55,9 +59,15 @@ pub using @spec {type BackendKind}
 
 pub using @batch {type BatchScheduler}
 
+pub using @sample {type CfgMixer}
+
 pub using @spec {type ChatMessage}
 
 pub using @spec {type ChatTemplate}
+
+pub using @batch {type ChunkedPrefill}
+
+pub using @sample {type DryPenaltyProcessor}
 
 pub using @spec {type Exceeded}
 
@@ -67,13 +77,31 @@ pub using @spec {type GenerateResult}
 
 pub using @sample {type GrammarProcessor}
 
+pub using @kv {type HybridKv}
+
 pub using @sample {type JsonSchemaProcessor}
+
+pub using @weights {type LoraAdapter}
+
+pub using @weights {type LoraPool}
+
+pub using @sample {type MinPProcessor}
+
+pub using @sample {type MirostatV2}
 
 pub using @spec {type ModelConfig}
 
+pub using @batch {type NgramDraft}
+
 pub using @kv {type PagedKvCache}
 
+pub using @model {type PoolingMode}
+
+pub using @batch {type PrefillChunk}
+
 pub using @sample {type ProcessorChain}
+
+pub using @kv {type RadixKv}
 
 pub using @spec {type Refused}
 
@@ -95,7 +123,15 @@ pub using @spec {type TokenDelta}
 
 pub using @model {type TransformerRunner}
 
+pub using @sample {type TypicalPProcessor}
+
 pub using @weights {type Weights}
+
+pub using @sample {type XtcProcessor}
+
+pub using @model {trait ArchBuilder}
+
+pub using @batch {trait DraftSource}
 
 pub using @spec {trait GrammarMask}
 

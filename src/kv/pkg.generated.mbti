@@ -10,6 +10,21 @@ import {
 // Errors
 
 // Types and methods
+pub struct HybridKv {
+  kv_dim : Int32
+  state_dim : Int32
+  keys : Map[Int32, Array[QuantVec]]
+  vals : Map[Int32, Array[QuantVec]]
+  states : Map[Int32, Array[Float]]
+}
+pub fn HybridKv::append_kv(Self, Int32, Array[Float], Array[Float]) -> Unit raise @spec.Refused
+pub fn HybridKv::free(Self, Int32) -> Unit
+pub fn HybridKv::get_state(Self, Int32) -> Array[Float]?
+pub fn HybridKv::new(kv_dim~ : Int32, state_dim? : Int32) -> Self raise @spec.Refused
+pub fn HybridKv::read_kv(Self, Int32, Int32) -> (Array[Float], Array[Float])?
+pub fn HybridKv::seq_len(Self, Int32) -> Int32
+pub fn HybridKv::set_state(Self, Int32, Array[Float]) -> Unit raise @spec.Refused
+
 pub struct PagedKvCache {
   num_layers : Int32
   kv_dim : Int32
@@ -29,6 +44,25 @@ pub fn PagedKvCache::free_blocks(Self) -> Int32
 pub fn PagedKvCache::new(num_layers~ : Int32, kv_dim~ : Int32, block_size? : Int32, num_blocks? : Int32, max_seq_len? : Int32) -> Self raise @spec.Refused
 pub fn PagedKvCache::used_blocks(Self) -> Int32
 pub impl @spec.KvCache for PagedKvCache
+
+type QuantVec
+
+pub struct RadixKv {
+  root : RadixNode
+  mut hits : Int64
+  mut misses : Int64
+  mut cached_nodes : Int32
+}
+pub fn RadixKv::cached_count(Self) -> Int32
+pub fn RadixKv::evict_unpinned(Self, max_evict? : Int32) -> Int32
+pub fn RadixKv::hit_tokens(Self) -> Int64
+pub fn RadixKv::insert(Self, Array[Int32], Array[Int32], pin? : Bool) -> Int32
+pub fn RadixKv::match_prefix(Self, Array[Int32]) -> (Int32, Array[Int32])
+pub fn RadixKv::miss_tokens(Self) -> Int64
+pub fn RadixKv::new() -> Self
+pub fn RadixKv::release(Self, Array[Int32]) -> Unit
+
+type RadixNode
 
 pub struct RingKvCache {
   num_layers : Int32

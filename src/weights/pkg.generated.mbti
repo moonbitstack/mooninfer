@@ -16,6 +16,27 @@ pub fn load_safetensors(BytesView, @spec.ModelConfig, vocab? : Array[String]) ->
 // Errors
 
 // Types and methods
+pub struct LoraAdapter {
+  id : String
+  rank : Int32
+  in_dim : Int32
+  out_dim : Int32
+  alpha : Float
+  a_data : Array[Float]
+  b_data : Array[Float]
+}
+pub fn LoraAdapter::apply(Self, Array[Float], Array[Float], scale? : Float) -> Array[Float] raise @spec.Refused
+pub fn LoraAdapter::new(id~ : String, rank~ : Int32, in_dim~ : Int32, out_dim~ : Int32, alpha~ : Float, a_data~ : Array[Float], b_data~ : Array[Float]) -> Self raise @spec.Refused
+
+pub struct LoraPool {
+  adapters : Map[String, LoraAdapter]
+}
+pub fn LoraPool::count(Self) -> Int32
+pub fn LoraPool::get(Self, String) -> LoraAdapter?
+pub fn LoraPool::new() -> Self
+pub fn LoraPool::register(Self, LoraAdapter) -> Unit
+pub fn LoraPool::remove(Self, String) -> Bool
+
 pub struct Weights {
   config : @spec.ModelConfig
   tensors : Map[String, @tensor.Tensor]

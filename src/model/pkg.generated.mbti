@@ -2,6 +2,7 @@
 package "moonbitstack/mooninfer/model"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonggml/backend",
   "moonbitstack/moonggml/sched",
   "moonbitstack/mooninfer/spec",
@@ -10,10 +11,20 @@ import {
 }
 
 // Values
+pub fn embed_pool(Array[Array[Float]], mode? : PoolingMode, normalize? : Bool) -> Array[Float] raise @spec.Refused
+
+pub fn rerank_score(Array[Float], Array[Float]) -> Float raise @spec.Refused
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum PoolingMode {
+  Cls
+  Mean
+  Last
+}
+
 pub struct TransformerRunner {
   weights : @weights.Weights
   backends : Array[&@backend.Backend]
@@ -27,3 +38,7 @@ pub impl @spec.ModelRunner for TransformerRunner
 // Type aliases
 
 // Traits
+pub(open) trait ArchBuilder {
+  fn arch_name(Self) -> String
+  fn build(Self, @weights.Weights) -> &@spec.ModelRunner raise @spec.Refused
+}

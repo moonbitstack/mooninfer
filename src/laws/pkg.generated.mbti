@@ -4,11 +4,15 @@ package "moonbitstack/mooninfer/laws"
 // Values
 pub fn batch_token_budget(Int32, Int32) -> Bool
 
+pub fn chunked_prefill_conserved(Int32, Int32, Int32) -> Int32
+
 pub fn gqa_group_index_bound(Int32, Int32, Int32) -> Int32
 
 pub fn kv_block_accounting(Int32, Int32, Int32) -> Bool
 
 pub fn paged_kv_blocks_bound(Int32, Int32) -> Int32
+
+pub fn radix_evictable_only_unpinned(Int32) -> Bool
 
 pub fn speculative_accept_bound(Int32, Int32) -> Bool
 

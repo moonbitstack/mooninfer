@@ -21,6 +21,8 @@ pub using @spec {
 
 ///|
 pub using @weights {
+  type LoraAdapter,
+  type LoraPool,
   type Weights,
   build_synthetic_gguf,
   load_gguf,
@@ -28,25 +30,45 @@ pub using @weights {
 }
 
 ///|
-pub using @kv {type PagedKvCache, type RingKvCache}
+pub using @kv {type HybridKv, type PagedKvCache, type RadixKv, type RingKvCache}
 
 ///|
 pub using @sample {
+  type CfgMixer,
+  type DryPenaltyProcessor,
   type GrammarProcessor,
   type JsonSchemaProcessor,
+  type MinPProcessor,
+  type MirostatV2,
   type ProcessorChain,
   type SamplingParams,
   type StandardSampler,
+  type TypicalPProcessor,
+  type XtcProcessor,
   argmax,
   json_grammar_parser,
   softmax_inplace,
 }
 
 ///|
-pub using @model {type TransformerRunner}
+pub using @model {
+  trait ArchBuilder,
+  type PoolingMode,
+  type TransformerRunner,
+  embed_pool,
+  rerank_score,
+}
 
 ///|
-pub using @batch {type BatchScheduler, type SeqEntry, type SpeculativeDecoder}
+pub using @batch {
+  trait DraftSource,
+  type BatchScheduler,
+  type ChunkedPrefill,
+  type NgramDraft,
+  type PrefillChunk,
+  type SeqEntry,
+  type SpeculativeDecoder,
+}
 
 ///|
 /// Stateful inference facade binding weights, a model runner, a KV cache and optional tokenizer.

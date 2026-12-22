@@ -18,6 +18,19 @@ pub fn softmax_inplace(Array[Float], Float) -> Unit
 // Errors
 
 // Types and methods
+pub struct CfgMixer {
+  scale : Float
+}
+pub fn CfgMixer::combine(Self, Array[Float], Array[Float]) -> Array[Float]
+pub fn CfgMixer::new(scale? : Float) -> Self
+
+pub struct DryPenaltyProcessor {
+  multiplier : Float
+  allowed_len : Int32
+}
+pub fn DryPenaltyProcessor::new(multiplier? : Float, allowed_len? : Int32) -> Self
+pub impl @spec.LogitsProcessor for DryPenaltyProcessor
+
 pub struct GrammarProcessor {
   parser : @moonpsec.Parser[Unit]
   vocab : Array[String]
@@ -37,6 +50,21 @@ pub fn JsonSchemaProcessor::new(@moonschema.Schema, Array[String]) -> Self
 pub fn JsonSchemaProcessor::prefix(Self) -> String
 pub impl @spec.GrammarMask for JsonSchemaProcessor
 pub impl @spec.LogitsProcessor for JsonSchemaProcessor
+
+pub struct MinPProcessor {
+  min_p : Float
+}
+pub fn MinPProcessor::new(Float) -> Self
+pub impl @spec.LogitsProcessor for MinPProcessor
+
+pub struct MirostatV2 {
+  tau : Float
+  eta : Float
+  mut mu : Float
+}
+pub fn MirostatV2::mu(Self) -> Float
+pub fn MirostatV2::new(tau? : Float, eta? : Float) -> Self
+pub fn MirostatV2::step(Self, Array[Float]) -> Int32
 
 pub struct ProcessorChain {
   processors : Array[&@spec.LogitsProcessor]
@@ -62,6 +90,18 @@ pub struct StandardSampler {
 }
 pub fn StandardSampler::new(SamplingParams) -> Self
 pub impl @spec.Sampler for StandardSampler
+
+pub struct TypicalPProcessor {
+  p : Float
+}
+pub fn TypicalPProcessor::new(Float) -> Self
+pub impl @spec.LogitsProcessor for TypicalPProcessor
+
+pub struct XtcProcessor {
+  threshold : Float
+}
+pub fn XtcProcessor::new(Float) -> Self
+pub impl @spec.LogitsProcessor for XtcProcessor
 
 // Type aliases
 
