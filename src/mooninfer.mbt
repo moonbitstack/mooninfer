@@ -365,7 +365,42 @@ pub fn Engine::generate(
 }
 
 ///|
-/// Render chat messages into a prompt string using ChatML, Llama3 or plain template formatting.
+fn chat_template_context(
+  messages : ArrayView[@spec.ChatMessage],
+  add_generation_prompt : Bool,
+) -> Json {
+  let items : Array[Json] = []
+  for m in messages {
+    items.push(
+      Json::object({
+        "role": Json::string(m.role),
+        "content": Json::string(m.content),
+      }),
+    )
+  }
+  Json::object({
+    "messages": Json::array(items),
+    "add_generation_prompt": Json::boolean(add_generation_prompt),
+  })
+}
+
+///|
+/// Render a Jinja-subset chat template string via `moonpug` with `messages`
+/// and `add_generation_prompt` bindings.
+pub fn render_jinja_chat(
+  tmpl : StringView,
+  messages : ArrayView[@spec.ChatMessage],
+  add_generation_prompt~ : Bool = true,
+) -> String raise @spec.Refused {
+  let ctx = chat_template_context(messages, add_generation_prompt)
+  @moonpug.render(tmpl, ctx, format=@moonpug.text) catch {
+    e => raise @spec.InvalidRequest("chat template render failed: \{e}")
+  }
+}
+
+///|
+/// Render chat messages into a prompt string using ChatML, Llama3, plain or
+/// `moonpug` Jinja-subset custom template formatting.
 pub fn render_chat(
   messages : ArrayView[@spec.ChatMessage],
   template~ : @spec.ChatTemplate = @spec.ChatMl,
@@ -387,12 +422,30 @@ pub fn render_chat(
       }
       buf.write_string("<|start_header_id|>assistant<|end_header_id|>\n\n")
     }
-    Plain | Custom(_) => {
+    Plain => {
       for m in messages {
         buf.write_string("\{m.role}: \{m.content}\n")
       }
       buf.write_string("assistant: ")
     }
+    Custom(tmpl) =>
+      if tmpl.contains("{{") || tmpl.contains("{%") {
+        let ctx = chat_template_context(messages, true)
+        return @moonpug.render(tmpl, ctx, format=@moonpug.text) catch {
+          _ => {
+            for m in messages {
+              buf.write_string("\{m.role}: \{m.content}\n")
+            }
+            buf.write_string("assistant: ")
+            buf.to_string()
+          }
+        }
+      } else {
+        for m in messages {
+          buf.write_string("\{m.role}: \{m.content}\n")
+        }
+        buf.write_string("assistant: ")
+      }
   }
   buf.to_string()
 }

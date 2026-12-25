@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/mooninfer"
 
 import {
@@ -26,6 +26,8 @@ pub fn load_gguf(BytesView) -> @weights.Weights raise @spec.Refused
 pub fn load_safetensors(BytesView, @spec.ModelConfig, vocab? : Array[String]) -> @weights.Weights raise @spec.Refused
 
 pub fn render_chat(ArrayView[@spec.ChatMessage], template? : @spec.ChatTemplate) -> String
+
+pub fn render_jinja_chat(StringView, ArrayView[@spec.ChatMessage], add_generation_prompt? : Bool) -> String raise @spec.Refused
 
 pub fn rerank_score(Array[Float], Array[Float]) -> Float raise @spec.Refused
 
