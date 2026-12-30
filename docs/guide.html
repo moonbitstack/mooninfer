@@ -150,7 +150,7 @@
     num_kv_heads=1,
     head_dim=4,
   )
-  let gguf = @mooninfer.build_synthetic_gguf(cfg, vocab~)
+  let gguf = @weights.build_synthetic_gguf(cfg, vocab~)
   let engine = @mooninfer.Engine::from_gguf(gguf[:])
   let res = engine.generate_tokens([1, 3, 4][:], max_tokens=3)
   println("tokens=\{res.tokens} generated=\{res.generated_tokens} text=\{res.text}")
@@ -277,7 +277,7 @@ softmax=[0.18632373, 0.3071959, 0.5064804]</pre>
   let raw =
     #|{"type":"object","required":["ok"],"properties":{"ok":{"type":"boolean"}}}
   let schema = @moonschema.Schema::new(
-    @moonjson.loads(raw[:], @moonjson.strict),
+    @moonjson.loads(raw[:], flavor=@moonjson.strict),
   )
   let proc = @sample.JsonSchemaProcessor::new(schema, vocab)
   let logits = Array::make(vocab.length(), Float::from_int(1))

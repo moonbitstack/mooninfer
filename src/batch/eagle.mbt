@@ -1,4 +1,4 @@
-﻿///|
+///|
 /// Node in a speculative verification `DraftTree`.
 #derive(Eq, @debug.Debug)
 pub(all) struct DraftNode {

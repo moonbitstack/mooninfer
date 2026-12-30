@@ -1,4 +1,4 @@
-﻿///|
+///|
 /// Sparse Mixture-of-Experts and Multi-Head Latent Attention (MLA) configuration.
 #derive(Eq, @debug.Debug)
 pub(all) struct MoeConfig {
