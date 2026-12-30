@@ -1,225 +1,4 @@
 ///|
-/// Sampling controls: temperature, Top-K, Top-P, Min-P, repeat penalty and PRNG seed.
-pub(all) struct SamplingParams {
-  temperature : Float
-  top_k : Int32
-  top_p : Float
-  min_p : Float
-  repeat_penalty : Float
-  seed : UInt64
-}
-
-///|
-/// Construct sampling parameters with library defaults (temperature 0, Top-K 40, Top-P 0.95).
-pub fn SamplingParams::new(
-  temperature~ : Float = 0.0,
-  top_k~ : Int32 = 40,
-  top_p~ : Float = 0.95,
-  min_p~ : Float = 0.0,
-  repeat_penalty~ : Float = 1.0,
-  seed~ : UInt64 = 42UL,
-) -> SamplingParams {
-  { temperature, top_k, top_p, min_p, repeat_penalty, seed, }
-}
-
-///|
-/// Return parameters for deterministic greedy argmax decoding.
-pub fn SamplingParams::greedy() -> SamplingParams {
-  SamplingParams::new(temperature=0.0, top_k=1, top_p=1.0)
-}
-
-///|
-/// Seeded sampler implementing `Sampler` with temperature, Top-K, Top-P, Min-P and repeat penalty.
-pub struct StandardSampler {
-  params : SamplingParams
-  rng : @moonrand.StdRng
-}
-
-///|
-fn seed_bytes(seed : UInt64) -> Bytes {
-  let b = FixedArray::make(32, b'\x00')
-  for i = 0; i < 8; i = i + 1 {
-    b[i] = ((seed >> (i * 8)) & 0xFFUL).to_byte()
-  }
-  Bytes::from_array(b)
-}
-
-///|
-/// Create a seeded sampler from `SamplingParams`.
-pub fn StandardSampler::new(params : SamplingParams) -> StandardSampler {
-  { params, rng: @moonrand.seeded(seed_bytes(params.seed)[:]), }
-}
-
-///|
-fn apply_repeat_penalty(
-  logits : Array[Float],
-  history : ArrayView[Int32],
-  penalty : Float,
-) -> Unit {
-  if penalty <= 1.0 {
-    return
-  }
-  let seen : Map[Int32, Bool] = Map([])
-  for tok in history {
-    if tok >= 0 && tok < logits.length() && !seen.contains(tok) {
-      seen[tok] = true
-      let v = logits[tok]
-      logits[tok] = if v < 0.0 { v * penalty } else { v / penalty }
-    }
-  }
-}
-
-///|
-/// Return the index of the largest logit or raise `InvalidRequest` for empty logits.
-pub fn argmax(logits : ArrayView[Float]) -> Int32 raise @spec.Refused {
-  if logits.length() == 0 {
-    raise @spec.InvalidRequest("empty logits")
-  }
-  let mut best_i = 0
-  let mut best_v = logits[0]
-  for i = 1; i < logits.length(); i = i + 1 {
-    if logits[i] > best_v {
-      best_v = logits[i]
-      best_i = i
-    }
-  }
-  best_i
-}
-
-///|
-/// Replace logits with temperature-scaled softmax probabilities in place.
-pub fn softmax_inplace(logits : Array[Float], temperature : Float) -> Unit {
-  if logits.length() == 0 {
-    return
-  }
-  let inv_t = 1.0 / temperature.to_double()
-  let mut max_v = logits[0].to_double() * inv_t
-  for i = 1; i < logits.length(); i = i + 1 {
-    let v = logits[i].to_double() * inv_t
-    if v > max_v {
-      max_v = v
-    }
-  }
-  let mut sum = 0.0
-  for i = 0; i < logits.length(); i = i + 1 {
-    let e = @math.exp(logits[i].to_double() * inv_t - max_v)
-    logits[i] = Float::from_double(e)
-    sum = sum + e
-  }
-  if sum > 0.0 {
-    for i = 0; i < logits.length(); i = i + 1 {
-      logits[i] = Float::from_double(logits[i].to_double() / sum)
-    }
-  }
-}
-
-///|
-pub impl @spec.Sampler for StandardSampler with fn sample(self, logits, history) {
-  if logits.length() == 0 {
-    raise @spec.InvalidRequest("cannot sample from empty logits")
-  }
-  apply_repeat_penalty(logits, history, self.params.repeat_penalty)
-  if self.params.temperature <= 0.0 {
-    return argmax(logits[:])
-  }
-  let probs = logits.copy()
-  softmax_inplace(probs, self.params.temperature)
-
-  let cands : Array[(Int32, Float)] = []
-  for i = 0; i < probs.length(); i = i + 1 {
-    if probs[i] > 0.0 {
-      cands.push((i, probs[i]))
-    }
-  }
-  if cands.length() == 0 {
-    return argmax(logits[:])
-  }
-  cands.sort_by(fn(a, b) {
-    if a.1 > b.1 {
-      -1
-    } else if a.1 < b.1 {
-      1
-    } else {
-      a.0 - b.0
-    }
-  })
-
-  // Top-k truncation
-  let k_limit = if self.params.top_k > 0 && self.params.top_k < cands.length() {
-    self.params.top_k
-  } else {
-    cands.length()
-  }
-
-  // Min-p threshold relative to top probability
-  let max_p = cands[0].1
-  let min_p_cut = max_p * self.params.min_p
-
-  // Top-p nucleus truncation
-  let filtered : Array[(Int32, Float)] = []
-  let mut cum : Float = 0.0
-  for i = 0; i < k_limit; i = i + 1 {
-    let (id, p) = cands[i]
-    if p < min_p_cut && filtered.length() > 0 {
-      break
-    }
-    filtered.push((id, p))
-    cum = cum + p
-    if self.params.top_p < 1.0 && cum >= self.params.top_p {
-      break
-    }
-  }
-
-  let mut total = 0.0
-  for item in filtered {
-    total = total + item.1.to_double()
-  }
-  let r = @moonrand.random(self.rng) * total
-  let mut acc = 0.0
-  for item in filtered {
-    acc = acc + item.1.to_double()
-    if r <= acc {
-      return item.0
-    }
-  }
-  filtered[filtered.length() - 1].0
-}
-
-///|
-/// Composable chain of `&@spec.LogitsProcessor` instances.
-pub struct ProcessorChain {
-  processors : Array[&@spec.LogitsProcessor]
-}
-
-///|
-/// Create a processor chain from an initial list of `LogitsProcessor` references.
-pub fn ProcessorChain::new(
-  processors : Array[&@spec.LogitsProcessor],
-) -> ProcessorChain {
-  { processors, }
-}
-
-///|
-/// Append a processor to the chain.
-pub fn ProcessorChain::push(
-  self : ProcessorChain,
-  processor : &@spec.LogitsProcessor,
-) -> Unit {
-  self.processors.push(processor)
-}
-
-///|
-pub impl @spec.LogitsProcessor for ProcessorChain with fn process(
-  self,
-  logits,
-  history,
-) {
-  for p in self.processors {
-    @spec.LogitsProcessor::process(p, logits, history)
-  }
-}
-
-///|
 /// Prefix-preserving CFG grammar processor backed by `moonpsec` incremental `Feeder`.
 pub struct GrammarProcessor {
   parser : @moonpsec.Parser[Unit]
@@ -404,7 +183,7 @@ pub impl @spec.GrammarMask for JsonSchemaProcessor with fn mask_logits(
     let (ok, done) = prefix_valid(self.grammar.parser, cand)
     let schema_ok = if ok && done {
       let parsed : @json.Json? = Some(
-        @moonjson.loads(cand[:], @moonjson.strict),
+        @moonjson.loads(cand[:], flavor=@moonjson.strict),
       ) catch {
         _ => None
       }
@@ -441,7 +220,7 @@ pub impl @spec.GrammarMask for JsonSchemaProcessor with fn advance(
   @spec.GrammarMask::advance(self.grammar, token_id, piece)
   if @spec.GrammarMask::is_complete(self.grammar) {
     let parsed : @json.Json? = Some(
-      @moonjson.loads(self.grammar.prefix[:], @moonjson.strict),
+      @moonjson.loads(self.grammar.prefix[:], flavor=@moonjson.strict),
     ) catch {
       _ => None
     }
@@ -461,7 +240,7 @@ pub impl @spec.GrammarMask for JsonSchemaProcessor with fn is_complete(self) {
     return false
   }
   let parsed : @json.Json? = Some(
-    @moonjson.loads(self.grammar.prefix[:], @moonjson.strict),
+    @moonjson.loads(self.grammar.prefix[:], flavor=@moonjson.strict),
   ) catch {
     _ => None
   }
@@ -473,6 +252,101 @@ pub impl @spec.GrammarMask for JsonSchemaProcessor with fn is_complete(self) {
 
 ///|
 pub impl @spec.LogitsProcessor for JsonSchemaProcessor with fn process(
+  self,
+  logits,
+  history,
+) {
+  @spec.GrammarMask::mask_logits(self, logits, history)
+}
+
+///|
+/// Regex-constrained decoder processor powered by `@moonregex.Pattern`.
+pub struct RegexProcessor {
+  pattern : @moonregex.Pattern
+  vocab : Array[String]
+  mut prefix : String
+  mut complete : Bool
+}
+
+///|
+/// Create a `RegexProcessor` from a compiled `@moonregex.Pattern` and vocabulary pieces.
+pub fn RegexProcessor::new(
+  pattern : @moonregex.Pattern,
+  vocab : Array[String],
+) -> RegexProcessor {
+  { pattern, vocab, prefix: "", complete: false, }
+}
+
+///|
+fn regex_prefix_ok(pat : @moonregex.Pattern, s : String) -> (Bool, Bool) {
+  let full = pat.full(s) catch { _ => None }
+  match full {
+    Some(_) => (true, true)
+    None => {
+      let pref = pat.prefix(s) catch { _ => None }
+      match pref {
+        Some(m) => {
+          let end_pos = m.end(@moonregex.Whole) catch { _ => -1 }
+          (m.partial() || end_pos == s.length(), false)
+        }
+        None => (false, false)
+      }
+    }
+  }
+}
+
+///|
+pub impl @spec.GrammarMask for RegexProcessor with fn mask_logits(
+  self,
+  logits,
+  _history,
+) {
+  let n = if logits.length() < self.vocab.length() {
+    logits.length()
+  } else {
+    self.vocab.length()
+  }
+  let mut any_valid = false
+  let allowed = Array::make(n, false)
+  for tid = 0; tid < n; tid = tid + 1 {
+    let (ok, _) = regex_prefix_ok(self.pattern, self.prefix + self.vocab[tid])
+    allowed[tid] = ok
+    if ok {
+      any_valid = true
+    }
+  }
+  if !any_valid {
+    raise @spec.GrammarRejected("no token matches regex prefix: \{self.prefix}")
+  }
+  for tid = 0; tid < n; tid = tid + 1 {
+    if !allowed[tid] {
+      logits[tid] = -1.0e30
+    }
+  }
+}
+
+///|
+pub impl @spec.GrammarMask for RegexProcessor with fn advance(
+  self,
+  _token_id,
+  piece,
+) {
+  let next = self.prefix + piece.to_owned()
+  let (ok, done) = regex_prefix_ok(self.pattern, next)
+  if !ok {
+    raise @spec.GrammarRejected("token piece rejected by regex: \{piece}")
+  }
+  self.prefix = next
+  self.complete = done
+}
+
+///|
+pub impl @spec.GrammarMask for RegexProcessor with fn is_complete(self) {
+  self.complete
+}
+
+///|
+pub impl @spec.LogitsProcessor for RegexProcessor with fn process(
   self,
   logits,
   history,

@@ -2,6 +2,7 @@
 package "moonbitstack/mooninfer/batch"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/mooninfer/spec",
   "moonbitstack/moonrand/chacha",
 }
@@ -37,6 +38,39 @@ pub fn ChunkedPrefill::is_done(Self) -> Bool
 pub fn ChunkedPrefill::new(seq_id~ : Int32, prompt~ : Array[Int32], chunk_size? : Int32) -> Self raise @spec.Refused
 pub fn ChunkedPrefill::next_chunk(Self, budget~ : Int32) -> PrefillChunk?
 pub fn ChunkedPrefill::remaining(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DraftNode {
+  token : Int32
+  parent : Int32
+  depth : Int32
+}
+
+pub struct DraftTree {
+  nodes : Array[DraftNode]
+}
+pub fn DraftTree::add_child(Self, Int32, Int32) -> Int32 raise @spec.Refused
+pub fn DraftTree::causal_mask(Self) -> Array[Float]
+pub fn DraftTree::is_ancestor(Self, Int32, Int32) -> Bool
+pub fn DraftTree::len(Self) -> Int32
+pub fn DraftTree::new(Int32) -> Self
+pub fn DraftTree::path_tokens(Self, Int32) -> Array[Int32]
+pub fn DraftTree::verify_greedy(Self, ArrayView[Int32]) -> Array[Int32] raise @spec.Refused
+
+pub struct EagleDraft {
+  top_k : Int32
+  depth : Int32
+  propose_fn : (Array[Int32], Array[Float]) -> Array[Int32]
+}
+pub fn EagleDraft::build_tree(Self, Array[Int32], Array[Float], Int32) -> DraftTree raise @spec.Refused
+pub fn EagleDraft::new(top_k? : Int32, depth? : Int32, propose_fn~ : (Array[Int32], Array[Float]) -> Array[Int32]) -> Self raise @spec.Refused
+
+pub struct MedusaDraft {
+  heads : Array[&DraftSource]
+}
+pub fn MedusaDraft::build_tree(Self, Array[Int32], Int32, top_k? : Int32) -> DraftTree raise @spec.Refused
+pub fn MedusaDraft::head_count(Self) -> Int32
+pub fn MedusaDraft::new(Array[&DraftSource]) -> Self
 
 pub struct NgramDraft {
   n : Int32

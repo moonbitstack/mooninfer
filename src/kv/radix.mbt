@@ -1,4 +1,4 @@
-// Copyright 2026 Leo Cheng
+﻿// Copyright 2026 Leo Cheng
 // SPDX-License-Identifier: Apache-2.0
 
 // Prefix-sharing radix tree KV cache (`RadixKv`) for cross-request prompt

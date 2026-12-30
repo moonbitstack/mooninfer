@@ -15,7 +15,9 @@ fn schema_text() -> String {
 
 ///|
 fn doc_valid(schema : @moonschema.Schema, text : String) -> Bool {
-  let doc : @json.Json? = Some(@moonjson.loads(text[:], @moonjson.strict)) catch {
+  let doc : @json.Json? = Some(
+    @moonjson.loads(text[:], flavor=@moonjson.strict),
+  ) catch {
     _ => None
   }
   match doc {
@@ -32,7 +34,7 @@ fn schema_demo_json(max_steps_in : Int32) -> Json raise @spec.Refused {
   let gguf = @weights.build_synthetic_gguf(cfg, vocab~, seed=42UL)
   let weights = @weights.load_gguf(gguf[:])
   let runner = @model.TransformerRunner::new(weights)
-  let schema_json = @moonjson.loads(schema_text()[:], @moonjson.strict) catch {
+  let schema_json = @moonjson.loads(schema_text()[:], flavor=@moonjson.strict) catch {
     _ => raise @spec.InvalidConfig("schema parse failed")
   }
   let schema = @moonschema.Schema::new(schema_json) catch {

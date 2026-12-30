@@ -304,10 +304,10 @@ def check_wiring(errors: list[str]) -> None:
         errors.append(".moonignore does not exclude src/examples/")
     for rel in (
         "src/examples/browser/moon.pkg",
-        "src/examples/browser/batch_demo.mbt",
-        "src/examples/browser/kv_demo.mbt",
-        "src/examples/browser/sampling_demo.mbt",
-        "src/examples/browser/schema_demo.mbt",
+        "src/examples/browser/batch.mbt",
+        "src/examples/browser/kv.mbt",
+        "src/examples/browser/sampling.mbt",
+        "src/examples/browser/schema.mbt",
         "src/examples/browser/browser_wbtest.mbt",
         "docs/assets/site.js",
         "docs/assets/logo.svg",

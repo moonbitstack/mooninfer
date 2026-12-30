@@ -16,7 +16,7 @@ fn main {
       head_dim=4,
       max_seq_len=64,
     )
-    let gguf = @mooninfer.build_synthetic_gguf(cfg, vocab~)
+    let gguf = @weights.build_synthetic_gguf(cfg, vocab~)
     let cpu_engine = @mooninfer.Engine::from_gguf(gguf[:], backend=@spec.Cpu)
     let wnpu_engine = @mooninfer.Engine::from_gguf(gguf[:], backend=@spec.Wnpu)
 
@@ -29,13 +29,13 @@ fn main {
     let schema_json =
       #|{"type":"object","required":["ok"],"properties":{"ok":{"type":"boolean"}}}
     let schema = @moonschema.Schema::new(
-      @moonjson.loads(schema_json[:], @moonjson.strict),
+      @moonjson.loads(schema_json[:], flavor=@moonjson.strict),
     )
     let jp = @mooninfer.JsonSchemaProcessor::new(schema, vocab)
     let logits = Array::make(16, Float::from_int(0))
     logits[3] = 10.0 // "{"
     @mooninfer.LogitsProcessor::process(jp, logits, [1][:])
-    let t0 = @mooninfer.argmax(logits[:])
+    let t0 = @sample.argmax(logits[:])
     @mooninfer.GrammarMask::advance(jp, t0, vocab[t0][:])
     println(
       "01-tiny-llama OK: cpu==wnpu (\{r_cpu.generated_tokens} tokens), first constrained=\{vocab[t0]}",

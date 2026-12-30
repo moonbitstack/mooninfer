@@ -3,9 +3,12 @@ package "moonbitstack/mooninfer/sample"
 
 import {
   "moonbitstack/mooninfer/spec",
+  "moonbitstack/moonknob",
   "moonbitstack/moonpsec",
   "moonbitstack/moonrand/chacha",
+  "moonbitstack/moonregex",
   "moonbitstack/moonschema",
+  "moonbitstack/moontoken/vocab",
 }
 
 // Values
@@ -15,6 +18,8 @@ pub fn json_grammar_parser() -> @moonpsec.Parser[Unit]
 
 pub fn softmax_inplace(Array[Float], Float) -> Unit
 
+pub fn top_logprobs(ArrayView[Float], Int32, temperature? : Float) -> Array[(Int32, Double)]
+
 // Errors
 
 // Types and methods
@@ -23,6 +28,22 @@ pub struct CfgMixer {
 }
 pub fn CfgMixer::combine(Self, Array[Float], Array[Float]) -> Array[Float]
 pub fn CfgMixer::new(scale? : Float) -> Self
+
+pub struct CompiledGrammarMask {
+  compiler : PdaGrammarCompiler
+  step : (Int32, Byte) -> Int32?
+  accept : (Int32) -> Bool
+  mut state : Int32
+  mut stack : Array[Int32]
+}
+pub fn CompiledGrammarMask::allowed_bitset(Self) -> @vocab.TokenBitset
+pub fn CompiledGrammarMask::fork(Self) -> (Int32, Array[Int32])
+pub fn CompiledGrammarMask::new(PdaGrammarCompiler, (Int32, Byte) -> Int32?, (Int32) -> Bool, start_state? : Int32) -> Self
+pub fn CompiledGrammarMask::rollback(Self, (Int32, Array[Int32])) -> Unit
+pub fn CompiledGrammarMask::stack_depth(Self) -> Int32
+pub fn CompiledGrammarMask::state(Self) -> Int32
+pub impl @spec.GrammarMask for CompiledGrammarMask
+pub impl @spec.LogitsProcessor for CompiledGrammarMask
 
 pub struct DryPenaltyProcessor {
   multiplier : Float
@@ -51,6 +72,12 @@ pub fn JsonSchemaProcessor::prefix(Self) -> String
 pub impl @spec.GrammarMask for JsonSchemaProcessor
 pub impl @spec.LogitsProcessor for JsonSchemaProcessor
 
+pub struct LogitBiasProcessor {
+  biases : Map[Int32, Float]
+}
+pub fn LogitBiasProcessor::new(Map[Int32, Float]) -> Self
+pub impl @spec.LogitsProcessor for LogitBiasProcessor
+
 pub struct MinPProcessor {
   min_p : Float
 }
@@ -66,12 +93,31 @@ pub fn MirostatV2::mu(Self) -> Float
 pub fn MirostatV2::new(tau? : Float, eta? : Float) -> Self
 pub fn MirostatV2::step(Self, Array[Float]) -> Int32
 
+pub struct PdaGrammarCompiler {
+  compiler : @vocab.MaskCompiler
+  vocab_size : Int32
+  cached_masks : Map[Int32, @vocab.AdaptiveTokenMask]
+}
+pub fn PdaGrammarCompiler::cached_states(Self) -> Int32
+pub fn PdaGrammarCompiler::compile_state(Self, Int32, (Int32, Byte) -> Int32?, dynamic_state? : (Int32) -> Bool) -> @vocab.AdaptiveTokenMask
+pub fn PdaGrammarCompiler::new(Array[(Int32, Bytes)], vocab_size~ : Int32) -> Self
+
 pub struct ProcessorChain {
   processors : Array[&@spec.LogitsProcessor]
 }
 pub fn ProcessorChain::new(Array[&@spec.LogitsProcessor]) -> Self
 pub fn ProcessorChain::push(Self, &@spec.LogitsProcessor) -> Unit
 pub impl @spec.LogitsProcessor for ProcessorChain
+
+pub struct RegexProcessor {
+  pattern : @moonregex.Pattern
+  vocab : Array[String]
+  mut prefix : String
+  mut complete : Bool
+}
+pub fn RegexProcessor::new(@moonregex.Pattern, Array[String]) -> Self
+pub impl @spec.GrammarMask for RegexProcessor
+pub impl @spec.LogitsProcessor for RegexProcessor
 
 pub(all) struct SamplingParams {
   temperature : Float
@@ -83,6 +129,8 @@ pub(all) struct SamplingParams {
 }
 pub fn SamplingParams::greedy() -> Self
 pub fn SamplingParams::new(temperature? : Float, top_k? : Int32, top_p? : Float, min_p? : Float, repeat_penalty? : Float, seed? : UInt64) -> Self
+#callsite(autofill(loc))
+pub fn SamplingParams::resolve(config? : Self, temperature? : Float, top_k? : Int32, top_p? : Float, min_p? : Float, repeat_penalty? : Float, seed? : UInt64, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
 pub struct StandardSampler {
   params : SamplingParams

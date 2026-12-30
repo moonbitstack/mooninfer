@@ -87,7 +87,7 @@ fn synthetic_gguf() -> (Bytes, @mooninfer.ModelConfig) raise {
   for i = 0; i < 16; i = i + 1 {
     vocab.push("t\{i}")
   }
-  (@mooninfer.build_synthetic_gguf(cfg, vocab~), cfg)
+  (@weights.build_synthetic_gguf(cfg, vocab~), cfg)
 }
 
 ///|
@@ -124,6 +124,14 @@ pub fn run_cli(
         }
       Help(txt) => txt
       Version(ver) => ver
+      Complete(cands) => {
+        let buf = StringBuilder()
+        for c in cands {
+          buf.write_string(c.value)
+          buf.write_string("\n")
+        }
+        buf.to_string()
+      }
     }
   } catch {
     err => "error: \{err}"

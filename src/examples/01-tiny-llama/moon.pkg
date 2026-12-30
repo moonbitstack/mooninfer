@@ -1,8 +1,10 @@
 pkgtype(kind: "executable")
 
 import {
-  "moonbitstack/moonjson",
   "moonbitstack/mooninfer",
+  "moonbitstack/mooninfer/sample",
   "moonbitstack/mooninfer/spec",
+  "moonbitstack/mooninfer/weights",
+  "moonbitstack/moonjson",
   "moonbitstack/moonschema",
 }

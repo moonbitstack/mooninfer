@@ -1,9 +1,12 @@
 import {
   "moonbitlang/core/json",
-  "moonbitstack/moonjson",
   "moonbitlang/core/math",
   "moonbitstack/mooninfer/spec",
+  "moonbitstack/moonjson",
+  "moonbitstack/moonknob",
   "moonbitstack/moonpsec",
   "moonbitstack/moonrand",
+  "moonbitstack/moonregex",
   "moonbitstack/moonschema",
+  "moonbitstack/moontoken/vocab",
 }

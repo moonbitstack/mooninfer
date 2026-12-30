@@ -1,0 +1,23 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/mooninfer/muse"
+
+import {
+  "moonbitstack/mooninfer",
+  "moonbitstack/moonmuse",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct LocalProvider {
+  engine : @mooninfer.Engine
+  model_id : String
+}
+pub fn LocalProvider::new(@mooninfer.Engine, model_id? : String) -> Self
+pub impl @moonmuse.Provider for LocalProvider
+
+// Type aliases
+
+// Traits

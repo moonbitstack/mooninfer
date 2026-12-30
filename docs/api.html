@@ -95,30 +95,32 @@
           <p class="page-front-lede" data-en="Generated from every pkg.generated.mbti interface and /// doc comment. Grouped by package, with the full signature of each type, value, error, trait, re-export and implementation." data-zh="由各包 pkg.generated.mbti 与 /// 文档注释生成，按包分组，完整列出每个类型、值、错误、trait、重导出与实现的签名。">Generated from every pkg.generated.mbti interface and /// doc comment. Grouped by package, with the full signature of each type, value, error, trait, re-export and implementation.</p>
         </div>
         <div class="page-meta">
-          <span><span data-en="Version" data-zh="版本">Version</span> <strong>v<!-- version -->0.2.6<!-- /version --></strong></span>
-          <span><span data-en="Packages" data-zh="公开包">Packages</span> <strong><!-- packages -->9<!-- /packages --></strong></span>
-          <span><span data-en="Entries" data-zh="接口条目">Entries</span> <strong><!-- items -->229<!-- /items --></strong></span>
+          <span><span data-en="Version" data-zh="版本">Version</span> <strong>v<!-- version -->0.3.0<!-- /version --></strong></span>
+          <span><span data-en="Packages" data-zh="公开包">Packages</span> <strong><!-- packages -->11<!-- /packages --></strong></span>
+          <span><span data-en="Entries" data-zh="接口条目">Entries</span> <strong><!-- items -->355<!-- /items --></strong></span>
           <span><span data-en="Targets" data-zh="构建目标">Targets</span> <strong><!-- targets -->4<!-- /targets --></strong></span>
         </div>
       </div>
     </section>
 
-    <div class="wrap api-shell" data-total-entries="229">
+    <div class="wrap api-shell" data-total-entries="355">
       <aside class="api-side" aria-label="API packages and filter">
         <div class="api-search-wrap">
           <label class="side-title" for="api-filter" data-en="Filter" data-zh="筛选">Filter</label>
           <input class="api-search" id="api-filter" type="search" data-api-filter placeholder="Filter entries" data-ph-en="Filter entries" data-ph-zh="筛选条目" spellcheck="false" autocomplete="off">
-          <p class="api-count" data-api-count>229 of 229 entries</p>
+          <p class="api-count" data-api-count>355 of 355 entries</p>
         </div>
         <ul class="api-pkg-nav">
-<li><a href="#pkg-mooninfer"><span>mooninfer</span><span>66</span></a></li>
-<li><a href="#pkg-spec"><span>spec</span><span>30</span></a></li>
-<li><a href="#pkg-weights"><span>weights</span><span>19</span></a></li>
+<li><a href="#pkg-mooninfer"><span>mooninfer</span><span>88</span></a></li>
+<li><a href="#pkg-spec"><span>spec</span><span>49</span></a></li>
+<li><a href="#pkg-weights"><span>weights</span><span>22</span></a></li>
 <li><a href="#pkg-kv"><span>kv</span><span>28</span></a></li>
-<li><a href="#pkg-sample"><span>sample</span><span>42</span></a></li>
-<li><a href="#pkg-model"><span>model</span><span>9</span></a></li>
-<li><a href="#pkg-batch"><span>batch</span><span>26</span></a></li>
-<li><a href="#pkg-laws"><span>laws</span><span>7</span></a></li>
+<li><a href="#pkg-sample"><span>sample</span><span>64</span></a></li>
+<li><a href="#pkg-model"><span>model</span><span>41</span></a></li>
+<li><a href="#pkg-batch"><span>batch</span><span>42</span></a></li>
+<li><a href="#pkg-laws"><span>laws</span><span>13</span></a></li>
+<li><a href="#pkg-muse"><span>muse</span><span>3</span></a></li>
+<li><a href="#pkg-otel"><span>otel</span><span>3</span></a></li>
 <li><a href="#pkg-cli"><span>cli</span><span>2</span></a></li>
         </ul>
         <div class="side-card">
@@ -137,59 +139,54 @@
   <div class="api-kind-group" data-kind="Values">
     <h3 class="api-kinds">Values</h3>
     <article class="api-entry" id="api-mooninfer-1" data-entry-kind="function">
-      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">argmax</span></div>
-      <pre class="api-sig" data-nocheck><code>pub fn argmax(ArrayView[Float]) -&gt; Int32 raise @spec.Refused</code></pre>
-      <p class="api-doc">Return the index of the largest logit or raise <code>InvalidRequest</code> for empty logits.</p>
-    </article>
-    <article class="api-entry" id="api-mooninfer-2" data-entry-kind="function">
-      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">build_synthetic_gguf</span></div>
-      <pre class="api-sig" data-nocheck><code>pub fn build_synthetic_gguf(@spec.ModelConfig, vocab? : Array[String], seed? : UInt64) -&gt; Bytes raise @spec.Refused</code></pre>
-      <p class="api-doc">Build a deterministic synthetic F32 GGUF file in memory for testing &amp; reference parity checks.</p>
-    </article>
-    <article class="api-entry" id="api-mooninfer-3" data-entry-kind="function">
       <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">embed_pool</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn embed_pool(Array[Array[Float]], mode? : @model.PoolingMode, normalize? : Bool) -&gt; Array[Float] raise @spec.Refused</code></pre>
       <p class="api-doc">Pools hidden states <code>[seq_len][hidden_dim]</code> according to <code>mode</code> and optionally L2-normalizes the resulting embedding vector.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-4" data-entry-kind="function">
-      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">json_grammar_parser</span></div>
-      <pre class="api-sig" data-nocheck><code>pub fn json_grammar_parser() -&gt; @moonpsec.Parser[Unit]</code></pre>
-      <p class="api-doc">Build a <code>moonpsec</code> JSON prefix grammar parser for incremental JSON structural validation.</p>
-    </article>
-    <article class="api-entry" id="api-mooninfer-5" data-entry-kind="function">
+    <article class="api-entry" id="api-mooninfer-2" data-entry-kind="function">
       <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">load_gguf</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn load_gguf(BytesView) -&gt; @weights.Weights raise @spec.Refused</code></pre>
       <p class="api-doc">Load model hyperparameters, canonical tensor views and optional vocabulary from a GGUF buffer.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-6" data-entry-kind="function">
+    <article class="api-entry" id="api-mooninfer-3" data-entry-kind="function">
       <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">load_safetensors</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn load_safetensors(BytesView, @spec.ModelConfig, vocab? : Array[String]) -&gt; @weights.Weights raise @spec.Refused</code></pre>
-      <p class="api-doc">Load weights from a Safetensors buffer using an explicit model configuration. Note: Safetensors row-major <code>[rows, cols]</code> is mapped to ggml <code>[cols, rows]</code> for 2D matrices.</p>
+      <p class="api-doc">Load weights from a Safetensors buffer using an explicit model configuration. Safetensors row-major <code>[rows, cols]</code> is mapped to ggml <code>[cols, rows]</code> for 2D matrices.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-7" data-entry-kind="function">
+    <article class="api-entry" id="api-mooninfer-4" data-entry-kind="function">
       <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">render_chat</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn render_chat(ArrayView[@spec.ChatMessage], template? : @spec.ChatTemplate) -&gt; String</code></pre>
-      <p class="api-doc">Render chat messages into a prompt string using ChatML, Llama3, plain or <code>moonpug</code> Jinja-subset custom template formatting.</p>
+      <p class="api-doc">Render chat messages into a prompt string using ChatML, Llama3, plain or Jinja-subset custom template formatting.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-8" data-entry-kind="function">
+    <article class="api-entry" id="api-mooninfer-5" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">render_chat_with_options</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn render_chat_with_options(StringView, ArrayView[@spec.ChatMessage], options? : @chat.ChatOptions) -&gt; String raise @spec.Refused</code></pre>
+      <p class="api-doc">Render chat messages with an explicit <code>@moontoken/chat</code> options payload supporting <code>enable_thinking</code> and tool definitions.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-6" data-entry-kind="function">
       <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">render_jinja_chat</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn render_jinja_chat(StringView, ArrayView[@spec.ChatMessage], add_generation_prompt? : Bool) -&gt; String raise @spec.Refused</code></pre>
       <p class="api-doc">Render a Jinja-subset chat template string via <code>moonpug</code> with <code>messages</code> and <code>add_generation_prompt</code> bindings.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-9" data-entry-kind="function">
+    <article class="api-entry" id="api-mooninfer-7" data-entry-kind="function">
       <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">rerank_score</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn rerank_score(Array[Float], Array[Float]) -&gt; Float raise @spec.Refused</code></pre>
       <p class="api-doc">Computes cosine similarity score between two embedding vectors for reranking.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-10" data-entry-kind="function">
-      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">softmax_inplace</span></div>
-      <pre class="api-sig" data-nocheck><code>pub fn softmax_inplace(Array[Float], Float) -&gt; Unit</code></pre>
-      <p class="api-doc">Replace logits with temperature-scaled softmax probabilities in place.</p>
+    <article class="api-entry" id="api-mooninfer-8" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">splice_media_embeddings</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn splice_media_embeddings(Array[Array[Float]], Int32, Int32, Array[Array[Float]]) -&gt; Array[Array[Float]] raise @spec.Refused</code></pre>
+      <p class="api-doc">Splice projected media embeddings into a token hidden-state sequence at <code>pad_pos</code>, preserving total sequence length <code>before + media.len + after</code> when replacing <code>pad_count</code> placeholder slots.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-9" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">top_logprobs</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn top_logprobs(ArrayView[Float], Int32, temperature? : Float) -&gt; Array[(Int32, Double)]</code></pre>
+      <p class="api-doc">Extract the top-<code>k</code> <code>(token_id, log_prob)</code> entries sorted descending by log-probability.</p>
     </article>
   </div>
   <div class="api-kind-group" data-kind="Types and methods">
     <h3 class="api-kinds">Types and methods</h3>
-    <article class="api-entry" id="api-mooninfer-11" data-entry-kind="struct">
+    <article class="api-entry" id="api-mooninfer-10" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">Engine</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct Engine {
   weights : @weights.Weights
@@ -200,52 +197,52 @@
 }</code></pre>
       <p class="api-doc">Stateful inference facade binding weights, a model runner, a KV cache and optional tokenizer.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-12" data-entry-kind="method">
+    <article class="api-entry" id="api-mooninfer-11" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Engine::chat</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn Engine::chat(Self, ArrayView[@spec.ChatMessage], template? : @spec.ChatTemplate, max_tokens? : Int32, sampling? : @sample.SamplingParams) -&gt; @spec.GenerateResult raise @spec.Refused</code></pre>
       <p class="api-doc">Render chat messages with a template and generate the assistant reply.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-13" data-entry-kind="method">
+    <article class="api-entry" id="api-mooninfer-12" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Engine::config</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn Engine::config(Self) -&gt; @spec.ModelConfig</code></pre>
       <p class="api-doc">Return the underlying model configuration.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-14" data-entry-kind="method">
+    <article class="api-entry" id="api-mooninfer-13" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Engine::decode</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn Engine::decode(Self, ArrayView[Int32]) -&gt; String</code></pre>
       <p class="api-doc">Decode token ids into text using the vocabulary or tokenizer, falling back to bracket ids.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-15" data-entry-kind="method">
+    <article class="api-entry" id="api-mooninfer-14" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Engine::decode_token</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn Engine::decode_token(Self, Int32) -&gt; String</code></pre>
       <p class="api-doc">Decode a single token id into its text piece.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-16" data-entry-kind="method">
+    <article class="api-entry" id="api-mooninfer-15" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Engine::encode</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn Engine::encode(Self, StringView, add_bos? : Bool) -&gt; Array[Int32]</code></pre>
       <p class="api-doc">Encode text into token ids using the piece tokenizer, optional BOS and vocabulary bounds.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-17" data-entry-kind="method">
+    <article class="api-entry" id="api-mooninfer-16" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Engine::from_gguf</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn Engine::from_gguf(BytesView, backend? : @spec.BackendKind, block_size? : Int32, num_blocks? : Int32) -&gt; Self raise @spec.Refused</code></pre>
       <p class="api-doc">Load a GGUF buffer, build a runner on <code>backend</code>, allocate a paged KV cache and construct an engine.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-18" data-entry-kind="method">
+    <article class="api-entry" id="api-mooninfer-17" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Engine::from_runner</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn Engine::from_runner(@weights.Weights, &amp;@spec.ModelRunner, &amp;@spec.KvCache, tokenizer? : @moontoken.Tokenizer) -&gt; Self</code></pre>
       <p class="api-doc">Assemble an engine from already-built weights, runner, KV cache and an optional tokenizer.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-19" data-entry-kind="method">
+    <article class="api-entry" id="api-mooninfer-18" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Engine::from_safetensors</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn Engine::from_safetensors(BytesView, @spec.ModelConfig, backend? : @spec.BackendKind, vocab? : Array[String], block_size? : Int32, num_blocks? : Int32) -&gt; Self raise @spec.Refused</code></pre>
       <p class="api-doc">Load Safetensors with explicit configuration and vocabulary into an engine.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-20" data-entry-kind="method">
+    <article class="api-entry" id="api-mooninfer-19" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Engine::generate</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn Engine::generate(Self, @spec.GenerateRequest, sampling? : @sample.SamplingParams, processors? : Array[&amp;@spec.LogitsProcessor], on_token? : (@spec.TokenDelta) -&gt; Unit) -&gt; @spec.GenerateResult raise @spec.Refused</code></pre>
       <p class="api-doc">Encode a <code>GenerateRequest</code> prompt and generate from it.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-21" data-entry-kind="method">
+    <article class="api-entry" id="api-mooninfer-20" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Engine::generate_tokens</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn Engine::generate_tokens(Self, ArrayView[Int32], max_tokens? : Int32, sampling? : @sample.SamplingParams, processors? : Array[&amp;@spec.LogitsProcessor], stop_sequences? : Array[String], on_token? : (@spec.TokenDelta) -&gt; Unit) -&gt; @spec.GenerateResult raise @spec.Refused</code></pre>
       <p class="api-doc">Run autoregressive decoding over prompt tokens with sampling, processors, stop sequences and a token callback.</p>
@@ -253,10 +250,15 @@
   </div>
   <div class="api-kind-group" data-kind="Type aliases">
     <h3 class="api-kinds">Type aliases</h3>
-    <article class="api-entry" id="api-mooninfer-22" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-21" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.Arch</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @spec {type Arch}</code></pre>
       <p class="api-doc">Transformer architecture family understood by the runtime.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-22" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@model.ArchRegistry</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @model {type ArchRegistry}</code></pre>
+      <p class="api-doc">Open registry mapping architecture names to user-extensible <code>ArchBuilder</code> implementations.</p>
     </article>
     <article class="api-entry" id="api-mooninfer-23" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.BackendKind</span></div>
@@ -269,211 +271,321 @@
       <p class="api-doc">Continuous batching scheduler interleaving prefill and decode steps within a token budget.</p>
     </article>
     <article class="api-entry" id="api-mooninfer-25" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.Broken</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @spec {type Broken}</code></pre>
+      <p class="api-doc">Internal runtime or storage corruption faults classified as <code>Broken</code>.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-26" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.CfgMixer</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @sample {type CfgMixer}</code></pre>
       <p class="api-doc">Classifier-Free Guidance (<code>CFG</code>) mixer: <code>uncond + scale * (cond - uncond)</code>.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-26" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-27" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.ChatMessage</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @spec {type ChatMessage}</code></pre>
       <p class="api-doc">A single chat turn with a role and content string.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-27" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-28" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.ChatTemplate</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @spec {type ChatTemplate}</code></pre>
       <p class="api-doc">Chat prompt formatting family: ChatML, Llama3, plain or a named custom template.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-28" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-29" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@batch.ChunkedPrefill</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @batch {type ChunkedPrefill}</code></pre>
       <p class="api-doc">Stateful chunked-prefill cursor over a single prompt token sequence.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-29" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-30" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.CompiledGrammarMask</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @sample {type CompiledGrammarMask}</code></pre>
+      <p class="api-doc">Compiled adaptive bitset grammar mask supporting branch <code>fork</code> and <code>rollback</code> for beam search and tree speculative decoding.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-31" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@batch.DraftNode</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @batch {type DraftNode}</code></pre>
+      <p class="api-doc">Node in a speculative verification <code>DraftTree</code>.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-32" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@batch.DraftTree</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @batch {type DraftTree}</code></pre>
+      <p class="api-doc">Candidate token tree verified in a single parallel target forward pass.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-33" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.DryPenaltyProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @sample {type DryPenaltyProcessor}</code></pre>
       <p class="api-doc">DRY (Don't Repeat Yourself) penalty discouraging exact n-gram suffix repeats.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-30" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-34" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@batch.EagleDraft</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @batch {type EagleDraft}</code></pre>
+      <p class="api-doc">Feature-level autoregressive draft head (<code>EAGLE</code> / <code>EAGLE-2</code> style).</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-35" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.EngineConfig</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @spec {type EngineConfig}</code></pre>
+      <p class="api-doc">Runtime engine configuration merged via <code>@moonknob</code> precedence.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-36" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.Exceeded</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @spec {type Exceeded}</code></pre>
       <p class="api-doc">Capacity limits exceeded: context length, paged KV capacity or batch token budget.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-31" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-37" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.GenerateRequest</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @spec {type GenerateRequest}</code></pre>
       <p class="api-doc">Prompt and decoding request passed to <code>Engine::generate</code>.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-32" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-38" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.GenerateResult</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @spec {type GenerateResult}</code></pre>
       <p class="api-doc">Completed generation output: decoded text, token ids, prompt length, generated count and stop reason.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-33" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-39" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.GrammarProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @sample {type GrammarProcessor}</code></pre>
       <p class="api-doc">Prefix-preserving CFG grammar processor backed by <code>moonpsec</code> incremental <code>Feeder</code>.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-34" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-40" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@kv.HybridKv</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @kv {type HybridKv}</code></pre>
       <p class="api-doc">Hybrid cache combining symmetric int8 quantized attention K/V sequences with fixed-size SSM/Mamba recurrence state slots.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-35" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-41" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.JsonSchemaProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @sample {type JsonSchemaProcessor}</code></pre>
       <p class="api-doc">Constrained JSON Schema processor backed by <code>moonpsec</code> + <code>moonschema</code>.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-36" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-42" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@model.LinearProjector</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @model {type LinearProjector}</code></pre>
+      <p class="api-doc">Linear MLP projection adapter mapping encoder patch embeddings into LLM hidden space.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-43" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.LogitBiasProcessor</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @sample {type LogitBiasProcessor}</code></pre>
+      <p class="api-doc">Per-token additive logit bias processor.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-44" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@weights.LoraAdapter</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @weights {type LoraAdapter}</code></pre>
       <p class="api-doc">Low-rank adaptation <code>(A, B, alpha)</code> for one linear projection: <code>delta(x) = (scale * alpha / rank) * B @ (A @ x)</code>.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-37" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-45" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@weights.LoraPool</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @weights {type LoraPool}</code></pre>
       <p class="api-doc">Registry supporting multi-tenant hot-switching of LoRA adapters by ID.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-38" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-46" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@model.MediaInput</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @model {type MediaInput}</code></pre>
+      <p class="api-doc">Modality payload fed to a <code>MediaEncoder</code> prior to LLM projection.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-47" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@batch.MedusaDraft</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @batch {type MedusaDraft}</code></pre>
+      <p class="api-doc">Multi-head parallel draft predictor (<code>Medusa</code> style).</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-48" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.MinPProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @sample {type MinPProcessor}</code></pre>
       <p class="api-doc">Masks tokens whose probability is below <code>min_p * max_prob</code>.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-39" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-49" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.MirostatV2</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @sample {type MirostatV2}</code></pre>
       <p class="api-doc">Mirostat v2 adaptive perplexity controller keeping token surprise near <code>tau</code>.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-40" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-50" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.ModelConfig</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @spec {type ModelConfig}</code></pre>
       <p class="api-doc">Complete transformer hyperparameters needed to build weights, caches and forward graphs.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-41" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-51" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@model.MoeConfig</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @model {type MoeConfig}</code></pre>
+      <p class="api-doc">Sparse Mixture-of-Experts and Multi-Head Latent Attention (MLA) configuration.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-52" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@model.MoeMlaRunner</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @model {type MoeMlaRunner}</code></pre>
+      <p class="api-doc">Sparse MoE + optional MLA runner wrapping a dense backbone schedule.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-53" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@model.MultimodalProjector</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @model {type MultimodalProjector}</code></pre>
+      <p class="api-doc">Multimodal projector coordinator pairing optional vision and audio encoders.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-54" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@batch.NgramDraft</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @batch {type NgramDraft}</code></pre>
       <p class="api-doc">Zero-model prompt-lookup draft source matching the longest trailing n-gram of <code>context</code> inside prior context tokens and proposing the continuation.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-42" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-55" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@kv.PagedKvCache</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @kv {type PagedKvCache}</code></pre>
       <p class="api-doc">Paged KV cache with physical block pool and copy-on-write prefix sharing (<code>fork_sequence</code>).</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-43" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-56" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.PdaGrammarCompiler</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @sample {type PdaGrammarCompiler}</code></pre>
+      <p class="api-doc">Pushdown automaton grammar compiler backed by <code>@moontoken/vocab.MaskCompiler</code> for adaptive <code>UInt64</code> bitset token masking and stack-snapshot rollback.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-57" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@model.PoolingMode</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @model {type PoolingMode}</code></pre>
       <p class="api-doc">Token pooling mode for bidirectional sentence embeddings.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-44" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-58" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@batch.PrefillChunk</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @batch {type PrefillChunk}</code></pre>
       <p class="api-doc">One bounded prompt slice <code>[start, end)</code> emitted by <code>ChunkedPrefill</code>.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-45" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-59" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.ProcessorChain</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @sample {type ProcessorChain}</code></pre>
       <p class="api-doc">Composable chain of <code>&amp;@spec.LogitsProcessor</code> instances.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-46" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-60" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@kv.RadixKv</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @kv {type RadixKv}</code></pre>
       <p class="api-doc">Radix-tree prefix cache tracking shared prompt prefixes and reference counts.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-47" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-61" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.Refused</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @spec {type Refused}</code></pre>
       <p class="api-doc">Errors caused by invalid configuration, missing weights, shape mismatch, unsupported architecture, backend failure, tokenization, grammar or request validation.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-48" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-62" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.RegexProcessor</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @sample {type RegexProcessor}</code></pre>
+      <p class="api-doc">Regex-constrained decoder processor powered by <code>@moonregex.Pattern</code>.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-63" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@kv.RingKvCache</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @kv {type RingKvCache}</code></pre>
       <p class="api-doc">Fixed-window sliding ring KV cache for bounded-memory streaming inference.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-49" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-64" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.RopeSpec</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @spec {type RopeSpec}</code></pre>
       <p class="api-doc">Rotary position embedding parameters.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-50" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-65" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.SamplingParams</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @sample {type SamplingParams}</code></pre>
       <p class="api-doc">Sampling controls: temperature, Top-K, Top-P, Min-P, repeat penalty and PRNG seed.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-51" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-66" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@batch.SeqEntry</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @batch {type SeqEntry}</code></pre>
       <p class="api-doc">Scheduling state for one queued or running sequence.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-52" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-67" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@batch.SpeculativeDecoder</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @batch {type SpeculativeDecoder}</code></pre>
       <p class="api-doc">Exact Leviathan et al. speculative decoder with draft/target verification.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-53" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-68" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@model.SsmConfig</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @model {type SsmConfig}</code></pre>
+      <p class="api-doc">Hybrid State-Space Model (Mamba-2 / Jamba) layer configuration.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-69" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@model.SsmHybridRunner</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @model {type SsmHybridRunner}</code></pre>
+      <p class="api-doc">Hybrid SSM + Attention runner maintaining recurrence config alongside a dense runner.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-70" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.StandardSampler</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @sample {type StandardSampler}</code></pre>
       <p class="api-doc">Seeded sampler implementing <code>Sampler</code> with temperature, Top-K, Top-P, Min-P and repeat penalty.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-54" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-71" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.StopReason</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @spec {type StopReason}</code></pre>
       <p class="api-doc">Why generation ended.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-55" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-72" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.StreamChunk</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @spec {type StreamChunk}</code></pre>
+      <p class="api-doc">Sans-I/O streaming completion frame compatible with OpenAI SSE and MCP sampling.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-73" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.StreamFramer</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @spec {type StreamFramer}</code></pre>
+      <p class="api-doc">Stateful Sans-I/O frame splitter that separates <code>&lt;think&gt;...&lt;/think&gt;</code> blocks into <code>reasoning_delta</code> and ordinary text into <code>content_delta</code>.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-74" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.TokenDelta</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @spec {type TokenDelta}</code></pre>
       <p class="api-doc">One streamed token emitted by a generation callback.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-56" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-75" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.ToolCallDelta</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @spec {type ToolCallDelta}</code></pre>
+      <p class="api-doc">Incremental tool-call fragment emitted in Sans-I/O streaming frames.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-76" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@model.TransformerRunner</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @model {type TransformerRunner}</code></pre>
       <p class="api-doc">Model runner that builds and executes moonggml forward graphs on a backend schedule.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-57" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-77" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.TypicalPProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @sample {type TypicalPProcessor}</code></pre>
       <p class="api-doc">Masks tokens whose entropy surprise deviates furthest from the distribution entropy until cumulative kept mass reaches <code>p</code>.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-58" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-78" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@weights.Weights</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @weights {type Weights}</code></pre>
       <p class="api-doc">Loaded model weights: validated config, canonical GGUF-named tensors, vocabulary and optional chat template.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-59" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-79" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.XtcProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @sample {type XtcProcessor}</code></pre>
       <p class="api-doc">Exclude-top-choices (<code>XTC</code>) processor removing high-probability tokens above <code>threshold</code> while always retaining the lowest-probability survivor above it.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-60" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-80" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@model.ArchBuilder</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @model {trait ArchBuilder}</code></pre>
       <p class="api-doc">Open seam allowing custom model architectures to plug into <code>mooninfer</code>.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-61" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-81" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@batch.DraftSource</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @batch {trait DraftSource}</code></pre>
       <p class="api-doc">Open seam providing candidate draft tokens for speculative verification.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-62" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-82" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.GrammarMask</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @spec {trait GrammarMask}</code></pre>
       <p class="api-doc">Open incremental grammar mask contract for constrained decoding.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-63" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-83" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.InferObserver</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @spec {trait InferObserver}</code></pre>
+      <p class="api-doc">Open telemetry observer hook notified on TTFT, TPOT, token usage and KV cache hits.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-84" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.KvCache</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @spec {trait KvCache}</code></pre>
-      <p class="api-doc">Open KV cache contract for paged, ring, or custom user-defined caches.</p>
+      <p class="api-doc">Open KV cache contract for paged, ring, radix, hybrid or custom user-defined caches.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-64" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-85" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.LogitsProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @spec {trait LogitsProcessor}</code></pre>
       <p class="api-doc">Open logits processor contract (repetition penalty, JSON schema, CFG masks, etc.).</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-65" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-86" data-entry-kind="re-export">
+      <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@model.MediaEncoder</span></div>
+      <pre class="api-sig" data-nocheck><code>pub using @model {trait MediaEncoder}</code></pre>
+      <p class="api-doc">Open seam for vision/audio encoders producing projected embedding vectors.</p>
+    </article>
+    <article class="api-entry" id="api-mooninfer-87" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.ModelRunner</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @spec {trait ModelRunner}</code></pre>
       <p class="api-doc">Open forward model runner contract.</p>
     </article>
-    <article class="api-entry" id="api-mooninfer-66" data-entry-kind="re-export">
+    <article class="api-entry" id="api-mooninfer-88" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.Sampler</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @spec {trait Sampler}</code></pre>
       <p class="api-doc">Open token sampler contract.</p>
@@ -489,6 +601,21 @@
   <div class="api-kind-group" data-kind="Values">
     <h3 class="api-kinds">Values</h3>
     <article class="api-entry" id="api-spec-1" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">render_chat</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn render_chat(ArrayView[ChatMessage], template? : ChatTemplate) -&gt; String</code></pre>
+      <p class="api-doc">Render chat messages into a prompt string using ChatML, Llama3, plain or Jinja-subset custom template formatting.</p>
+    </article>
+    <article class="api-entry" id="api-spec-2" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">render_chat_with_options</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn render_chat_with_options(StringView, ArrayView[ChatMessage], options? : @chat.ChatOptions) -&gt; String raise Refused</code></pre>
+      <p class="api-doc">Render chat messages with an explicit <code>@moontoken/chat</code> options payload supporting <code>enable_thinking</code> and tool definitions.</p>
+    </article>
+    <article class="api-entry" id="api-spec-3" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">render_jinja_chat</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn render_jinja_chat(StringView, ArrayView[ChatMessage], add_generation_prompt? : Bool) -&gt; String raise Refused</code></pre>
+      <p class="api-doc">Render a Jinja-subset chat template string via <code>moonpug</code> with <code>messages</code> and <code>add_generation_prompt</code> bindings.</p>
+    </article>
+    <article class="api-entry" id="api-spec-4" data-entry-kind="function">
       <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">require_ggml_f32</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn require_ggml_f32(@tensor.Tensor) -&gt; Array[Float] raise Refused</code></pre>
       <p class="api-doc">Extract an owned <code>Array[Float]</code> from a tensor, converting any tensor error into <code>ShapeMismatch</code>.</p>
@@ -496,7 +623,26 @@
   </div>
   <div class="api-kind-group" data-kind="Errors">
     <h3 class="api-kinds">Errors</h3>
-    <article class="api-entry" id="api-spec-2" data-entry-kind="suberror">
+    <article class="api-entry" id="api-spec-5" data-entry-kind="suberror">
+      <div class="api-entry-head"><span class="api-entry-kind">suberror</span><span class="api-entry-name">Broken</span></div>
+      <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) suberror Broken {
+  StorageCorrupt(String)
+  KernelFault(String)
+}</code></pre>
+      <p class="api-doc">Internal runtime or storage corruption faults classified as <code>Broken</code>.</p>
+    </article>
+    <article class="api-entry" id="api-spec-6" data-entry-kind="implementation">
+      <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">Show for Broken</span></div>
+      <pre class="api-sig" data-nocheck><code>pub impl Show for Broken</code></pre>
+      <p class="api-doc">Trait implementation declared by this package: <code>Show for Broken</code>.</p>
+    </article>
+    <article class="api-entry" id="api-spec-7" data-entry-kind="implementation">
+      <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@moonward.ErrorClassified for Broken</span></div>
+      <pre class="api-sig" data-nocheck><code>pub impl @moonward.ErrorClassified for Broken</code></pre>
+      <p class="api-doc">Trait implementation declared by this package: <code>@moonward.ErrorClassified for Broken</code>.</p>
+    </article>
+    <article class="api-entry" id="api-spec-8" data-entry-kind="suberror">
       <div class="api-entry-head"><span class="api-entry-kind">suberror</span><span class="api-entry-name">Exceeded</span></div>
       <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) suberror Exceeded {
@@ -506,12 +652,17 @@ pub(all) suberror Exceeded {
 }</code></pre>
       <p class="api-doc">Capacity limits exceeded: context length, paged KV capacity or batch token budget.</p>
     </article>
-    <article class="api-entry" id="api-spec-3" data-entry-kind="implementation">
+    <article class="api-entry" id="api-spec-9" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">Show for Exceeded</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl Show for Exceeded</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>Show for Exceeded</code>.</p>
     </article>
-    <article class="api-entry" id="api-spec-4" data-entry-kind="suberror">
+    <article class="api-entry" id="api-spec-10" data-entry-kind="implementation">
+      <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@moonward.ErrorClassified for Exceeded</span></div>
+      <pre class="api-sig" data-nocheck><code>pub impl @moonward.ErrorClassified for Exceeded</code></pre>
+      <p class="api-doc">Trait implementation declared by this package: <code>@moonward.ErrorClassified for Exceeded</code>.</p>
+    </article>
+    <article class="api-entry" id="api-spec-11" data-entry-kind="suberror">
       <div class="api-entry-head"><span class="api-entry-kind">suberror</span><span class="api-entry-name">Refused</span></div>
       <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) suberror Refused {
@@ -526,36 +677,45 @@ pub(all) suberror Refused {
 }</code></pre>
       <p class="api-doc">Errors caused by invalid configuration, missing weights, shape mismatch, unsupported architecture, backend failure, tokenization, grammar or request validation.</p>
     </article>
-    <article class="api-entry" id="api-spec-5" data-entry-kind="implementation">
+    <article class="api-entry" id="api-spec-12" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">Show for Refused</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl Show for Refused</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>Show for Refused</code>.</p>
     </article>
+    <article class="api-entry" id="api-spec-13" data-entry-kind="implementation">
+      <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@moonward.ErrorClassified for Refused</span></div>
+      <pre class="api-sig" data-nocheck><code>pub impl @moonward.ErrorClassified for Refused</code></pre>
+      <p class="api-doc">Trait implementation declared by this package: <code>@moonward.ErrorClassified for Refused</code>.</p>
+    </article>
   </div>
   <div class="api-kind-group" data-kind="Types and methods">
     <h3 class="api-kinds">Types and methods</h3>
-    <article class="api-entry" id="api-spec-6" data-entry-kind="enum">
+    <article class="api-entry" id="api-spec-14" data-entry-kind="enum">
       <div class="api-entry-head"><span class="api-entry-kind">enum</span><span class="api-entry-name">Arch</span></div>
       <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) enum Arch {
   Llama
   Qwen2
   Qwen3
+  Moe
+  Mla
+  Ssm
+  Vlm
   Custom(String)
 }</code></pre>
       <p class="api-doc">Transformer architecture family understood by the runtime.</p>
     </article>
-    <article class="api-entry" id="api-spec-7" data-entry-kind="method">
+    <article class="api-entry" id="api-spec-15" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Arch::prefix</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn Arch::prefix(Self) -&gt; String</code></pre>
-      <p class="api-doc">Return the GGUF architecture prefix such as <code>llama</code>, <code>qwen2</code> or <code>qwen3</code>.</p>
+      <p class="api-doc">Return the GGUF architecture prefix such as <code>llama</code>, <code>qwen2</code>, <code>qwen3</code> or <code>deepseek2</code>.</p>
     </article>
-    <article class="api-entry" id="api-spec-8" data-entry-kind="implementation">
+    <article class="api-entry" id="api-spec-16" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">Show for Arch</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl Show for Arch</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>Show for Arch</code>.</p>
     </article>
-    <article class="api-entry" id="api-spec-9" data-entry-kind="enum">
+    <article class="api-entry" id="api-spec-17" data-entry-kind="enum">
       <div class="api-entry-head"><span class="api-entry-kind">enum</span><span class="api-entry-name">BackendKind</span></div>
       <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) enum BackendKind {
@@ -566,7 +726,7 @@ pub(all) enum BackendKind {
 }</code></pre>
       <p class="api-doc">Execution backend selector passed to weight loading and <code>Engine::from_gguf</code>.</p>
     </article>
-    <article class="api-entry" id="api-spec-10" data-entry-kind="struct">
+    <article class="api-entry" id="api-spec-18" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">ChatMessage</span></div>
       <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct ChatMessage {
@@ -575,12 +735,12 @@ pub(all) struct ChatMessage {
 }</code></pre>
       <p class="api-doc">A single chat turn with a role and content string.</p>
     </article>
-    <article class="api-entry" id="api-spec-11" data-entry-kind="method">
+    <article class="api-entry" id="api-spec-19" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">ChatMessage::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn ChatMessage::new(role~ : String, content~ : String) -&gt; Self</code></pre>
       <p class="api-doc">Create a chat message from a role and content.</p>
     </article>
-    <article class="api-entry" id="api-spec-12" data-entry-kind="enum">
+    <article class="api-entry" id="api-spec-20" data-entry-kind="enum">
       <div class="api-entry-head"><span class="api-entry-kind">enum</span><span class="api-entry-name">ChatTemplate</span></div>
       <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) enum ChatTemplate {
@@ -591,7 +751,30 @@ pub(all) enum ChatTemplate {
 }</code></pre>
       <p class="api-doc">Chat prompt formatting family: ChatML, Llama3, plain or a named custom template.</p>
     </article>
-    <article class="api-entry" id="api-spec-13" data-entry-kind="struct">
+    <article class="api-entry" id="api-spec-21" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">EngineConfig</span></div>
+      <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct EngineConfig {
+  backend : BackendKind
+  block_size : Int32
+  num_blocks : Int32
+  max_batch_tokens : Int32
+  enable_radix : Bool
+}</code></pre>
+      <p class="api-doc">Runtime engine configuration merged via <code>@moonknob</code> precedence.</p>
+    </article>
+    <article class="api-entry" id="api-spec-22" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">EngineConfig::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn EngineConfig::new(backend? : BackendKind, block_size? : Int32, num_blocks? : Int32, max_batch_tokens? : Int32, enable_radix? : Bool) -&gt; Self</code></pre>
+      <p class="api-doc">Build an <code>EngineConfig</code> with standard defaults.</p>
+    </article>
+    <article class="api-entry" id="api-spec-23" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">EngineConfig::resolve</span></div>
+      <pre class="api-sig" data-nocheck><code>#callsite(autofill(loc))
+pub fn EngineConfig::resolve(config? : Self, backend? : BackendKind, block_size? : Int32, num_blocks? : Int32, max_batch_tokens? : Int32, enable_radix? : Bool, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -&gt; Self</code></pre>
+      <p class="api-doc">Resolve a base <code>EngineConfig</code> against flat overrides using <code>@moonknob</code> precedence.</p>
+    </article>
+    <article class="api-entry" id="api-spec-24" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">GenerateRequest</span></div>
       <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct GenerateRequest {
@@ -602,18 +785,18 @@ pub(all) struct GenerateRequest {
 }</code></pre>
       <p class="api-doc">Prompt and decoding request passed to <code>Engine::generate</code>.</p>
     </article>
-    <article class="api-entry" id="api-spec-14" data-entry-kind="method">
+    <article class="api-entry" id="api-spec-25" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">GenerateRequest::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn GenerateRequest::new(prompt~ : String, max_tokens? : Int32, stop_sequences? : Array[String], add_bos? : Bool) -&gt; Self</code></pre>
       <p class="api-doc">Create a generation request with default maximum tokens, empty stop sequences and BOS enabled.</p>
     </article>
-    <article class="api-entry" id="api-spec-15" data-entry-kind="method">
+    <article class="api-entry" id="api-spec-26" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">GenerateRequest::resolve</span></div>
       <pre class="api-sig" data-nocheck><code>#callsite(autofill(loc))
 pub fn GenerateRequest::resolve(config? : Self, prompt? : String, max_tokens? : Int32, stop_sequences? : Array[String], add_bos? : Bool, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -&gt; Self</code></pre>
       <p class="api-doc">Resolve a base <code>GenerateRequest</code> against flat overrides using <code>@moonknob</code> precedence.</p>
     </article>
-    <article class="api-entry" id="api-spec-16" data-entry-kind="struct">
+    <article class="api-entry" id="api-spec-27" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">GenerateResult</span></div>
       <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct GenerateResult {
@@ -625,7 +808,7 @@ pub(all) struct GenerateResult {
 }</code></pre>
       <p class="api-doc">Completed generation output: decoded text, token ids, prompt length, generated count and stop reason.</p>
     </article>
-    <article class="api-entry" id="api-spec-17" data-entry-kind="struct">
+    <article class="api-entry" id="api-spec-28" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">ModelConfig</span></div>
       <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct ModelConfig {
@@ -648,27 +831,27 @@ pub(all) struct ModelConfig {
 }</code></pre>
       <p class="api-doc">Complete transformer hyperparameters needed to build weights, caches and forward graphs.</p>
     </article>
-    <article class="api-entry" id="api-spec-18" data-entry-kind="method">
+    <article class="api-entry" id="api-spec-29" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">ModelConfig::kv_dim</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn ModelConfig::kv_dim(Self) -&gt; Int32</code></pre>
       <p class="api-doc">Width of one token key or value vector (<code>num_kv_heads * head_dim</code>).</p>
     </article>
-    <article class="api-entry" id="api-spec-19" data-entry-kind="method">
+    <article class="api-entry" id="api-spec-30" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">ModelConfig::kv_group_size</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn ModelConfig::kv_group_size(Self) -&gt; Int32</code></pre>
       <p class="api-doc">Number of query heads sharing one KV head in grouped-query attention.</p>
     </article>
-    <article class="api-entry" id="api-spec-20" data-entry-kind="method">
+    <article class="api-entry" id="api-spec-31" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">ModelConfig::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn ModelConfig::new(arch~ : Arch, vocab_size~ : Int32, hidden_size~ : Int32, intermediate_size~ : Int32, num_layers~ : Int32, num_heads~ : Int32, num_kv_heads? : Int32, head_dim? : Int32, max_seq_len? : Int32, rms_norm_eps? : Float, tie_word_embeddings? : Bool, qkv_bias? : Bool, qk_norm? : Bool, bos_token? : Int32, eos_token? : Int32, rope? : RopeSpec) -&gt; Self raise Refused</code></pre>
       <p class="api-doc">Validate dimensions and build a <code>ModelConfig</code>; rejects impossible shapes and odd RoPE widths.</p>
     </article>
-    <article class="api-entry" id="api-spec-21" data-entry-kind="method">
+    <article class="api-entry" id="api-spec-32" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">ModelConfig::q_dim</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn ModelConfig::q_dim(Self) -&gt; Int32</code></pre>
       <p class="api-doc">Width of the per-token query projection (<code>num_heads * head_dim</code>).</p>
     </article>
-    <article class="api-entry" id="api-spec-22" data-entry-kind="struct">
+    <article class="api-entry" id="api-spec-33" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">RopeSpec</span></div>
       <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct RopeSpec {
@@ -679,12 +862,12 @@ pub(all) struct RopeSpec {
 }</code></pre>
       <p class="api-doc">Rotary position embedding parameters.</p>
     </article>
-    <article class="api-entry" id="api-spec-23" data-entry-kind="method">
+    <article class="api-entry" id="api-spec-34" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">RopeSpec::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn RopeSpec::new(n_dims~ : Int32, freq_base? : Float, freq_scale? : Float, neox? : Bool) -&gt; Self</code></pre>
       <p class="api-doc">Build a <code>RopeSpec</code> with <code>n_dims</code> rotated dimensions and optional frequency base, scale and NeoX pairing.</p>
     </article>
-    <article class="api-entry" id="api-spec-24" data-entry-kind="enum">
+    <article class="api-entry" id="api-spec-35" data-entry-kind="enum">
       <div class="api-entry-head"><span class="api-entry-kind">enum</span><span class="api-entry-name">StopReason</span></div>
       <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) enum StopReason {
@@ -695,7 +878,48 @@ pub(all) enum StopReason {
 }</code></pre>
       <p class="api-doc">Why generation ended.</p>
     </article>
-    <article class="api-entry" id="api-spec-25" data-entry-kind="struct">
+    <article class="api-entry" id="api-spec-36" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">StreamChunk</span></div>
+      <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct StreamChunk {
+  token_id : Int32?
+  content_delta : String
+  reasoning_delta : String
+  tool_call_deltas : Array[ToolCallDelta]
+  finish_reason : StopReason?
+  step : Int32
+}</code></pre>
+      <p class="api-doc">Sans-I/O streaming completion frame compatible with OpenAI SSE and MCP sampling.</p>
+    </article>
+    <article class="api-entry" id="api-spec-37" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">StreamChunk::empty</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn StreamChunk::empty(step? : Int32) -&gt; Self</code></pre>
+      <p class="api-doc">Create an empty <code>StreamChunk</code> for the given step index.</p>
+    </article>
+    <article class="api-entry" id="api-spec-38" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">StreamFramer</span></div>
+      <pre class="api-sig" data-nocheck><code>pub struct StreamFramer {
+  mut in_think : Bool
+  mut pending : String
+}</code></pre>
+      <p class="api-doc">Stateful Sans-I/O frame splitter that separates <code>&lt;think&gt;...&lt;/think&gt;</code> blocks into <code>reasoning_delta</code> and ordinary text into <code>content_delta</code>.</p>
+    </article>
+    <article class="api-entry" id="api-spec-39" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">StreamFramer::flush</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn StreamFramer::flush(Self, finish_reason? : StopReason, step? : Int32) -&gt; StreamChunk</code></pre>
+      <p class="api-doc">Flush any buffered partial tag text at end-of-stream.</p>
+    </article>
+    <article class="api-entry" id="api-spec-40" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">StreamFramer::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn StreamFramer::new() -&gt; Self</code></pre>
+      <p class="api-doc">Create a fresh <code>StreamFramer</code> in normal content mode.</p>
+    </article>
+    <article class="api-entry" id="api-spec-41" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">StreamFramer::push</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn StreamFramer::push(Self, String, token_id? : Int32, step? : Int32) -&gt; StreamChunk</code></pre>
+      <p class="api-doc">Feed an incremental decoded text piece and emit zero or more typed <code>StreamChunk</code>s.</p>
+    </article>
+    <article class="api-entry" id="api-spec-42" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">TokenDelta</span></div>
       <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct TokenDelta {
@@ -705,10 +929,21 @@ pub(all) struct TokenDelta {
 }</code></pre>
       <p class="api-doc">One streamed token emitted by a generation callback.</p>
     </article>
+    <article class="api-entry" id="api-spec-43" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">ToolCallDelta</span></div>
+      <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct ToolCallDelta {
+  index : Int32
+  id : String?
+  name : String?
+  arguments_delta : String
+}</code></pre>
+      <p class="api-doc">Incremental tool-call fragment emitted in Sans-I/O streaming frames.</p>
+    </article>
   </div>
   <div class="api-kind-group" data-kind="Traits">
     <h3 class="api-kinds">Traits</h3>
-    <article class="api-entry" id="api-spec-26" data-entry-kind="trait">
+    <article class="api-entry" id="api-spec-44" data-entry-kind="trait">
       <div class="api-entry-head"><span class="api-entry-kind">trait</span><span class="api-entry-name">GrammarMask</span></div>
       <pre class="api-sig" data-nocheck><code>pub(open) trait GrammarMask {
   fn mask_logits(Self, Array[Float], ArrayView[Int32]) -&gt; Unit raise Refused
@@ -717,7 +952,17 @@ pub(all) struct TokenDelta {
 }</code></pre>
       <p class="api-doc">Open incremental grammar mask contract for constrained decoding.</p>
     </article>
-    <article class="api-entry" id="api-spec-27" data-entry-kind="trait">
+    <article class="api-entry" id="api-spec-45" data-entry-kind="trait">
+      <div class="api-entry-head"><span class="api-entry-kind">trait</span><span class="api-entry-name">InferObserver</span></div>
+      <pre class="api-sig" data-nocheck><code>pub(open) trait InferObserver {
+  fn on_ttft(Self, model~ : String, ms~ : Double) -&gt; Unit
+  fn on_tpot(Self, model~ : String, ms~ : Double) -&gt; Unit
+  fn on_tokens(Self, model~ : String, input_tokens~ : Int32, output_tokens~ : Int32) -&gt; Unit
+  fn on_kv_hit(Self, hit_tokens~ : Int64, miss_tokens~ : Int64) -&gt; Unit
+}</code></pre>
+      <p class="api-doc">Open telemetry observer hook notified on TTFT, TPOT, token usage and KV cache hits.</p>
+    </article>
+    <article class="api-entry" id="api-spec-46" data-entry-kind="trait">
       <div class="api-entry-head"><span class="api-entry-kind">trait</span><span class="api-entry-name">KvCache</span></div>
       <pre class="api-sig" data-nocheck><code>pub(open) trait KvCache {
   fn num_layers(Self) -&gt; Int32
@@ -729,16 +974,16 @@ pub(all) struct TokenDelta {
   fn free_sequence(Self, Int32) -&gt; Unit
   fn clear(Self) -&gt; Unit
 }</code></pre>
-      <p class="api-doc">Open KV cache contract for paged, ring, or custom user-defined caches.</p>
+      <p class="api-doc">Open KV cache contract for paged, ring, radix, hybrid or custom user-defined caches.</p>
     </article>
-    <article class="api-entry" id="api-spec-28" data-entry-kind="trait">
+    <article class="api-entry" id="api-spec-47" data-entry-kind="trait">
       <div class="api-entry-head"><span class="api-entry-kind">trait</span><span class="api-entry-name">LogitsProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub(open) trait LogitsProcessor {
   fn process(Self, Array[Float], ArrayView[Int32]) -&gt; Unit raise Refused
 }</code></pre>
       <p class="api-doc">Open logits processor contract (repetition penalty, JSON schema, CFG masks, etc.).</p>
     </article>
-    <article class="api-entry" id="api-spec-29" data-entry-kind="trait">
+    <article class="api-entry" id="api-spec-48" data-entry-kind="trait">
       <div class="api-entry-head"><span class="api-entry-kind">trait</span><span class="api-entry-name">ModelRunner</span></div>
       <pre class="api-sig" data-nocheck><code>pub(open) trait ModelRunner {
   fn config(Self) -&gt; ModelConfig
@@ -746,7 +991,7 @@ pub(all) struct TokenDelta {
 }</code></pre>
       <p class="api-doc">Open forward model runner contract.</p>
     </article>
-    <article class="api-entry" id="api-spec-30" data-entry-kind="trait">
+    <article class="api-entry" id="api-spec-49" data-entry-kind="trait">
       <div class="api-entry-head"><span class="api-entry-kind">trait</span><span class="api-entry-name">Sampler</span></div>
       <pre class="api-sig" data-nocheck><code>pub(open) trait Sampler {
   fn sample(Self, Array[Float], ArrayView[Int32]) -&gt; Int32 raise Refused
@@ -776,7 +1021,7 @@ pub(all) struct TokenDelta {
     <article class="api-entry" id="api-weights-3" data-entry-kind="function">
       <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">load_safetensors</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn load_safetensors(BytesView, @spec.ModelConfig, vocab? : Array[String]) -&gt; Weights raise @spec.Refused</code></pre>
-      <p class="api-doc">Load weights from a Safetensors buffer using an explicit model configuration. Note: Safetensors row-major <code>[rows, cols]</code> is mapped to ggml <code>[cols, rows]</code> for 2D matrices.</p>
+      <p class="api-doc">Load weights from a Safetensors buffer using an explicit model configuration. Safetensors row-major <code>[rows, cols]</code> is mapped to ggml <code>[cols, rows]</code> for 2D matrices.</p>
     </article>
   </div>
   <div class="api-kind-group" data-kind="Types and methods">
@@ -857,21 +1102,36 @@ pub(all) struct TokenDelta {
       <p class="api-doc">Return the model configuration inferred when the weights were loaded.</p>
     </article>
     <article class="api-entry" id="api-weights-16" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Weights::from_storage</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn Weights::from_storage(@spec.ModelConfig, Map[String, @tensor.Tensor], vocab? : Array[String], chat_template? : String) -&gt; Self</code></pre>
+      <p class="api-doc">Construct <code>Weights</code> directly from resident <code>@tensor.Tensor</code> storage without copying bytes. Ideal for zero-conversion handoff after training or quantization.</p>
+    </article>
+    <article class="api-entry" id="api-weights-17" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Weights::get</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn Weights::get(Self, String) -&gt; @tensor.Tensor?</code></pre>
       <p class="api-doc">Look up an optional tensor by canonical GGUF name.</p>
     </article>
-    <article class="api-entry" id="api-weights-17" data-entry-kind="method">
+    <article class="api-entry" id="api-weights-18" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Weights::open_gguf_paged</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn Weights::open_gguf_paged(@moongguf.PagedShardReader) -&gt; Self raise @spec.Refused</code></pre>
+      <p class="api-doc">Load weights from a 64-bit multi-shard <code>@moongguf.PagedShardReader</code> tensor by tensor.</p>
+    </article>
+    <article class="api-entry" id="api-weights-19" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Weights::open_sft_sharded</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn Weights::open_sft_sharded(@moonsft.ShardReader, @spec.ModelConfig, vocab? : Array[String]) -&gt; Self raise @spec.Refused</code></pre>
+      <p class="api-doc">Load weights from a 64-bit multi-shard <code>@moonsft.ShardReader</code> tensor by tensor.</p>
+    </article>
+    <article class="api-entry" id="api-weights-20" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Weights::require</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn Weights::require(Self, String) -&gt; @tensor.Tensor raise @spec.Refused</code></pre>
       <p class="api-doc">Return a tensor by canonical GGUF name or raise <code>MissingWeight</code>.</p>
     </article>
-    <article class="api-entry" id="api-weights-18" data-entry-kind="method">
+    <article class="api-entry" id="api-weights-21" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Weights::tensor_names</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn Weights::tensor_names(Self) -&gt; Array[String]</code></pre>
       <p class="api-doc">List all stored tensor names.</p>
     </article>
-    <article class="api-entry" id="api-weights-19" data-entry-kind="method">
+    <article class="api-entry" id="api-weights-22" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">Weights::vocab</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn Weights::vocab(Self) -&gt; Array[String]</code></pre>
       <p class="api-doc">Return the vocabulary strings read from GGUF metadata, or an empty array when absent.</p>
@@ -1083,27 +1343,83 @@ pub(all) struct TokenDelta {
       <pre class="api-sig" data-nocheck><code>pub fn softmax_inplace(Array[Float], Float) -&gt; Unit</code></pre>
       <p class="api-doc">Replace logits with temperature-scaled softmax probabilities in place.</p>
     </article>
+    <article class="api-entry" id="api-sample-4" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">top_logprobs</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn top_logprobs(ArrayView[Float], Int32, temperature? : Float) -&gt; Array[(Int32, Double)]</code></pre>
+      <p class="api-doc">Extract the top-<code>k</code> <code>(token_id, log_prob)</code> entries sorted descending by log-probability.</p>
+    </article>
   </div>
   <div class="api-kind-group" data-kind="Types and methods">
     <h3 class="api-kinds">Types and methods</h3>
-    <article class="api-entry" id="api-sample-4" data-entry-kind="struct">
+    <article class="api-entry" id="api-sample-5" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">CfgMixer</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct CfgMixer {
   scale : Float
 }</code></pre>
       <p class="api-doc">Classifier-Free Guidance (<code>CFG</code>) mixer: <code>uncond + scale * (cond - uncond)</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-5" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-6" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">CfgMixer::combine</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn CfgMixer::combine(Self, Array[Float], Array[Float]) -&gt; Array[Float]</code></pre>
       <p class="api-doc">Combines conditional and unconditional logit vectors.</p>
     </article>
-    <article class="api-entry" id="api-sample-6" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-7" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">CfgMixer::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn CfgMixer::new(scale? : Float) -&gt; Self</code></pre>
       <p class="api-doc">Creates a <code>CfgMixer</code> with guidance scale <code>scale</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-7" data-entry-kind="struct">
+    <article class="api-entry" id="api-sample-8" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">CompiledGrammarMask</span></div>
+      <pre class="api-sig" data-nocheck><code>pub struct CompiledGrammarMask {
+  compiler : PdaGrammarCompiler
+  step : (Int32, Byte) -&gt; Int32?
+  accept : (Int32) -&gt; Bool
+  mut state : Int32
+  mut stack : Array[Int32]
+}</code></pre>
+      <p class="api-doc">Compiled adaptive bitset grammar mask supporting branch <code>fork</code> and <code>rollback</code> for beam search and tree speculative decoding.</p>
+    </article>
+    <article class="api-entry" id="api-sample-9" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">CompiledGrammarMask::allowed_bitset</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn CompiledGrammarMask::allowed_bitset(Self) -&gt; @vocab.TokenBitset</code></pre>
+      <p class="api-doc">Compute the allowed <code>TokenBitset</code> for the current state using the cached adaptive mask.</p>
+    </article>
+    <article class="api-entry" id="api-sample-10" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">CompiledGrammarMask::fork</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn CompiledGrammarMask::fork(Self) -&gt; (Int32, Array[Int32])</code></pre>
+      <p class="api-doc">Snapshot the current state and stack for later <code>rollback</code>.</p>
+    </article>
+    <article class="api-entry" id="api-sample-11" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">CompiledGrammarMask::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn CompiledGrammarMask::new(PdaGrammarCompiler, (Int32, Byte) -&gt; Int32?, (Int32) -&gt; Bool, start_state? : Int32) -&gt; Self</code></pre>
+      <p class="api-doc">Create a <code>CompiledGrammarMask</code> starting at <code>start_state</code>.</p>
+    </article>
+    <article class="api-entry" id="api-sample-12" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">CompiledGrammarMask::rollback</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn CompiledGrammarMask::rollback(Self, (Int32, Array[Int32])) -&gt; Unit</code></pre>
+      <p class="api-doc">Restore a previously snapshotted state and stack.</p>
+    </article>
+    <article class="api-entry" id="api-sample-13" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">CompiledGrammarMask::stack_depth</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn CompiledGrammarMask::stack_depth(Self) -&gt; Int32</code></pre>
+      <p class="api-doc">Return the current PDA stack depth.</p>
+    </article>
+    <article class="api-entry" id="api-sample-14" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">CompiledGrammarMask::state</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn CompiledGrammarMask::state(Self) -&gt; Int32</code></pre>
+      <p class="api-doc">Return the current automaton state id.</p>
+    </article>
+    <article class="api-entry" id="api-sample-15" data-entry-kind="implementation">
+      <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.GrammarMask for CompiledGrammarMask</span></div>
+      <pre class="api-sig" data-nocheck><code>pub impl @spec.GrammarMask for CompiledGrammarMask</code></pre>
+      <p class="api-doc">Trait implementation declared by this package: <code>@spec.GrammarMask for CompiledGrammarMask</code>.</p>
+    </article>
+    <article class="api-entry" id="api-sample-16" data-entry-kind="implementation">
+      <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.LogitsProcessor for CompiledGrammarMask</span></div>
+      <pre class="api-sig" data-nocheck><code>pub impl @spec.LogitsProcessor for CompiledGrammarMask</code></pre>
+      <p class="api-doc">Trait implementation declared by this package: <code>@spec.LogitsProcessor for CompiledGrammarMask</code>.</p>
+    </article>
+    <article class="api-entry" id="api-sample-17" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">DryPenaltyProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct DryPenaltyProcessor {
   multiplier : Float
@@ -1111,17 +1427,17 @@ pub(all) struct TokenDelta {
 }</code></pre>
       <p class="api-doc">DRY (Don't Repeat Yourself) penalty discouraging exact n-gram suffix repeats.</p>
     </article>
-    <article class="api-entry" id="api-sample-8" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-18" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">DryPenaltyProcessor::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn DryPenaltyProcessor::new(multiplier? : Float, allowed_len? : Int32) -&gt; Self</code></pre>
       <p class="api-doc">Creates a <code>DryPenaltyProcessor</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-9" data-entry-kind="implementation">
+    <article class="api-entry" id="api-sample-19" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.LogitsProcessor for DryPenaltyProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl @spec.LogitsProcessor for DryPenaltyProcessor</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>@spec.LogitsProcessor for DryPenaltyProcessor</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-10" data-entry-kind="struct">
+    <article class="api-entry" id="api-sample-20" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">GrammarProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct GrammarProcessor {
   parser : @moonpsec.Parser[Unit]
@@ -1131,27 +1447,27 @@ pub(all) struct TokenDelta {
 }</code></pre>
       <p class="api-doc">Prefix-preserving CFG grammar processor backed by <code>moonpsec</code> incremental <code>Feeder</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-11" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-21" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">GrammarProcessor::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn GrammarProcessor::new(@moonpsec.Parser[Unit], Array[String]) -&gt; Self</code></pre>
       <p class="api-doc">Create a grammar mask processor from a moonpsec parser and vocabulary pieces.</p>
     </article>
-    <article class="api-entry" id="api-sample-12" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-22" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">GrammarProcessor::prefix</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn GrammarProcessor::prefix(Self) -&gt; String</code></pre>
       <p class="api-doc">Return the generated prefix currently accepted by the parser.</p>
     </article>
-    <article class="api-entry" id="api-sample-13" data-entry-kind="implementation">
+    <article class="api-entry" id="api-sample-23" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.GrammarMask for GrammarProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl @spec.GrammarMask for GrammarProcessor</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>@spec.GrammarMask for GrammarProcessor</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-14" data-entry-kind="implementation">
+    <article class="api-entry" id="api-sample-24" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.LogitsProcessor for GrammarProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl @spec.LogitsProcessor for GrammarProcessor</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>@spec.LogitsProcessor for GrammarProcessor</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-15" data-entry-kind="struct">
+    <article class="api-entry" id="api-sample-25" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">JsonSchemaProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct JsonSchemaProcessor {
   schema : @moonschema.Schema
@@ -1159,44 +1475,61 @@ pub(all) struct TokenDelta {
 }</code></pre>
       <p class="api-doc">Constrained JSON Schema processor backed by <code>moonpsec</code> + <code>moonschema</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-16" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-26" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">JsonSchemaProcessor::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn JsonSchemaProcessor::new(@moonschema.Schema, Array[String]) -&gt; Self</code></pre>
       <p class="api-doc">Create a schema-constrained processor combining the JSON prefix grammar with <code>moonschema</code> validation.</p>
     </article>
-    <article class="api-entry" id="api-sample-17" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-27" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">JsonSchemaProcessor::prefix</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn JsonSchemaProcessor::prefix(Self) -&gt; String</code></pre>
       <p class="api-doc">Return the constrained JSON prefix generated so far.</p>
     </article>
-    <article class="api-entry" id="api-sample-18" data-entry-kind="implementation">
+    <article class="api-entry" id="api-sample-28" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.GrammarMask for JsonSchemaProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl @spec.GrammarMask for JsonSchemaProcessor</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>@spec.GrammarMask for JsonSchemaProcessor</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-19" data-entry-kind="implementation">
+    <article class="api-entry" id="api-sample-29" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.LogitsProcessor for JsonSchemaProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl @spec.LogitsProcessor for JsonSchemaProcessor</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>@spec.LogitsProcessor for JsonSchemaProcessor</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-20" data-entry-kind="struct">
+    <article class="api-entry" id="api-sample-30" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">LogitBiasProcessor</span></div>
+      <pre class="api-sig" data-nocheck><code>pub struct LogitBiasProcessor {
+  biases : Map[Int32, Float]
+}</code></pre>
+      <p class="api-doc">Per-token additive logit bias processor.</p>
+    </article>
+    <article class="api-entry" id="api-sample-31" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">LogitBiasProcessor::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn LogitBiasProcessor::new(Map[Int32, Float]) -&gt; Self</code></pre>
+      <p class="api-doc">Create a <code>LogitBiasProcessor</code> from a token-id to additive bias map.</p>
+    </article>
+    <article class="api-entry" id="api-sample-32" data-entry-kind="implementation">
+      <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.LogitsProcessor for LogitBiasProcessor</span></div>
+      <pre class="api-sig" data-nocheck><code>pub impl @spec.LogitsProcessor for LogitBiasProcessor</code></pre>
+      <p class="api-doc">Trait implementation declared by this package: <code>@spec.LogitsProcessor for LogitBiasProcessor</code>.</p>
+    </article>
+    <article class="api-entry" id="api-sample-33" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">MinPProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct MinPProcessor {
   min_p : Float
 }</code></pre>
       <p class="api-doc">Masks tokens whose probability is below <code>min_p * max_prob</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-21" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-34" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">MinPProcessor::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn MinPProcessor::new(Float) -&gt; Self</code></pre>
       <p class="api-doc">Creates a <code>MinPProcessor</code> with threshold <code>min_p</code> in <code>[0, 1]</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-22" data-entry-kind="implementation">
+    <article class="api-entry" id="api-sample-35" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.LogitsProcessor for MinPProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl @spec.LogitsProcessor for MinPProcessor</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>@spec.LogitsProcessor for MinPProcessor</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-23" data-entry-kind="struct">
+    <article class="api-entry" id="api-sample-36" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">MirostatV2</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct MirostatV2 {
   tau : Float
@@ -1205,44 +1538,93 @@ pub(all) struct TokenDelta {
 }</code></pre>
       <p class="api-doc">Mirostat v2 adaptive perplexity controller keeping token surprise near <code>tau</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-24" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-37" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">MirostatV2::mu</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn MirostatV2::mu(Self) -&gt; Float</code></pre>
       <p class="api-doc">Current adaptive threshold <code>mu</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-25" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-38" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">MirostatV2::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn MirostatV2::new(tau? : Float, eta? : Float) -&gt; Self</code></pre>
       <p class="api-doc">Creates a <code>MirostatV2</code> sampler targeting surprise <code>tau</code> with step rate <code>eta</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-26" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-39" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">MirostatV2::step</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn MirostatV2::step(Self, Array[Float]) -&gt; Int32</code></pre>
       <p class="api-doc">Selects a token whose surprise is within <code>mu</code> and updates <code>mu</code> from error.</p>
     </article>
-    <article class="api-entry" id="api-sample-27" data-entry-kind="struct">
+    <article class="api-entry" id="api-sample-40" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">PdaGrammarCompiler</span></div>
+      <pre class="api-sig" data-nocheck><code>pub struct PdaGrammarCompiler {
+  compiler : @vocab.MaskCompiler
+  vocab_size : Int32
+  cached_masks : Map[Int32, @vocab.AdaptiveTokenMask]
+}</code></pre>
+      <p class="api-doc">Pushdown automaton grammar compiler backed by <code>@moontoken/vocab.MaskCompiler</code> for adaptive <code>UInt64</code> bitset token masking and stack-snapshot rollback.</p>
+    </article>
+    <article class="api-entry" id="api-sample-41" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">PdaGrammarCompiler::cached_states</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn PdaGrammarCompiler::cached_states(Self) -&gt; Int32</code></pre>
+      <p class="api-doc">Return the number of compiled adaptive grammar states cached.</p>
+    </article>
+    <article class="api-entry" id="api-sample-42" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">PdaGrammarCompiler::compile_state</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn PdaGrammarCompiler::compile_state(Self, Int32, (Int32, Byte) -&gt; Int32?, dynamic_state? : (Int32) -&gt; Bool) -&gt; @vocab.AdaptiveTokenMask</code></pre>
+      <p class="api-doc">Compile an <code>AdaptiveTokenMask</code> for grammar <code>state</code> under byte transition <code>step</code>.</p>
+    </article>
+    <article class="api-entry" id="api-sample-43" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">PdaGrammarCompiler::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn PdaGrammarCompiler::new(Array[(Int32, Bytes)], vocab_size~ : Int32) -&gt; Self</code></pre>
+      <p class="api-doc">Create a <code>PdaGrammarCompiler</code> from a vocabulary token-bytes table.</p>
+    </article>
+    <article class="api-entry" id="api-sample-44" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">ProcessorChain</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct ProcessorChain {
   processors : Array[&amp;@spec.LogitsProcessor]
 }</code></pre>
       <p class="api-doc">Composable chain of <code>&amp;@spec.LogitsProcessor</code> instances.</p>
     </article>
-    <article class="api-entry" id="api-sample-28" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-45" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">ProcessorChain::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn ProcessorChain::new(Array[&amp;@spec.LogitsProcessor]) -&gt; Self</code></pre>
       <p class="api-doc">Create a processor chain from an initial list of <code>LogitsProcessor</code> references.</p>
     </article>
-    <article class="api-entry" id="api-sample-29" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-46" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">ProcessorChain::push</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn ProcessorChain::push(Self, &amp;@spec.LogitsProcessor) -&gt; Unit</code></pre>
       <p class="api-doc">Append a processor to the chain.</p>
     </article>
-    <article class="api-entry" id="api-sample-30" data-entry-kind="implementation">
+    <article class="api-entry" id="api-sample-47" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.LogitsProcessor for ProcessorChain</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl @spec.LogitsProcessor for ProcessorChain</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>@spec.LogitsProcessor for ProcessorChain</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-31" data-entry-kind="struct">
+    <article class="api-entry" id="api-sample-48" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">RegexProcessor</span></div>
+      <pre class="api-sig" data-nocheck><code>pub struct RegexProcessor {
+  pattern : @moonregex.Pattern
+  vocab : Array[String]
+  mut prefix : String
+  mut complete : Bool
+}</code></pre>
+      <p class="api-doc">Regex-constrained decoder processor powered by <code>@moonregex.Pattern</code>.</p>
+    </article>
+    <article class="api-entry" id="api-sample-49" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">RegexProcessor::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn RegexProcessor::new(@moonregex.Pattern, Array[String]) -&gt; Self</code></pre>
+      <p class="api-doc">Create a <code>RegexProcessor</code> from a compiled <code>@moonregex.Pattern</code> and vocabulary pieces.</p>
+    </article>
+    <article class="api-entry" id="api-sample-50" data-entry-kind="implementation">
+      <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.GrammarMask for RegexProcessor</span></div>
+      <pre class="api-sig" data-nocheck><code>pub impl @spec.GrammarMask for RegexProcessor</code></pre>
+      <p class="api-doc">Trait implementation declared by this package: <code>@spec.GrammarMask for RegexProcessor</code>.</p>
+    </article>
+    <article class="api-entry" id="api-sample-51" data-entry-kind="implementation">
+      <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.LogitsProcessor for RegexProcessor</span></div>
+      <pre class="api-sig" data-nocheck><code>pub impl @spec.LogitsProcessor for RegexProcessor</code></pre>
+      <p class="api-doc">Trait implementation declared by this package: <code>@spec.LogitsProcessor for RegexProcessor</code>.</p>
+    </article>
+    <article class="api-entry" id="api-sample-52" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">SamplingParams</span></div>
       <pre class="api-sig" data-nocheck><code>pub(all) struct SamplingParams {
   temperature : Float
@@ -1254,17 +1636,23 @@ pub(all) struct TokenDelta {
 }</code></pre>
       <p class="api-doc">Sampling controls: temperature, Top-K, Top-P, Min-P, repeat penalty and PRNG seed.</p>
     </article>
-    <article class="api-entry" id="api-sample-32" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-53" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">SamplingParams::greedy</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn SamplingParams::greedy() -&gt; Self</code></pre>
       <p class="api-doc">Return parameters for deterministic greedy argmax decoding.</p>
     </article>
-    <article class="api-entry" id="api-sample-33" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-54" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">SamplingParams::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn SamplingParams::new(temperature? : Float, top_k? : Int32, top_p? : Float, min_p? : Float, repeat_penalty? : Float, seed? : UInt64) -&gt; Self</code></pre>
       <p class="api-doc">Construct sampling parameters with library defaults (temperature 0, Top-K 40, Top-P 0.95).</p>
     </article>
-    <article class="api-entry" id="api-sample-34" data-entry-kind="struct">
+    <article class="api-entry" id="api-sample-55" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">SamplingParams::resolve</span></div>
+      <pre class="api-sig" data-nocheck><code>#callsite(autofill(loc))
+pub fn SamplingParams::resolve(config? : Self, temperature? : Float, top_k? : Int32, top_p? : Float, min_p? : Float, repeat_penalty? : Float, seed? : UInt64, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -&gt; Self</code></pre>
+      <p class="api-doc">Resolve a base <code>SamplingParams</code> against flat overrides using <code>@moonknob</code> precedence.</p>
+    </article>
+    <article class="api-entry" id="api-sample-56" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">StandardSampler</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct StandardSampler {
   params : SamplingParams
@@ -1272,46 +1660,46 @@ pub(all) struct TokenDelta {
 }</code></pre>
       <p class="api-doc">Seeded sampler implementing <code>Sampler</code> with temperature, Top-K, Top-P, Min-P and repeat penalty.</p>
     </article>
-    <article class="api-entry" id="api-sample-35" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-57" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">StandardSampler::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn StandardSampler::new(SamplingParams) -&gt; Self</code></pre>
       <p class="api-doc">Create a seeded sampler from <code>SamplingParams</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-36" data-entry-kind="implementation">
+    <article class="api-entry" id="api-sample-58" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.Sampler for StandardSampler</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl @spec.Sampler for StandardSampler</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>@spec.Sampler for StandardSampler</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-37" data-entry-kind="struct">
+    <article class="api-entry" id="api-sample-59" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">TypicalPProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct TypicalPProcessor {
   p : Float
 }</code></pre>
       <p class="api-doc">Masks tokens whose entropy surprise deviates furthest from the distribution entropy until cumulative kept mass reaches <code>p</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-38" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-60" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">TypicalPProcessor::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn TypicalPProcessor::new(Float) -&gt; Self</code></pre>
       <p class="api-doc">Creates a <code>TypicalPProcessor</code> targeting mass <code>p</code> in <code>(0, 1]</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-39" data-entry-kind="implementation">
+    <article class="api-entry" id="api-sample-61" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.LogitsProcessor for TypicalPProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl @spec.LogitsProcessor for TypicalPProcessor</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>@spec.LogitsProcessor for TypicalPProcessor</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-40" data-entry-kind="struct">
+    <article class="api-entry" id="api-sample-62" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">XtcProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct XtcProcessor {
   threshold : Float
 }</code></pre>
       <p class="api-doc">Exclude-top-choices (<code>XTC</code>) processor removing high-probability tokens above <code>threshold</code> while always retaining the lowest-probability survivor above it.</p>
     </article>
-    <article class="api-entry" id="api-sample-41" data-entry-kind="method">
+    <article class="api-entry" id="api-sample-63" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">XtcProcessor::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn XtcProcessor::new(Float) -&gt; Self</code></pre>
       <p class="api-doc">Creates an <code>XtcProcessor</code> with probability cutoff <code>threshold</code>.</p>
     </article>
-    <article class="api-entry" id="api-sample-42" data-entry-kind="implementation">
+    <article class="api-entry" id="api-sample-64" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.LogitsProcessor for XtcProcessor</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl @spec.LogitsProcessor for XtcProcessor</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>@spec.LogitsProcessor for XtcProcessor</code>.</p>
@@ -1336,10 +1724,143 @@ pub(all) struct TokenDelta {
       <pre class="api-sig" data-nocheck><code>pub fn rerank_score(Array[Float], Array[Float]) -&gt; Float raise @spec.Refused</code></pre>
       <p class="api-doc">Computes cosine similarity score between two embedding vectors for reranking.</p>
     </article>
+    <article class="api-entry" id="api-model-3" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">splice_media_embeddings</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn splice_media_embeddings(Array[Array[Float]], Int32, Int32, Array[Array[Float]]) -&gt; Array[Array[Float]] raise @spec.Refused</code></pre>
+      <p class="api-doc">Splice projected media embeddings into a token hidden-state sequence at <code>pad_pos</code>, preserving total sequence length <code>before + media.len + after</code> when replacing <code>pad_count</code> placeholder slots.</p>
+    </article>
+    <article class="api-entry" id="api-model-4" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">ssm_step</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn ssm_step(Array[Float], ArrayView[Float], ArrayView[Float], Float) -&gt; Array[Float] raise @spec.Refused</code></pre>
+      <p class="api-doc">Apply a single scalar-diagonal SSM recurrence step <code>h_t = a * h_{t-1} + b * x_t</code>.</p>
+    </article>
+    <article class="api-entry" id="api-model-5" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">top_k_route</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn top_k_route(ArrayView[Float], Int32) -&gt; Array[(Int32, Float)] raise @spec.Refused</code></pre>
+      <p class="api-doc">Select the Top-K expert indices and softmax-normalized routing weights for a router logit vector.</p>
+    </article>
   </div>
   <div class="api-kind-group" data-kind="Types and methods">
     <h3 class="api-kinds">Types and methods</h3>
-    <article class="api-entry" id="api-model-3" data-entry-kind="enum">
+    <article class="api-entry" id="api-model-6" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">ArchRegistry</span></div>
+      <pre class="api-sig" data-nocheck><code>pub struct ArchRegistry {
+  builders : Map[String, &amp;ArchBuilder]
+}</code></pre>
+      <p class="api-doc">Open registry mapping architecture names to user-extensible <code>ArchBuilder</code> implementations.</p>
+    </article>
+    <article class="api-entry" id="api-model-7" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">ArchRegistry::build</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn ArchRegistry::build(Self, @weights.Weights, backend? : @spec.BackendKind) -&gt; &amp;@spec.ModelRunner raise @spec.Refused</code></pre>
+      <p class="api-doc">Build a <code>ModelRunner</code> using the registered builder for <code>weights.config().arch</code>, falling back to <code>TransformerRunner</code> for built-in dense architectures.</p>
+    </article>
+    <article class="api-entry" id="api-model-8" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">ArchRegistry::get</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn ArchRegistry::get(Self, String) -&gt; &amp;ArchBuilder?</code></pre>
+      <p class="api-doc">Look up an <code>ArchBuilder</code> by architecture prefix.</p>
+    </article>
+    <article class="api-entry" id="api-model-9" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">ArchRegistry::names</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn ArchRegistry::names(Self) -&gt; Array[String]</code></pre>
+      <p class="api-doc">List all registered architecture names.</p>
+    </article>
+    <article class="api-entry" id="api-model-10" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">ArchRegistry::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn ArchRegistry::new() -&gt; Self</code></pre>
+      <p class="api-doc">Create an empty <code>ArchRegistry</code>.</p>
+    </article>
+    <article class="api-entry" id="api-model-11" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">ArchRegistry::register</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn ArchRegistry::register(Self, &amp;ArchBuilder) -&gt; Unit</code></pre>
+      <p class="api-doc">Register a custom <code>ArchBuilder</code> under its <code>arch_name()</code>.</p>
+    </article>
+    <article class="api-entry" id="api-model-12" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">LinearProjector</span></div>
+      <pre class="api-sig" data-nocheck><code>pub struct LinearProjector {
+  in_dim : Int32
+  out_dim : Int32
+  weight : Array[Float]
+}</code></pre>
+      <p class="api-doc">Linear MLP projection adapter mapping encoder patch embeddings into LLM hidden space.</p>
+    </article>
+    <article class="api-entry" id="api-model-13" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">LinearProjector::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn LinearProjector::new(in_dim~ : Int32, out_dim~ : Int32, weight~ : Array[Float]) -&gt; Self raise @spec.Refused</code></pre>
+      <p class="api-doc">Create a <code>LinearProjector</code> with row-major weight matrix <code>[out_dim, in_dim]</code>.</p>
+    </article>
+    <article class="api-entry" id="api-model-14" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">LinearProjector::project</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn LinearProjector::project(Self, Array[Array[Float]]) -&gt; Array[Array[Float]] raise @spec.Refused</code></pre>
+      <p class="api-doc">Project a sequence of media feature vectors into LLM hidden dimension.</p>
+    </article>
+    <article class="api-entry" id="api-model-15" data-entry-kind="enum">
+      <div class="api-entry-head"><span class="api-entry-kind">enum</span><span class="api-entry-name">MediaInput</span></div>
+      <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) enum MediaInput {
+  Image(width~ : Int32, height~ : Int32, data~ : Array[Float])
+  Audio(sample_rate~ : Int32, channels~ : Int32, frames~ : Array[Float])
+}</code></pre>
+      <p class="api-doc">Modality payload fed to a <code>MediaEncoder</code> prior to LLM projection.</p>
+    </article>
+    <article class="api-entry" id="api-model-16" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">MoeConfig</span></div>
+      <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct MoeConfig {
+  expert_count : Int32
+  active_experts : Int32
+  shared_experts : Int32
+  kv_lora_rank : Int32
+  rope_head_dim : Int32
+}</code></pre>
+      <p class="api-doc">Sparse Mixture-of-Experts and Multi-Head Latent Attention (MLA) configuration.</p>
+    </article>
+    <article class="api-entry" id="api-model-17" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">MoeConfig::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn MoeConfig::new(expert_count? : Int32, active_experts? : Int32, shared_experts? : Int32, kv_lora_rank? : Int32, rope_head_dim? : Int32) -&gt; Self raise @spec.Refused</code></pre>
+      <p class="api-doc">Construct a validated <code>MoeConfig</code>.</p>
+    </article>
+    <article class="api-entry" id="api-model-18" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">MoeMlaRunner</span></div>
+      <pre class="api-sig" data-nocheck><code>pub struct MoeMlaRunner {
+  base : TransformerRunner
+  moe : MoeConfig
+}</code></pre>
+      <p class="api-doc">Sparse MoE + optional MLA runner wrapping a dense backbone schedule.</p>
+    </article>
+    <article class="api-entry" id="api-model-19" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">MoeMlaRunner::moe_config</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn MoeMlaRunner::moe_config(Self) -&gt; MoeConfig</code></pre>
+      <p class="api-doc">Return the MoE/MLA configuration.</p>
+    </article>
+    <article class="api-entry" id="api-model-20" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">MoeMlaRunner::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn MoeMlaRunner::new(@weights.Weights, MoeConfig, backend? : @spec.BackendKind) -&gt; Self</code></pre>
+      <p class="api-doc">Create a <code>MoeMlaRunner</code> from model weights, <code>MoeConfig</code> and backend selector.</p>
+    </article>
+    <article class="api-entry" id="api-model-21" data-entry-kind="implementation">
+      <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.ModelRunner for MoeMlaRunner</span></div>
+      <pre class="api-sig" data-nocheck><code>pub impl @spec.ModelRunner for MoeMlaRunner</code></pre>
+      <p class="api-doc">Trait implementation declared by this package: <code>@spec.ModelRunner for MoeMlaRunner</code>.</p>
+    </article>
+    <article class="api-entry" id="api-model-22" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">MultimodalProjector</span></div>
+      <pre class="api-sig" data-nocheck><code>pub struct MultimodalProjector {
+  vision : &amp;MediaEncoder?
+  audio : &amp;MediaEncoder?
+}</code></pre>
+      <p class="api-doc">Multimodal projector coordinator pairing optional vision and audio encoders.</p>
+    </article>
+    <article class="api-entry" id="api-model-23" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">MultimodalProjector::encode</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn MultimodalProjector::encode(Self, MediaInput) -&gt; Array[Array[Float]] raise @spec.Refused</code></pre>
+      <p class="api-doc">Encode a <code>MediaInput</code> via the matching encoder slot.</p>
+    </article>
+    <article class="api-entry" id="api-model-24" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">MultimodalProjector::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn MultimodalProjector::new(vision? : &amp;MediaEncoder, audio? : &amp;MediaEncoder) -&gt; Self</code></pre>
+      <p class="api-doc">Create a <code>MultimodalProjector</code> with optional vision and audio encoders.</p>
+    </article>
+    <article class="api-entry" id="api-model-25" data-entry-kind="enum">
       <div class="api-entry-head"><span class="api-entry-kind">enum</span><span class="api-entry-name">PoolingMode</span></div>
       <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) enum PoolingMode {
@@ -1349,7 +1870,61 @@ pub(all) enum PoolingMode {
 }</code></pre>
       <p class="api-doc">Token pooling mode for bidirectional sentence embeddings.</p>
     </article>
-    <article class="api-entry" id="api-model-4" data-entry-kind="struct">
+    <article class="api-entry" id="api-model-26" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">SsmConfig</span></div>
+      <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct SsmConfig {
+  state_size : Int32
+  conv_kernel : Int32
+  ssm_layers : Array[Int32]
+}</code></pre>
+      <p class="api-doc">Hybrid State-Space Model (Mamba-2 / Jamba) layer configuration.</p>
+    </article>
+    <article class="api-entry" id="api-model-27" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">SsmConfig::is_ssm_layer</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn SsmConfig::is_ssm_layer(Self, Int32) -&gt; Bool</code></pre>
+      <p class="api-doc">Return whether <code>layer_idx</code> executes an SSM recurrence block.</p>
+    </article>
+    <article class="api-entry" id="api-model-28" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">SsmConfig::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn SsmConfig::new(state_size? : Int32, conv_kernel? : Int32, ssm_layers? : Array[Int32]) -&gt; Self raise @spec.Refused</code></pre>
+      <p class="api-doc">Construct a validated <code>SsmConfig</code>.</p>
+    </article>
+    <article class="api-entry" id="api-model-29" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">SsmHybridRunner</span></div>
+      <pre class="api-sig" data-nocheck><code>pub struct SsmHybridRunner {
+  base : TransformerRunner
+  ssm : SsmConfig
+  states : Map[Int32, Array[Float]]
+}</code></pre>
+      <p class="api-doc">Hybrid SSM + Attention runner maintaining recurrence config alongside a dense runner.</p>
+    </article>
+    <article class="api-entry" id="api-model-30" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">SsmHybridRunner::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn SsmHybridRunner::new(@weights.Weights, SsmConfig, backend? : @spec.BackendKind) -&gt; Self</code></pre>
+      <p class="api-doc">Create an <code>SsmHybridRunner</code> from model weights, <code>SsmConfig</code> and backend selector.</p>
+    </article>
+    <article class="api-entry" id="api-model-31" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">SsmHybridRunner::restore_state</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn SsmHybridRunner::restore_state(Self, Int32, Array[Float]) -&gt; Unit</code></pre>
+      <p class="api-doc">Restore a previously snapshotted SSM state for <code>seq_id</code>.</p>
+    </article>
+    <article class="api-entry" id="api-model-32" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">SsmHybridRunner::snapshot_state</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn SsmHybridRunner::snapshot_state(Self, Int32) -&gt; Array[Float]</code></pre>
+      <p class="api-doc">Snapshot the current SSM state for <code>seq_id</code> (for speculative rollback).</p>
+    </article>
+    <article class="api-entry" id="api-model-33" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">SsmHybridRunner::ssm_config</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn SsmHybridRunner::ssm_config(Self) -&gt; SsmConfig</code></pre>
+      <p class="api-doc">Return the SSM configuration.</p>
+    </article>
+    <article class="api-entry" id="api-model-34" data-entry-kind="implementation">
+      <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.ModelRunner for SsmHybridRunner</span></div>
+      <pre class="api-sig" data-nocheck><code>pub impl @spec.ModelRunner for SsmHybridRunner</code></pre>
+      <p class="api-doc">Trait implementation declared by this package: <code>@spec.ModelRunner for SsmHybridRunner</code>.</p>
+    </article>
+    <article class="api-entry" id="api-model-35" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">TransformerRunner</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct TransformerRunner {
   weights : @weights.Weights
@@ -1358,22 +1933,22 @@ pub(all) enum PoolingMode {
 }</code></pre>
       <p class="api-doc">Model runner that builds and executes moonggml forward graphs on a backend schedule.</p>
     </article>
-    <article class="api-entry" id="api-model-5" data-entry-kind="method">
+    <article class="api-entry" id="api-model-36" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">TransformerRunner::from_kind</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn TransformerRunner::from_kind(@weights.Weights, @spec.BackendKind) -&gt; Self</code></pre>
       <p class="api-doc">Create a runner configured from a <code>BackendKind</code> (CPU, Wgpu, Wnpu or Auto).</p>
     </article>
-    <article class="api-entry" id="api-model-6" data-entry-kind="method">
+    <article class="api-entry" id="api-model-37" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">TransformerRunner::from_wgpu_device</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn TransformerRunner::from_wgpu_device(@weights.Weights, @moonwgpu.Device, adapter_name? : String) -&gt; Self</code></pre>
       <p class="api-doc">Create a runner using a provided <code>moonwgpu.Device</code> followed by a CPU fallback.</p>
     </article>
-    <article class="api-entry" id="api-model-7" data-entry-kind="method">
+    <article class="api-entry" id="api-model-38" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">TransformerRunner::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn TransformerRunner::new(@weights.Weights, backends? : Array[&amp;@backend.Backend]) -&gt; Self</code></pre>
       <p class="api-doc">Create a runner from weights and backend references, defaulting to the CPU backend.</p>
     </article>
-    <article class="api-entry" id="api-model-8" data-entry-kind="implementation">
+    <article class="api-entry" id="api-model-39" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.ModelRunner for TransformerRunner</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl @spec.ModelRunner for TransformerRunner</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>@spec.ModelRunner for TransformerRunner</code>.</p>
@@ -1381,13 +1956,20 @@ pub(all) enum PoolingMode {
   </div>
   <div class="api-kind-group" data-kind="Traits">
     <h3 class="api-kinds">Traits</h3>
-    <article class="api-entry" id="api-model-9" data-entry-kind="trait">
+    <article class="api-entry" id="api-model-40" data-entry-kind="trait">
       <div class="api-entry-head"><span class="api-entry-kind">trait</span><span class="api-entry-name">ArchBuilder</span></div>
       <pre class="api-sig" data-nocheck><code>pub(open) trait ArchBuilder {
   fn arch_name(Self) -&gt; String
   fn build(Self, @weights.Weights) -&gt; &amp;@spec.ModelRunner raise @spec.Refused
 }</code></pre>
       <p class="api-doc">Open seam allowing custom model architectures to plug into <code>mooninfer</code>.</p>
+    </article>
+    <article class="api-entry" id="api-model-41" data-entry-kind="trait">
+      <div class="api-entry-head"><span class="api-entry-kind">trait</span><span class="api-entry-name">MediaEncoder</span></div>
+      <pre class="api-sig" data-nocheck><code>pub(open) trait MediaEncoder {
+  fn encode_media(Self, MediaInput) -&gt; Array[Array[Float]] raise @spec.Refused
+}</code></pre>
+      <p class="api-doc">Open seam for vision/audio encoders producing projected embedding vectors.</p>
     </article>
   </div>
 </section>
@@ -1481,23 +2063,116 @@ pub(all) enum PoolingMode {
       <p class="api-doc">Number of prompt tokens remaining to schedule.</p>
     </article>
     <article class="api-entry" id="api-batch-15" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">DraftNode</span></div>
+      <pre class="api-sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct DraftNode {
+  token : Int32
+  parent : Int32
+  depth : Int32
+}</code></pre>
+      <p class="api-doc">Node in a speculative verification <code>DraftTree</code>.</p>
+    </article>
+    <article class="api-entry" id="api-batch-16" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">DraftTree</span></div>
+      <pre class="api-sig" data-nocheck><code>pub struct DraftTree {
+  nodes : Array[DraftNode]
+}</code></pre>
+      <p class="api-doc">Candidate token tree verified in a single parallel target forward pass.</p>
+    </article>
+    <article class="api-entry" id="api-batch-17" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">DraftTree::add_child</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn DraftTree::add_child(Self, Int32, Int32) -&gt; Int32 raise @spec.Refused</code></pre>
+      <p class="api-doc">Add a child draft token under <code>parent_idx</code> and return the new node index.</p>
+    </article>
+    <article class="api-entry" id="api-batch-18" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">DraftTree::causal_mask</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn DraftTree::causal_mask(Self) -&gt; Array[Float]</code></pre>
+      <p class="api-doc">Build the flat <code>[n * n]</code> tree causal ancestor attention mask (<code>0.0</code> allowed, <code>-1e9</code> masked).</p>
+    </article>
+    <article class="api-entry" id="api-batch-19" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">DraftTree::is_ancestor</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn DraftTree::is_ancestor(Self, Int32, Int32) -&gt; Bool</code></pre>
+      <p class="api-doc">Return <code>true</code> when <code>ancestor_idx</code> is on the root-to-<code>node_idx</code> path (inclusive).</p>
+    </article>
+    <article class="api-entry" id="api-batch-20" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">DraftTree::len</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn DraftTree::len(Self) -&gt; Int32</code></pre>
+      <p class="api-doc">Total number of nodes (including root) in the tree.</p>
+    </article>
+    <article class="api-entry" id="api-batch-21" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">DraftTree::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn DraftTree::new(Int32) -&gt; Self</code></pre>
+      <p class="api-doc">Create a <code>DraftTree</code> rooted at <code>root_token</code> (index 0, parent -1, depth 0).</p>
+    </article>
+    <article class="api-entry" id="api-batch-22" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">DraftTree::path_tokens</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn DraftTree::path_tokens(Self, Int32) -&gt; Array[Int32]</code></pre>
+      <p class="api-doc">Extract the root-to-<code>node_idx</code> token sequence.</p>
+    </article>
+    <article class="api-entry" id="api-batch-23" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">DraftTree::verify_greedy</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn DraftTree::verify_greedy(Self, ArrayView[Int32]) -&gt; Array[Int32] raise @spec.Refused</code></pre>
+      <p class="api-doc">Verify a greedy <code>DraftTree</code> against per-node target argmax tokens, returning the longest accepted token path plus the first corrected bonus token.</p>
+    </article>
+    <article class="api-entry" id="api-batch-24" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">EagleDraft</span></div>
+      <pre class="api-sig" data-nocheck><code>pub struct EagleDraft {
+  top_k : Int32
+  depth : Int32
+  propose_fn : (Array[Int32], Array[Float]) -&gt; Array[Int32]
+}</code></pre>
+      <p class="api-doc">Feature-level autoregressive draft head (<code>EAGLE</code> / <code>EAGLE-2</code> style).</p>
+    </article>
+    <article class="api-entry" id="api-batch-25" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">EagleDraft::build_tree</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn EagleDraft::build_tree(Self, Array[Int32], Array[Float], Int32) -&gt; DraftTree raise @spec.Refused</code></pre>
+      <p class="api-doc">Build a <code>DraftTree</code> from the root token and last hidden state feature vector.</p>
+    </article>
+    <article class="api-entry" id="api-batch-26" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">EagleDraft::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn EagleDraft::new(top_k? : Int32, depth? : Int32, propose_fn~ : (Array[Int32], Array[Float]) -&gt; Array[Int32]) -&gt; Self raise @spec.Refused</code></pre>
+      <p class="api-doc">Create an <code>EagleDraft</code> tree proposer with branching factor <code>top_k</code> and max depth <code>depth</code>.</p>
+    </article>
+    <article class="api-entry" id="api-batch-27" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">MedusaDraft</span></div>
+      <pre class="api-sig" data-nocheck><code>pub struct MedusaDraft {
+  heads : Array[&amp;DraftSource]
+}</code></pre>
+      <p class="api-doc">Multi-head parallel draft predictor (<code>Medusa</code> style).</p>
+    </article>
+    <article class="api-entry" id="api-batch-28" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">MedusaDraft::build_tree</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn MedusaDraft::build_tree(Self, Array[Int32], Int32, top_k? : Int32) -&gt; DraftTree raise @spec.Refused</code></pre>
+      <p class="api-doc">Build a linear-plus-branch <code>DraftTree</code> by querying each Medusa head in parallel.</p>
+    </article>
+    <article class="api-entry" id="api-batch-29" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">MedusaDraft::head_count</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn MedusaDraft::head_count(Self) -&gt; Int32</code></pre>
+      <p class="api-doc">Return the number of configured Medusa prediction heads.</p>
+    </article>
+    <article class="api-entry" id="api-batch-30" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">MedusaDraft::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn MedusaDraft::new(Array[&amp;DraftSource]) -&gt; Self</code></pre>
+      <p class="api-doc">Create a <code>MedusaDraft</code> from an ordered array of draft heads (head <code>i</code> predicts offset <code>i + 1</code>).</p>
+    </article>
+    <article class="api-entry" id="api-batch-31" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">NgramDraft</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct NgramDraft {
   n : Int32
 }</code></pre>
       <p class="api-doc">Zero-model prompt-lookup draft source matching the longest trailing n-gram of <code>context</code> inside prior context tokens and proposing the continuation.</p>
     </article>
-    <article class="api-entry" id="api-batch-16" data-entry-kind="method">
+    <article class="api-entry" id="api-batch-32" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">NgramDraft::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn NgramDraft::new(n? : Int32) -&gt; Self</code></pre>
       <p class="api-doc">Creates an <code>NgramDraft</code> matcher using suffix length <code>n</code> (clamped <code>&gt;= 1</code>).</p>
     </article>
-    <article class="api-entry" id="api-batch-17" data-entry-kind="implementation">
+    <article class="api-entry" id="api-batch-33" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">DraftSource for NgramDraft</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl DraftSource for NgramDraft</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>DraftSource for NgramDraft</code>.</p>
     </article>
-    <article class="api-entry" id="api-batch-18" data-entry-kind="struct">
+    <article class="api-entry" id="api-batch-34" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">PrefillChunk</span></div>
       <pre class="api-sig" data-nocheck><code>pub(all) struct PrefillChunk {
   seq_id : Int32
@@ -1508,7 +2183,7 @@ pub(all) enum PoolingMode {
 }</code></pre>
       <p class="api-doc">One bounded prompt slice <code>[start, end)</code> emitted by <code>ChunkedPrefill</code>.</p>
     </article>
-    <article class="api-entry" id="api-batch-19" data-entry-kind="struct">
+    <article class="api-entry" id="api-batch-35" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">SeqEntry</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct SeqEntry {
   seq_id : Int32
@@ -1522,22 +2197,22 @@ pub(all) enum PoolingMode {
 }</code></pre>
       <p class="api-doc">Scheduling state for one queued or running sequence.</p>
     </article>
-    <article class="api-entry" id="api-batch-20" data-entry-kind="method">
+    <article class="api-entry" id="api-batch-36" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">SeqEntry::is_finished</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn SeqEntry::is_finished(Self) -&gt; Bool</code></pre>
       <p class="api-doc">Return whether the sequence has reached a stop condition.</p>
     </article>
-    <article class="api-entry" id="api-batch-21" data-entry-kind="method">
+    <article class="api-entry" id="api-batch-37" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">SeqEntry::stop_reason</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn SeqEntry::stop_reason(Self) -&gt; @spec.StopReason?</code></pre>
       <p class="api-doc">Return the stop reason once finished, or <code>None</code> while still running.</p>
     </article>
-    <article class="api-entry" id="api-batch-22" data-entry-kind="method">
+    <article class="api-entry" id="api-batch-38" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">SeqEntry::tokens</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn SeqEntry::tokens(Self) -&gt; Array[Int32]</code></pre>
       <p class="api-doc">Return a copy of the tokens generated so far.</p>
     </article>
-    <article class="api-entry" id="api-batch-23" data-entry-kind="struct">
+    <article class="api-entry" id="api-batch-39" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">SpeculativeDecoder</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct SpeculativeDecoder {
   gamma : Int32
@@ -1545,12 +2220,12 @@ pub(all) enum PoolingMode {
 }</code></pre>
       <p class="api-doc">Exact Leviathan et al. speculative decoder with draft/target verification.</p>
     </article>
-    <article class="api-entry" id="api-batch-24" data-entry-kind="method">
+    <article class="api-entry" id="api-batch-40" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">SpeculativeDecoder::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn SpeculativeDecoder::new(gamma? : Int32, seed? : UInt64) -&gt; Self raise @spec.Refused</code></pre>
       <p class="api-doc">Create a speculative decoder with draft length <code>gamma</code> and a seeded PRNG.</p>
     </article>
-    <article class="api-entry" id="api-batch-25" data-entry-kind="method">
+    <article class="api-entry" id="api-batch-41" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">SpeculativeDecoder::step</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn SpeculativeDecoder::step(Self, &amp;@spec.ModelRunner, &amp;@spec.KvCache, &amp;@spec.ModelRunner, &amp;@spec.KvCache, Int32, Int32, Int32, temperature? : Float) -&gt; (Array[Int32], Int32) raise @spec.Refused</code></pre>
       <p class="api-doc">Run one speculative decoding step (up to <code>gamma + 1</code> accepted/bonus tokens). Returns <code>(accepted_tokens, num_draft_accepted)</code>.</p>
@@ -1558,7 +2233,7 @@ pub(all) enum PoolingMode {
   </div>
   <div class="api-kind-group" data-kind="Traits">
     <h3 class="api-kinds">Traits</h3>
-    <article class="api-entry" id="api-batch-26" data-entry-kind="trait">
+    <article class="api-entry" id="api-batch-42" data-entry-kind="trait">
       <div class="api-entry-head"><span class="api-entry-kind">trait</span><span class="api-entry-name">DraftSource</span></div>
       <pre class="api-sig" data-nocheck><code>pub(open) trait DraftSource {
   fn propose(Self, Array[Int32], Int32) -&gt; Array[Int32]
@@ -1586,29 +2261,119 @@ pub(all) enum PoolingMode {
       <p class="api-doc">Chunked prefill cursor advances monotonically and preserves <code>consumed + remaining == total</code>.</p>
     </article>
     <article class="api-entry" id="api-laws-3" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">draft_tree_causal_no_future</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn draft_tree_causal_no_future(Int32, Int32) -&gt; Bool</code></pre>
+      <p class="api-doc">Tree causal attention mask enforces strict no-future-leakage ordering.</p>
+    </article>
+    <article class="api-entry" id="api-laws-4" data-entry-kind="function">
       <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">gqa_group_index_bound</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn gqa_group_index_bound(Int32, Int32, Int32) -&gt; Int32</code></pre>
       <p class="api-doc">Grouped-query attention maps any query head index into a valid KV head index.</p>
     </article>
-    <article class="api-entry" id="api-laws-4" data-entry-kind="function">
+    <article class="api-entry" id="api-laws-5" data-entry-kind="function">
       <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">kv_block_accounting</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn kv_block_accounting(Int32, Int32, Int32) -&gt; Bool</code></pre>
       <p class="api-doc">Conservation of physical blocks in the paged KV pool.</p>
     </article>
-    <article class="api-entry" id="api-laws-5" data-entry-kind="function">
+    <article class="api-entry" id="api-laws-6" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">moe_topk_route_bound</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn moe_topk_route_bound(Int32, Int32) -&gt; Int32</code></pre>
+      <p class="api-doc">Top-K MoE expert routing keeps inactive expert count non-negative.</p>
+    </article>
+    <article class="api-entry" id="api-laws-7" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">multimodal_splice_length_conserved</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn multimodal_splice_length_conserved(Int32, Int32, Int32, Int32) -&gt; Int32</code></pre>
+      <p class="api-doc">Multimodal placeholder splicing preserves exact sequence length when <code>media_len == pad_count</code>.</p>
+    </article>
+    <article class="api-entry" id="api-laws-8" data-entry-kind="function">
       <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">paged_kv_blocks_bound</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn paged_kv_blocks_bound(Int32, Int32) -&gt; Int32</code></pre>
       <p class="api-doc">Required physical block count for <code>seq_len</code> tokens with <code>block_size</code> slots per block.</p>
     </article>
-    <article class="api-entry" id="api-laws-6" data-entry-kind="function">
+    <article class="api-entry" id="api-laws-9" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">pda_stack_depth_nonneg</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn pda_stack_depth_nonneg(Int32, Bool) -&gt; Int32</code></pre>
+      <p class="api-doc">PDA stack transition keeps stack depth non-negative on push (+1) or guarded pop (-1).</p>
+    </article>
+    <article class="api-entry" id="api-laws-10" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">preempt_reclaim_conserved</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn preempt_reclaim_conserved(Int32, Int32, Int32, Int32) -&gt; Bool</code></pre>
+      <p class="api-doc">Preempting a sequence moves <code>reclaimed</code> blocks from used to free without changing total pool size.</p>
+    </article>
+    <article class="api-entry" id="api-laws-11" data-entry-kind="function">
       <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">radix_evictable_only_unpinned</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn radix_evictable_only_unpinned(Int32) -&gt; Bool</code></pre>
       <p class="api-doc">RadixKv reference count stays non-negative and only zero-ref nodes are evictable.</p>
     </article>
-    <article class="api-entry" id="api-laws-7" data-entry-kind="function">
+    <article class="api-entry" id="api-laws-12" data-entry-kind="function">
       <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">speculative_accept_bound</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn speculative_accept_bound(Int32, Int32) -&gt; Bool</code></pre>
       <p class="api-doc">Speculative decoding emits between 1 and <code>gamma + 1</code> tokens when <code>accepted &lt;= gamma</code>.</p>
+    </article>
+    <article class="api-entry" id="api-laws-13" data-entry-kind="function">
+      <div class="api-entry-head"><span class="api-entry-kind">function</span><span class="api-entry-name">token_bitset_mask_bound</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn token_bitset_mask_bound(Int32) -&gt; Int32</code></pre>
+      <p class="api-doc"><code>UInt64</code> bitset word count covers every token id strictly below <code>vocab_size</code>.</p>
+    </article>
+  </div>
+</section>
+<section class="api-package" id="pkg-muse" data-pkg="muse">
+  <div class="api-package-head">
+    <h2>muse</h2>
+    <span class="pkg-path">moonbitstack/mooninfer/muse</span>
+  </div>
+  <p class="api-package-desc">On-demand in-process adapter exposing Engine as @moonmuse.Provider.</p>
+  <div class="api-kind-group" data-kind="Types and methods">
+    <h3 class="api-kinds">Types and methods</h3>
+    <article class="api-entry" id="api-muse-1" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">LocalProvider</span></div>
+      <pre class="api-sig" data-nocheck><code>pub struct LocalProvider {
+  engine : @mooninfer.Engine
+  model_id : String
+}</code></pre>
+      <p class="api-doc">In-process zero-HTTP adapter exposing a <code>mooninfer.Engine</code> as a <code>@moonmuse.Provider</code>.</p>
+    </article>
+    <article class="api-entry" id="api-muse-2" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">LocalProvider::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn LocalProvider::new(@mooninfer.Engine, model_id? : String) -&gt; Self</code></pre>
+      <p class="api-doc">Wrap an existing <code>Engine</code> as a <code>@moonmuse.Provider</code> with the advertised <code>model_id</code>.</p>
+    </article>
+    <article class="api-entry" id="api-muse-3" data-entry-kind="implementation">
+      <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@moonmuse.Provider for LocalProvider</span></div>
+      <pre class="api-sig" data-nocheck><code>pub impl @moonmuse.Provider for LocalProvider</code></pre>
+      <p class="api-doc">Trait implementation declared by this package: <code>@moonmuse.Provider for LocalProvider</code>.</p>
+    </article>
+  </div>
+</section>
+<section class="api-package" id="pkg-otel" data-pkg="otel">
+  <div class="api-package-head">
+    <h2>otel</h2>
+    <span class="pkg-path">moonbitstack/mooninfer/otel</span>
+  </div>
+  <p class="api-package-desc">On-demand OpenTelemetry GenAI observer backed by @moontel/meter.</p>
+  <div class="api-kind-group" data-kind="Types and methods">
+    <h3 class="api-kinds">Types and methods</h3>
+    <article class="api-entry" id="api-otel-1" data-entry-kind="struct">
+      <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">GenAiObserver</span></div>
+      <pre class="api-sig" data-nocheck><code>pub struct GenAiObserver {
+  ttft : @meter.Histogram
+  tpot : @meter.Histogram
+  input_tokens : @meter.Counter
+  output_tokens : @meter.Counter
+  kv_hits : @meter.Counter
+  kv_misses : @meter.Counter
+}</code></pre>
+      <p class="api-doc">OpenTelemetry <code>gen_ai.*</code> observer implementing <code>@spec.InferObserver</code> over <code>@moontel/meter</code>.</p>
+    </article>
+    <article class="api-entry" id="api-otel-2" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">GenAiObserver::new</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn GenAiObserver::new(@meter.MeterProvider, scope_name? : String) -&gt; Self raise @meter.Refused</code></pre>
+      <p class="api-doc">Build a <code>GenAiObserver</code> registered on <code>provider</code> with standard <code>gen_ai.*</code> metric names.</p>
+    </article>
+    <article class="api-entry" id="api-otel-3" data-entry-kind="implementation">
+      <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.InferObserver for GenAiObserver</span></div>
+      <pre class="api-sig" data-nocheck><code>pub impl @spec.InferObserver for GenAiObserver</code></pre>
+      <p class="api-doc">Trait implementation declared by this package: <code>@spec.InferObserver for GenAiObserver</code>.</p>
     </article>
   </div>
 </section>

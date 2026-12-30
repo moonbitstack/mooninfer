@@ -3,4 +3,5 @@ import {
   "moonbitstack/mooncli",
   "moonbitstack/mooninfer",
   "moonbitstack/mooninfer/spec",
+  "moonbitstack/mooninfer/weights",
 }

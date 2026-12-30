@@ -1,0 +1,27 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/mooninfer/otel"
+
+import {
+  "moonbitstack/mooninfer/spec",
+  "moonbitstack/moontel/meter",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct GenAiObserver {
+  ttft : @meter.Histogram
+  tpot : @meter.Histogram
+  input_tokens : @meter.Counter
+  output_tokens : @meter.Counter
+  kv_hits : @meter.Counter
+  kv_misses : @meter.Counter
+}
+pub fn GenAiObserver::new(@meter.MeterProvider, scope_name? : String) -> Self raise @meter.Refused
+pub impl @spec.InferObserver for GenAiObserver
+
+// Type aliases
+
+// Traits

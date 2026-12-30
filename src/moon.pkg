@@ -5,7 +5,6 @@ import {
   "moonbitstack/mooninfer/sample",
   "moonbitstack/mooninfer/spec",
   "moonbitstack/mooninfer/weights",
-  "moonbitstack/moonpug",
   "moonbitstack/moontoken",
   "moonbitstack/moontoken/piece",
 }

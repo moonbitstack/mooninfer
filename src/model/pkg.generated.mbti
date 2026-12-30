@@ -15,15 +15,89 @@ pub fn embed_pool(Array[Array[Float]], mode? : PoolingMode, normalize? : Bool) -
 
 pub fn rerank_score(Array[Float], Array[Float]) -> Float raise @spec.Refused
 
+pub fn splice_media_embeddings(Array[Array[Float]], Int32, Int32, Array[Array[Float]]) -> Array[Array[Float]] raise @spec.Refused
+
+pub fn ssm_step(Array[Float], ArrayView[Float], ArrayView[Float], Float) -> Array[Float] raise @spec.Refused
+
+pub fn top_k_route(ArrayView[Float], Int32) -> Array[(Int32, Float)] raise @spec.Refused
+
 // Errors
 
 // Types and methods
+pub struct ArchRegistry {
+  builders : Map[String, &ArchBuilder]
+}
+pub fn ArchRegistry::build(Self, @weights.Weights, backend? : @spec.BackendKind) -> &@spec.ModelRunner raise @spec.Refused
+pub fn ArchRegistry::get(Self, String) -> &ArchBuilder?
+pub fn ArchRegistry::names(Self) -> Array[String]
+pub fn ArchRegistry::new() -> Self
+pub fn ArchRegistry::register(Self, &ArchBuilder) -> Unit
+
+pub struct LinearProjector {
+  in_dim : Int32
+  out_dim : Int32
+  weight : Array[Float]
+}
+pub fn LinearProjector::new(in_dim~ : Int32, out_dim~ : Int32, weight~ : Array[Float]) -> Self raise @spec.Refused
+pub fn LinearProjector::project(Self, Array[Array[Float]]) -> Array[Array[Float]] raise @spec.Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MediaInput {
+  Image(width~ : Int32, height~ : Int32, data~ : Array[Float])
+  Audio(sample_rate~ : Int32, channels~ : Int32, frames~ : Array[Float])
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MoeConfig {
+  expert_count : Int32
+  active_experts : Int32
+  shared_experts : Int32
+  kv_lora_rank : Int32
+  rope_head_dim : Int32
+}
+pub fn MoeConfig::new(expert_count? : Int32, active_experts? : Int32, shared_experts? : Int32, kv_lora_rank? : Int32, rope_head_dim? : Int32) -> Self raise @spec.Refused
+
+pub struct MoeMlaRunner {
+  base : TransformerRunner
+  moe : MoeConfig
+}
+pub fn MoeMlaRunner::moe_config(Self) -> MoeConfig
+pub fn MoeMlaRunner::new(@weights.Weights, MoeConfig, backend? : @spec.BackendKind) -> Self
+pub impl @spec.ModelRunner for MoeMlaRunner
+
+pub struct MultimodalProjector {
+  vision : &MediaEncoder?
+  audio : &MediaEncoder?
+}
+pub fn MultimodalProjector::encode(Self, MediaInput) -> Array[Array[Float]] raise @spec.Refused
+pub fn MultimodalProjector::new(vision? : &MediaEncoder, audio? : &MediaEncoder) -> Self
+
 #derive(Eq, @debug.Debug)
 pub(all) enum PoolingMode {
   Cls
   Mean
   Last
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SsmConfig {
+  state_size : Int32
+  conv_kernel : Int32
+  ssm_layers : Array[Int32]
+}
+pub fn SsmConfig::is_ssm_layer(Self, Int32) -> Bool
+pub fn SsmConfig::new(state_size? : Int32, conv_kernel? : Int32, ssm_layers? : Array[Int32]) -> Self raise @spec.Refused
+
+pub struct SsmHybridRunner {
+  base : TransformerRunner
+  ssm : SsmConfig
+  states : Map[Int32, Array[Float]]
+}
+pub fn SsmHybridRunner::new(@weights.Weights, SsmConfig, backend? : @spec.BackendKind) -> Self
+pub fn SsmHybridRunner::restore_state(Self, Int32, Array[Float]) -> Unit
+pub fn SsmHybridRunner::snapshot_state(Self, Int32) -> Array[Float]
+pub fn SsmHybridRunner::ssm_config(Self) -> SsmConfig
+pub impl @spec.ModelRunner for SsmHybridRunner
 
 pub struct TransformerRunner {
   weights : @weights.Weights
@@ -41,4 +115,8 @@ pub impl @spec.ModelRunner for TransformerRunner
 pub(open) trait ArchBuilder {
   fn arch_name(Self) -> String
   fn build(Self, @weights.Weights) -> &@spec.ModelRunner raise @spec.Refused
+}
+
+pub(open) trait MediaEncoder {
+  fn encode_media(Self, MediaInput) -> Array[Array[Float]] raise @spec.Refused
 }

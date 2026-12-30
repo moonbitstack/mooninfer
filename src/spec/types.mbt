@@ -1,69 +1,28 @@
 ///|
-/// Errors caused by invalid configuration, missing weights, shape mismatch, unsupported architecture, backend failure, tokenization, grammar or request validation.
-#derive(Eq, @debug.Debug)
-pub(all) suberror Refused {
-  InvalidConfig(String)
-  MissingWeight(String)
-  ShapeMismatch(String)
-  UnsupportedArch(String)
-  BackendFailed(String)
-  TokenError(String)
-  GrammarRejected(String)
-  InvalidRequest(String)
-}
-
-///|
-pub impl Show for Refused with fn output(self, logger) {
-  match self {
-    InvalidConfig(msg) => logger.write_string("InvalidConfig(\{msg})")
-    MissingWeight(msg) => logger.write_string("MissingWeight(\{msg})")
-    ShapeMismatch(msg) => logger.write_string("ShapeMismatch(\{msg})")
-    UnsupportedArch(msg) => logger.write_string("UnsupportedArch(\{msg})")
-    BackendFailed(msg) => logger.write_string("BackendFailed(\{msg})")
-    TokenError(msg) => logger.write_string("TokenError(\{msg})")
-    GrammarRejected(msg) => logger.write_string("GrammarRejected(\{msg})")
-    InvalidRequest(msg) => logger.write_string("InvalidRequest(\{msg})")
-  }
-}
-
-///|
-/// Capacity limits exceeded: context length, paged KV capacity or batch token budget.
-#derive(Eq, @debug.Debug)
-pub(all) suberror Exceeded {
-  ContextLength(limit~ : Int32, got~ : Int32)
-  KvCapacity(limit~ : Int32, got~ : Int32)
-  BatchBudget(limit~ : Int32, got~ : Int32)
-}
-
-///|
-pub impl Show for Exceeded with fn output(self, logger) {
-  match self {
-    ContextLength(limit~, got~) =>
-      logger.write_string("ContextLength(limit=\{limit}, got=\{got})")
-    KvCapacity(limit~, got~) =>
-      logger.write_string("KvCapacity(limit=\{limit}, got=\{got})")
-    BatchBudget(limit~, got~) =>
-      logger.write_string("BatchBudget(limit=\{limit}, got=\{got})")
-  }
-}
-
-///|
 /// Transformer architecture family understood by the runtime.
 #derive(Eq, @debug.Debug)
 pub(all) enum Arch {
   Llama
   Qwen2
   Qwen3
+  Moe
+  Mla
+  Ssm
+  Vlm
   Custom(String)
 }
 
 ///|
-/// Return the GGUF architecture prefix such as `llama`, `qwen2` or `qwen3`.
+/// Return the GGUF architecture prefix such as `llama`, `qwen2`, `qwen3` or `deepseek2`.
 pub fn Arch::prefix(self : Arch) -> String {
   match self {
     Llama => "llama"
     Qwen2 => "qwen2"
     Qwen3 => "qwen3"
+    Moe => "mixtral"
+    Mla => "deepseek2"
+    Ssm => "mamba"
+    Vlm => "clip"
     Custom(name) => name
   }
 }
@@ -211,112 +170,6 @@ pub(all) enum StopReason {
 }
 
 ///|
-/// Prompt and decoding request passed to `Engine::generate`.
-#derive(Eq, @debug.Debug)
-pub(all) struct GenerateRequest {
-  prompt : String
-  max_tokens : Int32
-  stop_sequences : Array[String]
-  add_bos : Bool
-}
-
-///|
-/// Create a generation request with default maximum tokens, empty stop sequences and BOS enabled.
-pub fn GenerateRequest::new(
-  prompt~ : String,
-  max_tokens~ : Int32 = 64,
-  stop_sequences~ : Array[String] = [],
-  add_bos~ : Bool = true,
-) -> GenerateRequest {
-  { prompt, max_tokens, stop_sequences, add_bos, }
-}
-
-///|
-/// Resolve a base `GenerateRequest` against flat overrides using `@moonknob` precedence.
-#callsite(autofill(loc))
-pub fn GenerateRequest::resolve(
-  config~ : GenerateRequest = GenerateRequest::new(prompt=""),
-  prompt? : String,
-  max_tokens? : Int32,
-  stop_sequences? : Array[String],
-  add_bos? : Bool,
-  wins~ : @moonknob.Wins = Extra,
-  clash~ : @moonknob.OnClash[GenerateRequest] = Ignore,
-  loc~ : SourceLoc,
-) -> GenerateRequest {
-  let names : Array[String] = []
-  let pick_s = fn(name : String, base_v : String, over : String?) -> String {
-    match over {
-      Some(v) => {
-        names.push(name)
-        match wins {
-          Extra => v
-          Base => base_v
-        }
-      }
-      None => base_v
-    }
-  }
-  let pick_i = fn(name : String, base_v : Int32, over : Int32?) -> Int32 {
-    match over {
-      Some(v) => {
-        names.push(name)
-        match wins {
-          Extra => v
-          Base => base_v
-        }
-      }
-      None => base_v
-    }
-  }
-  let pick_b = fn(name : String, base_v : Bool, over : Bool?) -> Bool {
-    match over {
-      Some(v) => {
-        names.push(name)
-        match wins {
-          Extra => v
-          Base => base_v
-        }
-      }
-      None => base_v
-    }
-  }
-  let pick_arr = fn(
-    name : String,
-    base_v : Array[String],
-    over : Array[String]?,
-  ) -> Array[String] {
-    match over {
-      Some(v) => {
-        names.push(name)
-        match wins {
-          Extra => v
-          Base => base_v
-        }
-      }
-      None => base_v
-    }
-  }
-  let merged : GenerateRequest = {
-    prompt: pick_s("prompt", config.prompt, prompt),
-    max_tokens: pick_i("max_tokens", config.max_tokens, max_tokens),
-    stop_sequences: pick_arr(
-      "stop_sequences",
-      config.stop_sequences,
-      stop_sequences,
-    ),
-    add_bos: pick_b("add_bos", config.add_bos, add_bos),
-  }
-  clash.settle(
-    config,
-    merged,
-    names,
-    "GenerateRequest::resolve: config and arguments",
-    loc~,
-  )
-}
-
-///|
 /// One streamed token emitted by a generation callback.
 #derive(Eq, @debug.Debug)
 pub(all) struct TokenDelta {
@@ -361,7 +214,7 @@ pub(all) enum ChatTemplate {
 }
 
 ///|
-/// Open KV cache contract for paged, ring, or custom user-defined caches.
+/// Open KV cache contract for paged, ring, radix, hybrid or custom user-defined caches.
 pub(open) trait KvCache {
   fn num_layers(Self) -> Int32
   fn max_seq_len(Self) -> Int32
@@ -398,6 +251,20 @@ pub(open) trait Sampler {
 pub(open) trait ModelRunner {
   fn config(Self) -> ModelConfig
   fn forward(Self, Int32, ArrayView[Int32], Int32, &KvCache) -> Array[Float] raise Refused
+}
+
+///|
+/// Open telemetry observer hook notified on TTFT, TPOT, token usage and KV cache hits.
+pub(open) trait InferObserver {
+  fn on_ttft(Self, model~ : String, ms~ : Double) -> Unit
+  fn on_tpot(Self, model~ : String, ms~ : Double) -> Unit
+  fn on_tokens(
+    Self,
+    model~ : String,
+    input_tokens~ : Int32,
+    output_tokens~ : Int32,
+  ) -> Unit
+  fn on_kv_hit(Self, hit_tokens~ : Int64, miss_tokens~ : Int64) -> Unit
 }
 
 ///|

@@ -1,0 +1,6 @@
+// Package-isolated in-process adapter implementing @moonmuse.Provider over Engine.
+import {
+  "moonbitstack/mooninfer",
+  "moonbitstack/mooninfer/spec",
+  "moonbitstack/moonmuse",
+}

@@ -6,15 +6,27 @@ pub fn batch_token_budget(Int32, Int32) -> Bool
 
 pub fn chunked_prefill_conserved(Int32, Int32, Int32) -> Int32
 
+pub fn draft_tree_causal_no_future(Int32, Int32) -> Bool
+
 pub fn gqa_group_index_bound(Int32, Int32, Int32) -> Int32
 
 pub fn kv_block_accounting(Int32, Int32, Int32) -> Bool
 
+pub fn moe_topk_route_bound(Int32, Int32) -> Int32
+
+pub fn multimodal_splice_length_conserved(Int32, Int32, Int32, Int32) -> Int32
+
 pub fn paged_kv_blocks_bound(Int32, Int32) -> Int32
+
+pub fn pda_stack_depth_nonneg(Int32, Bool) -> Int32
+
+pub fn preempt_reclaim_conserved(Int32, Int32, Int32, Int32) -> Bool
 
 pub fn radix_evictable_only_unpinned(Int32) -> Bool
 
 pub fn speculative_accept_bound(Int32, Int32) -> Bool
+
+pub fn token_bitset_mask_bound(Int32) -> Int32
 
 // Errors
 

@@ -5,12 +5,28 @@ import {
   "moonbitlang/core/debug",
   "moonbitstack/moonggml/tensor",
   "moonbitstack/moonknob",
+  "moonbitstack/moontoken/chat",
+  "moonbitstack/moonward",
 }
 
 // Values
+pub fn render_chat(ArrayView[ChatMessage], template? : ChatTemplate) -> String
+
+pub fn render_chat_with_options(StringView, ArrayView[ChatMessage], options? : @chat.ChatOptions) -> String raise Refused
+
+pub fn render_jinja_chat(StringView, ArrayView[ChatMessage], add_generation_prompt? : Bool) -> String raise Refused
+
 pub fn require_ggml_f32(@tensor.Tensor) -> Array[Float] raise Refused
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Broken {
+  StorageCorrupt(String)
+  KernelFault(String)
+}
+pub impl Show for Broken
+pub impl @moonward.ErrorClassified for Broken
+
 #derive(Eq, @debug.Debug)
 pub(all) suberror Exceeded {
   ContextLength(limit~ : Int32, got~ : Int32)
@@ -18,6 +34,7 @@ pub(all) suberror Exceeded {
   BatchBudget(limit~ : Int32, got~ : Int32)
 }
 pub impl Show for Exceeded
+pub impl @moonward.ErrorClassified for Exceeded
 
 #derive(Eq, @debug.Debug)
 pub(all) suberror Refused {
@@ -31,6 +48,7 @@ pub(all) suberror Refused {
   InvalidRequest(String)
 }
 pub impl Show for Refused
+pub impl @moonward.ErrorClassified for Refused
 
 // Types and methods
 #derive(Eq, @debug.Debug)
@@ -38,6 +56,10 @@ pub(all) enum Arch {
   Llama
   Qwen2
   Qwen3
+  Moe
+  Mla
+  Ssm
+  Vlm
   Custom(String)
 }
 pub fn Arch::prefix(Self) -> String
@@ -65,6 +87,18 @@ pub(all) enum ChatTemplate {
   Plain
   Custom(String)
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EngineConfig {
+  backend : BackendKind
+  block_size : Int32
+  num_blocks : Int32
+  max_batch_tokens : Int32
+  enable_radix : Bool
+}
+pub fn EngineConfig::new(backend? : BackendKind, block_size? : Int32, num_blocks? : Int32, max_batch_tokens? : Int32, enable_radix? : Bool) -> Self
+#callsite(autofill(loc))
+pub fn EngineConfig::resolve(config? : Self, backend? : BackendKind, block_size? : Int32, num_blocks? : Int32, max_batch_tokens? : Int32, enable_radix? : Bool, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct GenerateRequest {
@@ -128,10 +162,37 @@ pub(all) enum StopReason {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) struct StreamChunk {
+  token_id : Int32?
+  content_delta : String
+  reasoning_delta : String
+  tool_call_deltas : Array[ToolCallDelta]
+  finish_reason : StopReason?
+  step : Int32
+}
+pub fn StreamChunk::empty(step? : Int32) -> Self
+
+pub struct StreamFramer {
+  mut in_think : Bool
+  mut pending : String
+}
+pub fn StreamFramer::flush(Self, finish_reason? : StopReason, step? : Int32) -> StreamChunk
+pub fn StreamFramer::new() -> Self
+pub fn StreamFramer::push(Self, String, token_id? : Int32, step? : Int32) -> StreamChunk
+
+#derive(Eq, @debug.Debug)
 pub(all) struct TokenDelta {
   token_id : Int32
   text : String
   step : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ToolCallDelta {
+  index : Int32
+  id : String?
+  name : String?
+  arguments_delta : String
 }
 
 // Type aliases
@@ -141,6 +202,13 @@ pub(open) trait GrammarMask {
   fn mask_logits(Self, Array[Float], ArrayView[Int32]) -> Unit raise Refused
   fn advance(Self, Int32, StringView) -> Unit raise Refused
   fn is_complete(Self) -> Bool
+}
+
+pub(open) trait InferObserver {
+  fn on_ttft(Self, model~ : String, ms~ : Double) -> Unit
+  fn on_tpot(Self, model~ : String, ms~ : Double) -> Unit
+  fn on_tokens(Self, model~ : String, input_tokens~ : Int32, output_tokens~ : Int32) -> Unit
+  fn on_kv_hit(Self, hit_tokens~ : Int64, miss_tokens~ : Int64) -> Unit
 }
 
 pub(open) trait KvCache {

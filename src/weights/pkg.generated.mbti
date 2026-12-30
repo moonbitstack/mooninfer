@@ -3,7 +3,9 @@ package "moonbitstack/mooninfer/weights"
 
 import {
   "moonbitstack/moonggml/tensor",
+  "moonbitstack/moongguf",
   "moonbitstack/mooninfer/spec",
+  "moonbitstack/moonsft",
 }
 
 // Values
@@ -45,7 +47,10 @@ pub struct Weights {
 }
 pub fn Weights::chat_template(Self) -> String?
 pub fn Weights::config(Self) -> @spec.ModelConfig
+pub fn Weights::from_storage(@spec.ModelConfig, Map[String, @tensor.Tensor], vocab? : Array[String], chat_template? : String) -> Self
 pub fn Weights::get(Self, String) -> @tensor.Tensor?
+pub fn Weights::open_gguf_paged(@moongguf.PagedShardReader) -> Self raise @spec.Refused
+pub fn Weights::open_sft_sharded(@moonsft.ShardReader, @spec.ModelConfig, vocab? : Array[String]) -> Self raise @spec.Refused
 pub fn Weights::require(Self, String) -> @tensor.Tensor raise @spec.Refused
 pub fn Weights::tensor_names(Self) -> Array[String]
 pub fn Weights::vocab(Self) -> Array[String]

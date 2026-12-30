@@ -1,0 +1,7 @@
+// Package-isolated OpenTelemetry GenAI observer backed by @moontel.
+import {
+  "moonbitstack/mooninfer/spec",
+  "moonbitstack/moontel/meter",
+  "moonbitstack/moontel/semconv",
+  "moonbitstack/moontel/trace",
+}

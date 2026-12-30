@@ -1,6 +1,6 @@
 ///|
 fn parse_export(text : String) -> Json {
-  let doc = @moonjson.loads(text[:], @moonjson.strict) catch {
+  let doc = @moonjson.loads(text[:], flavor=@moonjson.strict) catch {
     _ => abort("export returned invalid json")
   }
   doc

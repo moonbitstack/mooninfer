@@ -1,5 +1,6 @@
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/math",
   "moonbitstack/moonggml/backend",
   "moonbitstack/moonggml/cpu",
   "moonbitstack/moonggml/graph",

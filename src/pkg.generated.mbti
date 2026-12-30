@@ -8,18 +8,12 @@ import {
   "moonbitstack/mooninfer/sample",
   "moonbitstack/mooninfer/spec",
   "moonbitstack/mooninfer/weights",
-  "moonbitstack/moonpsec",
   "moonbitstack/moontoken",
+  "moonbitstack/moontoken/chat",
 }
 
 // Values
-pub fn argmax(ArrayView[Float]) -> Int32 raise @spec.Refused
-
-pub fn build_synthetic_gguf(@spec.ModelConfig, vocab? : Array[String], seed? : UInt64) -> Bytes raise @spec.Refused
-
 pub fn embed_pool(Array[Array[Float]], mode? : @model.PoolingMode, normalize? : Bool) -> Array[Float] raise @spec.Refused
-
-pub fn json_grammar_parser() -> @moonpsec.Parser[Unit]
 
 pub fn load_gguf(BytesView) -> @weights.Weights raise @spec.Refused
 
@@ -27,11 +21,15 @@ pub fn load_safetensors(BytesView, @spec.ModelConfig, vocab? : Array[String]) ->
 
 pub fn render_chat(ArrayView[@spec.ChatMessage], template? : @spec.ChatTemplate) -> String
 
+pub fn render_chat_with_options(StringView, ArrayView[@spec.ChatMessage], options? : @chat.ChatOptions) -> String raise @spec.Refused
+
 pub fn render_jinja_chat(StringView, ArrayView[@spec.ChatMessage], add_generation_prompt? : Bool) -> String raise @spec.Refused
 
 pub fn rerank_score(Array[Float], Array[Float]) -> Float raise @spec.Refused
 
-pub fn softmax_inplace(Array[Float], Float) -> Unit
+pub fn splice_media_embeddings(Array[Array[Float]], Int32, Int32, Array[Array[Float]]) -> Array[Array[Float]] raise @spec.Refused
+
+pub fn top_logprobs(ArrayView[Float], Int32, temperature? : Float) -> Array[(Int32, Double)]
 
 // Errors
 
@@ -57,9 +55,13 @@ pub fn Engine::generate_tokens(Self, ArrayView[Int32], max_tokens? : Int32, samp
 // Type aliases
 pub using @spec {type Arch}
 
+pub using @model {type ArchRegistry}
+
 pub using @spec {type BackendKind}
 
 pub using @batch {type BatchScheduler}
+
+pub using @spec {type Broken}
 
 pub using @sample {type CfgMixer}
 
@@ -69,7 +71,17 @@ pub using @spec {type ChatTemplate}
 
 pub using @batch {type ChunkedPrefill}
 
+pub using @sample {type CompiledGrammarMask}
+
+pub using @batch {type DraftNode}
+
+pub using @batch {type DraftTree}
+
 pub using @sample {type DryPenaltyProcessor}
+
+pub using @batch {type EagleDraft}
+
+pub using @spec {type EngineConfig}
 
 pub using @spec {type Exceeded}
 
@@ -83,9 +95,17 @@ pub using @kv {type HybridKv}
 
 pub using @sample {type JsonSchemaProcessor}
 
+pub using @model {type LinearProjector}
+
+pub using @sample {type LogitBiasProcessor}
+
 pub using @weights {type LoraAdapter}
 
 pub using @weights {type LoraPool}
+
+pub using @model {type MediaInput}
+
+pub using @batch {type MedusaDraft}
 
 pub using @sample {type MinPProcessor}
 
@@ -93,9 +113,17 @@ pub using @sample {type MirostatV2}
 
 pub using @spec {type ModelConfig}
 
+pub using @model {type MoeConfig}
+
+pub using @model {type MoeMlaRunner}
+
+pub using @model {type MultimodalProjector}
+
 pub using @batch {type NgramDraft}
 
 pub using @kv {type PagedKvCache}
+
+pub using @sample {type PdaGrammarCompiler}
 
 pub using @model {type PoolingMode}
 
@@ -107,6 +135,8 @@ pub using @kv {type RadixKv}
 
 pub using @spec {type Refused}
 
+pub using @sample {type RegexProcessor}
+
 pub using @kv {type RingKvCache}
 
 pub using @spec {type RopeSpec}
@@ -117,11 +147,21 @@ pub using @batch {type SeqEntry}
 
 pub using @batch {type SpeculativeDecoder}
 
+pub using @model {type SsmConfig}
+
+pub using @model {type SsmHybridRunner}
+
 pub using @sample {type StandardSampler}
 
 pub using @spec {type StopReason}
 
+pub using @spec {type StreamChunk}
+
+pub using @spec {type StreamFramer}
+
 pub using @spec {type TokenDelta}
+
+pub using @spec {type ToolCallDelta}
 
 pub using @model {type TransformerRunner}
 
@@ -137,9 +177,13 @@ pub using @batch {trait DraftSource}
 
 pub using @spec {trait GrammarMask}
 
+pub using @spec {trait InferObserver}
+
 pub using @spec {trait KvCache}
 
 pub using @spec {trait LogitsProcessor}
+
+pub using @model {trait MediaEncoder}
 
 pub using @spec {trait ModelRunner}
 
