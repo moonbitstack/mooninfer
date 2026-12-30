@@ -95,26 +95,26 @@
           <p class="page-front-lede" data-en="Generated from every pkg.generated.mbti interface and /// doc comment. Grouped by package, with the full signature of each type, value, error, trait, re-export and implementation." data-zh="由各包 pkg.generated.mbti 与 /// 文档注释生成，按包分组，完整列出每个类型、值、错误、trait、重导出与实现的签名。">Generated from every pkg.generated.mbti interface and /// doc comment. Grouped by package, with the full signature of each type, value, error, trait, re-export and implementation.</p>
         </div>
         <div class="page-meta">
-          <span><span data-en="Version" data-zh="版本">Version</span> <strong>v<!-- version -->0.3.0<!-- /version --></strong></span>
+          <span><span data-en="Version" data-zh="版本">Version</span> <strong>v<!-- version -->0.3.1<!-- /version --></strong></span>
           <span><span data-en="Packages" data-zh="公开包">Packages</span> <strong><!-- packages -->11<!-- /packages --></strong></span>
-          <span><span data-en="Entries" data-zh="接口条目">Entries</span> <strong><!-- items -->355<!-- /items --></strong></span>
+          <span><span data-en="Entries" data-zh="接口条目">Entries</span> <strong><!-- items -->362<!-- /items --></strong></span>
           <span><span data-en="Targets" data-zh="构建目标">Targets</span> <strong><!-- targets -->4<!-- /targets --></strong></span>
         </div>
       </div>
     </section>
 
-    <div class="wrap api-shell" data-total-entries="355">
+    <div class="wrap api-shell" data-total-entries="362">
       <aside class="api-side" aria-label="API packages and filter">
         <div class="api-search-wrap">
           <label class="side-title" for="api-filter" data-en="Filter" data-zh="筛选">Filter</label>
           <input class="api-search" id="api-filter" type="search" data-api-filter placeholder="Filter entries" data-ph-en="Filter entries" data-ph-zh="筛选条目" spellcheck="false" autocomplete="off">
-          <p class="api-count" data-api-count>355 of 355 entries</p>
+          <p class="api-count" data-api-count>362 of 362 entries</p>
         </div>
         <ul class="api-pkg-nav">
 <li><a href="#pkg-mooninfer"><span>mooninfer</span><span>88</span></a></li>
 <li><a href="#pkg-spec"><span>spec</span><span>49</span></a></li>
 <li><a href="#pkg-weights"><span>weights</span><span>22</span></a></li>
-<li><a href="#pkg-kv"><span>kv</span><span>28</span></a></li>
+<li><a href="#pkg-kv"><span>kv</span><span>35</span></a></li>
 <li><a href="#pkg-sample"><span>sample</span><span>64</span></a></li>
 <li><a href="#pkg-model"><span>model</span><span>41</span></a></li>
 <li><a href="#pkg-batch"><span>batch</span><span>42</span></a></li>
@@ -348,7 +348,7 @@
     <article class="api-entry" id="api-mooninfer-40" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@kv.HybridKv</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @kv {type HybridKv}</code></pre>
-      <p class="api-doc">Hybrid cache combining symmetric int8 quantized attention K/V sequences with fixed-size SSM/Mamba recurrence state slots.</p>
+      <p class="api-doc">Hybrid cache combining symmetric int8 quantized attention K/V sequences with fixed-size SSM/Mamba recurrence state slots, backed by <code>@moonggml/tensor.HostStorage</code>.</p>
     </article>
     <article class="api-entry" id="api-mooninfer-41" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.JsonSchemaProcessor</span></div>
@@ -423,7 +423,7 @@
     <article class="api-entry" id="api-mooninfer-55" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@kv.PagedKvCache</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @kv {type PagedKvCache}</code></pre>
-      <p class="api-doc">Paged KV cache with physical block pool and copy-on-write prefix sharing (<code>fork_sequence</code>).</p>
+      <p class="api-doc">Paged KV cache with <code>@moonggml/tensor</code> storage-backed physical block pool and copy-on-write prefix sharing (<code>fork_sequence</code>).</p>
     </article>
     <article class="api-entry" id="api-mooninfer-56" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@sample.PdaGrammarCompiler</span></div>
@@ -448,7 +448,7 @@
     <article class="api-entry" id="api-mooninfer-60" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@kv.RadixKv</span></div>
       <pre class="api-sig" data-nocheck><code>pub using @kv {type RadixKv}</code></pre>
-      <p class="api-doc">Radix-tree prefix cache tracking shared prompt prefixes and reference counts.</p>
+      <p class="api-doc">Radix-tree prefix cache tracking shared prompt prefixes and reference counts, optionally backed by a storage-resident <code>PagedKvCache</code>.</p>
     </article>
     <article class="api-entry" id="api-mooninfer-61" data-entry-kind="re-export">
       <div class="api-entry-head"><span class="api-entry-kind">re-export</span><span class="api-entry-name">@spec.Refused</span></div>
@@ -1149,23 +1149,27 @@ pub(all) struct ToolCallDelta {
     <article class="api-entry" id="api-kv-1" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">HybridKv</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct HybridKv {
+  num_layers : Int32
   kv_dim : Int32
   state_dim : Int32
-  keys : Map[Int32, Array[QuantVec]]
-  vals : Map[Int32, Array[QuantVec]]
-  states : Map[Int32, Array[Float]]
+  max_seq_len : Int32
+  slot_bytes : Int32
+  k_bufs : Map[Int32, Array[QuantBuf]]
+  v_bufs : Map[Int32, Array[QuantBuf]]
+  lens : Map[Int32, Int32]
+  states : Map[Int32, @tensor.HostStorage]
 }</code></pre>
-      <p class="api-doc">Hybrid cache combining symmetric int8 quantized attention K/V sequences with fixed-size SSM/Mamba recurrence state slots.</p>
+      <p class="api-doc">Hybrid cache combining symmetric int8 quantized attention K/V sequences with fixed-size SSM/Mamba recurrence state slots, backed by <code>@moonggml/tensor.HostStorage</code>.</p>
     </article>
     <article class="api-entry" id="api-kv-2" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">HybridKv::append_kv</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn HybridKv::append_kv(Self, Int32, Array[Float], Array[Float]) -&gt; Unit raise @spec.Refused</code></pre>
-      <p class="api-doc">Appends one quantized <code>(k, v)</code> token vector to <code>seq_id</code>.</p>
+      <p class="api-doc">Appends one quantized <code>(k, v)</code> token vector to layer 0 of <code>seq_id</code>.</p>
     </article>
     <article class="api-entry" id="api-kv-3" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">HybridKv::free</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn HybridKv::free(Self, Int32) -&gt; Unit</code></pre>
-      <p class="api-doc">Frees all KV vectors and SSM state owned by <code>seq_id</code>.</p>
+      <p class="api-doc">Frees all KV buffers and SSM state owned by <code>seq_id</code>.</p>
     </article>
     <article class="api-entry" id="api-kv-4" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">HybridKv::get_state</span></div>
@@ -1174,13 +1178,13 @@ pub(all) struct ToolCallDelta {
     </article>
     <article class="api-entry" id="api-kv-5" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">HybridKv::new</span></div>
-      <pre class="api-sig" data-nocheck><code>pub fn HybridKv::new(kv_dim~ : Int32, state_dim? : Int32) -&gt; Self raise @spec.Refused</code></pre>
-      <p class="api-doc">Creates a <code>HybridKv</code> cache with attention width <code>kv_dim</code> and SSM slot size <code>state_dim</code>.</p>
+      <pre class="api-sig" data-nocheck><code>pub fn HybridKv::new(kv_dim~ : Int32, state_dim? : Int32, num_layers? : Int32, max_seq_len? : Int32) -&gt; Self raise @spec.Refused</code></pre>
+      <p class="api-doc">Creates a <code>HybridKv</code> cache with attention width <code>kv_dim</code>, SSM slot size <code>state_dim</code>, optional layer count <code>num_layers</code> and maximum sequence length.</p>
     </article>
     <article class="api-entry" id="api-kv-6" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">HybridKv::read_kv</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn HybridKv::read_kv(Self, Int32, Int32) -&gt; (Array[Float], Array[Float])?</code></pre>
-      <p class="api-doc">Reads back dequantized <code>(k, v)</code> for position <code>pos</code> of <code>seq_id</code>.</p>
+      <p class="api-doc">Reads back dequantized <code>(k, v)</code> for position <code>pos</code> on layer 0 of <code>seq_id</code>.</p>
     </article>
     <article class="api-entry" id="api-kv-7" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">HybridKv::seq_len</span></div>
@@ -1190,9 +1194,19 @@ pub(all) struct ToolCallDelta {
     <article class="api-entry" id="api-kv-8" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">HybridKv::set_state</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn HybridKv::set_state(Self, Int32, Array[Float]) -&gt; Unit raise @spec.Refused</code></pre>
-      <p class="api-doc">Stores the fixed-size SSM recurrence state for <code>seq_id</code>.</p>
+      <p class="api-doc">Stores the fixed-size SSM recurrence state for <code>seq_id</code> in <code>@tensor.HostStorage</code>.</p>
     </article>
-    <article class="api-entry" id="api-kv-9" data-entry-kind="struct">
+    <article class="api-entry" id="api-kv-9" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">HybridKv::truncate</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn HybridKv::truncate(Self, Int32, Int32) -&gt; Unit</code></pre>
+      <p class="api-doc">Truncates <code>seq_id</code> to <code>new_len</code> tokens across all layers (used for rollback/replay).</p>
+    </article>
+    <article class="api-entry" id="api-kv-10" data-entry-kind="implementation">
+      <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.KvCache for HybridKv</span></div>
+      <pre class="api-sig" data-nocheck><code>pub impl @spec.KvCache for HybridKv</code></pre>
+      <p class="api-doc">Trait implementation declared by this package: <code>@spec.KvCache for HybridKv</code>.</p>
+    </article>
+    <article class="api-entry" id="api-kv-11" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">PagedKvCache</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct PagedKvCache {
   num_layers : Int32
@@ -1200,96 +1214,123 @@ pub(all) struct ToolCallDelta {
   block_size : Int32
   num_blocks : Int32
   max_seq_len : Int32
-  k_pool : Array[Array[Array[Float]]]
-  v_pool : Array[Array[Array[Float]]]
+  block_stride : Int32
+  k_pool : &amp;@tensor.Storage
+  v_pool : &amp;@tensor.Storage
   ref_counts : Array[Int32]
   free_list : Array[Int32]
   seq_tables : Map[Int32, Array[Int32]]
   seq_lens : Map[Int32, Int32]
 }</code></pre>
-      <p class="api-doc">Paged KV cache with physical block pool and copy-on-write prefix sharing (<code>fork_sequence</code>).</p>
+      <p class="api-doc">Paged KV cache with <code>@moonggml/tensor</code> storage-backed physical block pool and copy-on-write prefix sharing (<code>fork_sequence</code>).</p>
     </article>
-    <article class="api-entry" id="api-kv-10" data-entry-kind="method">
+    <article class="api-entry" id="api-kv-12" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">PagedKvCache::block_table</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn PagedKvCache::block_table(Self, Int32) -&gt; Array[Int32]</code></pre>
       <p class="api-doc">Return the logical-to-physical block table of a sequence (empty when unknown).</p>
     </article>
-    <article class="api-entry" id="api-kv-11" data-entry-kind="method">
+    <article class="api-entry" id="api-kv-13" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">PagedKvCache::fork_sequence</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn PagedKvCache::fork_sequence(Self, Int32, Int32) -&gt; Unit raise @spec.Refused</code></pre>
       <p class="api-doc">Share existing prefix blocks between <code>src_seq</code> and <code>dst_seq</code> via copy-on-write.</p>
     </article>
-    <article class="api-entry" id="api-kv-12" data-entry-kind="method">
+    <article class="api-entry" id="api-kv-14" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">PagedKvCache::free_blocks</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn PagedKvCache::free_blocks(Self) -&gt; Int32</code></pre>
       <p class="api-doc">Number of physical blocks available for allocation.</p>
     </article>
-    <article class="api-entry" id="api-kv-13" data-entry-kind="method">
+    <article class="api-entry" id="api-kv-15" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">PagedKvCache::k_storage</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn PagedKvCache::k_storage(Self) -&gt; &amp;@tensor.Storage</code></pre>
+      <p class="api-doc">Return the underlying key pool <code>@moonggml/tensor.Storage</code>.</p>
+    </article>
+    <article class="api-entry" id="api-kv-16" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">PagedKvCache::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn PagedKvCache::new(num_layers~ : Int32, kv_dim~ : Int32, block_size? : Int32, num_blocks? : Int32, max_seq_len? : Int32) -&gt; Self raise @spec.Refused</code></pre>
-      <p class="api-doc">Allocate <code>num_blocks</code> physical blocks of <code>block_size * kv_dim</code> slots per layer with an empty free list.</p>
+      <p class="api-doc">Allocate <code>num_blocks</code> physical blocks of <code>block_size * kv_dim</code> slots per layer backed by host-accessible <code>@moonggml/tensor.Storage</code>.</p>
     </article>
-    <article class="api-entry" id="api-kv-14" data-entry-kind="method">
+    <article class="api-entry" id="api-kv-17" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">PagedKvCache::used_blocks</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn PagedKvCache::used_blocks(Self) -&gt; Int32</code></pre>
       <p class="api-doc">Number of physical blocks not currently in the free list.</p>
     </article>
-    <article class="api-entry" id="api-kv-15" data-entry-kind="implementation">
+    <article class="api-entry" id="api-kv-18" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">PagedKvCache::v_storage</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn PagedKvCache::v_storage(Self) -&gt; &amp;@tensor.Storage</code></pre>
+      <p class="api-doc">Return the underlying value pool <code>@moonggml/tensor.Storage</code>.</p>
+    </article>
+    <article class="api-entry" id="api-kv-19" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.KvCache for PagedKvCache</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl @spec.KvCache for PagedKvCache</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>@spec.KvCache for PagedKvCache</code>.</p>
     </article>
-    <article class="api-entry" id="api-kv-16" data-entry-kind="struct">
+    <article class="api-entry" id="api-kv-20" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">RadixKv</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct RadixKv {
   root : RadixNode
+  backing : PagedKvCache?
   mut hits : Int64
   mut misses : Int64
   mut cached_nodes : Int32
 }</code></pre>
-      <p class="api-doc">Radix-tree prefix cache tracking shared prompt prefixes and reference counts.</p>
+      <p class="api-doc">Radix-tree prefix cache tracking shared prompt prefixes and reference counts, optionally backed by a storage-resident <code>PagedKvCache</code>.</p>
     </article>
-    <article class="api-entry" id="api-kv-17" data-entry-kind="method">
+    <article class="api-entry" id="api-kv-21" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">RadixKv::cached_count</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn RadixKv::cached_count(Self) -&gt; Int32</code></pre>
       <p class="api-doc">Total cached prefix token nodes currently retained.</p>
     </article>
-    <article class="api-entry" id="api-kv-18" data-entry-kind="method">
+    <article class="api-entry" id="api-kv-22" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">RadixKv::evict_unpinned</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn RadixKv::evict_unpinned(Self, max_evict? : Int32) -&gt; Int32</code></pre>
       <p class="api-doc">Evicts unpinned leaf nodes (<code>ref_count == 0</code>) with zero children, returning the number of evicted nodes.</p>
     </article>
-    <article class="api-entry" id="api-kv-19" data-entry-kind="method">
+    <article class="api-entry" id="api-kv-23" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">RadixKv::hit_tokens</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn RadixKv::hit_tokens(Self) -&gt; Int64</code></pre>
       <p class="api-doc">Cumulative token hits served from the radix prefix cache.</p>
     </article>
-    <article class="api-entry" id="api-kv-20" data-entry-kind="method">
+    <article class="api-entry" id="api-kv-24" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">RadixKv::insert</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn RadixKv::insert(Self, Array[Int32], Array[Int32], pin? : Bool) -&gt; Int32</code></pre>
       <p class="api-doc">Inserts <code>tokens</code> with associated <code>block_ids</code> into the radix tree, incrementing node reference counts along the prefix when <code>pin=true</code>.</p>
     </article>
-    <article class="api-entry" id="api-kv-21" data-entry-kind="method">
+    <article class="api-entry" id="api-kv-25" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">RadixKv::match_prefix</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn RadixKv::match_prefix(Self, Array[Int32]) -&gt; (Int32, Array[Int32])</code></pre>
       <p class="api-doc">Matches the longest cached prefix of <code>tokens</code>, returning <code>(matched_len, block_ids)</code> and incrementing hit/miss counters.</p>
     </article>
-    <article class="api-entry" id="api-kv-22" data-entry-kind="method">
+    <article class="api-entry" id="api-kv-26" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">RadixKv::miss_tokens</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn RadixKv::miss_tokens(Self) -&gt; Int64</code></pre>
       <p class="api-doc">Cumulative token misses requiring prefill computation.</p>
     </article>
-    <article class="api-entry" id="api-kv-23" data-entry-kind="method">
+    <article class="api-entry" id="api-kv-27" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">RadixKv::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn RadixKv::new() -&gt; Self</code></pre>
-      <p class="api-doc">Creates an empty <code>RadixKv</code> prefix cache.</p>
+      <p class="api-doc">Creates an empty standalone <code>RadixKv</code> prefix cache (metadata-only).</p>
     </article>
-    <article class="api-entry" id="api-kv-24" data-entry-kind="method">
+    <article class="api-entry" id="api-kv-28" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">RadixKv::release</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn RadixKv::release(Self, Array[Int32]) -&gt; Unit</code></pre>
       <p class="api-doc">Releases one pin along the prefix <code>tokens</code> (never drops <code>ref_count</code> below 0).</p>
     </article>
-    <article class="api-entry" id="api-kv-25" data-entry-kind="struct">
+    <article class="api-entry" id="api-kv-29" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">RadixKv::share_prefix</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn RadixKv::share_prefix(Self, Int32, Int32, Array[Int32]) -&gt; Int32 raise @spec.Refused</code></pre>
+      <p class="api-doc">Matches <code>tokens</code> in the radix tree and, when a backing <code>PagedKvCache</code> is attached and at least one prefix token matches, forks <code>src_seq</code> into <code>dst_seq</code> via copy-on-write. Returns the matched prefix length.</p>
+    </article>
+    <article class="api-entry" id="api-kv-30" data-entry-kind="method">
+      <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">RadixKv::with_paged</span></div>
+      <pre class="api-sig" data-nocheck><code>pub fn RadixKv::with_paged(PagedKvCache) -&gt; Self</code></pre>
+      <p class="api-doc">Creates a <code>RadixKv</code> cache backed by a storage-resident <code>PagedKvCache</code> so all <code>@spec.KvCache</code> operations share physical copy-on-write blocks.</p>
+    </article>
+    <article class="api-entry" id="api-kv-31" data-entry-kind="implementation">
+      <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.KvCache for RadixKv</span></div>
+      <pre class="api-sig" data-nocheck><code>pub impl @spec.KvCache for RadixKv</code></pre>
+      <p class="api-doc">Trait implementation declared by this package: <code>@spec.KvCache for RadixKv</code>.</p>
+    </article>
+    <article class="api-entry" id="api-kv-32" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">RingKvCache</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct RingKvCache {
   num_layers : Int32
@@ -1299,17 +1340,17 @@ pub(all) struct ToolCallDelta {
 }</code></pre>
       <p class="api-doc">Fixed-window sliding ring KV cache for bounded-memory streaming inference.</p>
     </article>
-    <article class="api-entry" id="api-kv-26" data-entry-kind="method">
+    <article class="api-entry" id="api-kv-33" data-entry-kind="method">
       <div class="api-entry-head"><span class="api-entry-kind">method</span><span class="api-entry-name">RingKvCache::new</span></div>
       <pre class="api-sig" data-nocheck><code>pub fn RingKvCache::new(num_layers~ : Int32, kv_dim~ : Int32, window_size? : Int32) -&gt; Self raise @spec.Refused</code></pre>
       <p class="api-doc">Create a sliding ring cache with <code>window_size</code> recent token slots per layer.</p>
     </article>
-    <article class="api-entry" id="api-kv-27" data-entry-kind="implementation">
+    <article class="api-entry" id="api-kv-34" data-entry-kind="implementation">
       <div class="api-entry-head"><span class="api-entry-kind">implementation</span><span class="api-entry-name">@spec.KvCache for RingKvCache</span></div>
       <pre class="api-sig" data-nocheck><code>pub impl @spec.KvCache for RingKvCache</code></pre>
       <p class="api-doc">Trait implementation declared by this package: <code>@spec.KvCache for RingKvCache</code>.</p>
     </article>
-    <article class="api-entry" id="api-kv-28" data-entry-kind="struct">
+    <article class="api-entry" id="api-kv-35" data-entry-kind="struct">
       <div class="api-entry-head"><span class="api-entry-kind">struct</span><span class="api-entry-name">RingSeq</span></div>
       <pre class="api-sig" data-nocheck><code>pub struct RingSeq {
   mut total_seen : Int32

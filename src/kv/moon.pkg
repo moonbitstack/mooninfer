@@ -1,3 +1,4 @@
 import {
+  "moonbitstack/moonggml/tensor",
   "moonbitstack/mooninfer/spec",
 }

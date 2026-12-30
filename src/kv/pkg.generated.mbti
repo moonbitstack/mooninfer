@@ -2,6 +2,7 @@
 package "moonbitstack/mooninfer/kv"
 
 import {
+  "moonbitstack/moonggml/tensor",
   "moonbitstack/mooninfer/spec",
 }
 
@@ -11,19 +12,25 @@ import {
 
 // Types and methods
 pub struct HybridKv {
+  num_layers : Int32
   kv_dim : Int32
   state_dim : Int32
-  keys : Map[Int32, Array[QuantVec]]
-  vals : Map[Int32, Array[QuantVec]]
-  states : Map[Int32, Array[Float]]
+  max_seq_len : Int32
+  slot_bytes : Int32
+  k_bufs : Map[Int32, Array[QuantBuf]]
+  v_bufs : Map[Int32, Array[QuantBuf]]
+  lens : Map[Int32, Int32]
+  states : Map[Int32, @tensor.HostStorage]
 }
 pub fn HybridKv::append_kv(Self, Int32, Array[Float], Array[Float]) -> Unit raise @spec.Refused
 pub fn HybridKv::free(Self, Int32) -> Unit
 pub fn HybridKv::get_state(Self, Int32) -> Array[Float]?
-pub fn HybridKv::new(kv_dim~ : Int32, state_dim? : Int32) -> Self raise @spec.Refused
+pub fn HybridKv::new(kv_dim~ : Int32, state_dim? : Int32, num_layers? : Int32, max_seq_len? : Int32) -> Self raise @spec.Refused
 pub fn HybridKv::read_kv(Self, Int32, Int32) -> (Array[Float], Array[Float])?
 pub fn HybridKv::seq_len(Self, Int32) -> Int32
 pub fn HybridKv::set_state(Self, Int32, Array[Float]) -> Unit raise @spec.Refused
+pub fn HybridKv::truncate(Self, Int32, Int32) -> Unit
+pub impl @spec.KvCache for HybridKv
 
 pub struct PagedKvCache {
   num_layers : Int32
@@ -31,8 +38,9 @@ pub struct PagedKvCache {
   block_size : Int32
   num_blocks : Int32
   max_seq_len : Int32
-  k_pool : Array[Array[Array[Float]]]
-  v_pool : Array[Array[Array[Float]]]
+  block_stride : Int32
+  k_pool : &@tensor.Storage
+  v_pool : &@tensor.Storage
   ref_counts : Array[Int32]
   free_list : Array[Int32]
   seq_tables : Map[Int32, Array[Int32]]
@@ -41,14 +49,17 @@ pub struct PagedKvCache {
 pub fn PagedKvCache::block_table(Self, Int32) -> Array[Int32]
 pub fn PagedKvCache::fork_sequence(Self, Int32, Int32) -> Unit raise @spec.Refused
 pub fn PagedKvCache::free_blocks(Self) -> Int32
+pub fn PagedKvCache::k_storage(Self) -> &@tensor.Storage
 pub fn PagedKvCache::new(num_layers~ : Int32, kv_dim~ : Int32, block_size? : Int32, num_blocks? : Int32, max_seq_len? : Int32) -> Self raise @spec.Refused
 pub fn PagedKvCache::used_blocks(Self) -> Int32
+pub fn PagedKvCache::v_storage(Self) -> &@tensor.Storage
 pub impl @spec.KvCache for PagedKvCache
 
-type QuantVec
+type QuantBuf
 
 pub struct RadixKv {
   root : RadixNode
+  backing : PagedKvCache?
   mut hits : Int64
   mut misses : Int64
   mut cached_nodes : Int32
@@ -61,6 +72,9 @@ pub fn RadixKv::match_prefix(Self, Array[Int32]) -> (Int32, Array[Int32])
 pub fn RadixKv::miss_tokens(Self) -> Int64
 pub fn RadixKv::new() -> Self
 pub fn RadixKv::release(Self, Array[Int32]) -> Unit
+pub fn RadixKv::share_prefix(Self, Int32, Int32, Array[Int32]) -> Int32 raise @spec.Refused
+pub fn RadixKv::with_paged(PagedKvCache) -> Self
+pub impl @spec.KvCache for RadixKv
 
 type RadixNode
 

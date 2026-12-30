@@ -1,13 +1,15 @@
 ///|
-/// Paged KV cache with physical block pool and copy-on-write prefix sharing (`fork_sequence`).
+/// Paged KV cache with `@moonggml/tensor` storage-backed physical block pool
+/// and copy-on-write prefix sharing (`fork_sequence`).
 pub struct PagedKvCache {
   num_layers : Int32
   kv_dim : Int32
   block_size : Int32
   num_blocks : Int32
   max_seq_len : Int32
-  k_pool : Array[Array[Array[Float]]]
-  v_pool : Array[Array[Array[Float]]]
+  block_stride : Int32
+  k_pool : &@tensor.Storage
+  v_pool : &@tensor.Storage
   ref_counts : Array[Int32]
   free_list : Array[Int32]
   seq_tables : Map[Int32, Array[Int32]]
@@ -15,7 +17,18 @@ pub struct PagedKvCache {
 }
 
 ///|
-/// Allocate `num_blocks` physical blocks of `block_size * kv_dim` slots per layer with an empty free list.
+fn pool_image(
+  storage : &@tensor.Storage,
+) -> FixedArray[Byte] raise @spec.Refused {
+  match storage.host_image() {
+    Some(img) => img
+    None => raise @spec.InvalidConfig("paged kv storage is not host-accessible")
+  }
+}
+
+///|
+/// Allocate `num_blocks` physical blocks of `block_size * kv_dim` slots per layer
+/// backed by host-accessible `@moonggml/tensor.Storage`.
 pub fn PagedKvCache::new(
   num_layers~ : Int32,
   kv_dim~ : Int32,
@@ -26,19 +39,17 @@ pub fn PagedKvCache::new(
   if num_layers <= 0 || kv_dim <= 0 || block_size <= 0 || num_blocks <= 0 {
     raise @spec.InvalidConfig("paged kv dimensions must be positive")
   }
-  let slot_len = block_size * kv_dim
-  let k_pool : Array[Array[Array[Float]]] = []
-  let v_pool : Array[Array[Array[Float]]] = []
+  let block_stride = num_layers * block_size * kv_dim
+  let total_elems = num_blocks.to_int64() * block_stride.to_int64()
+  let total_bytes = total_elems * 4L
+  if total_bytes <= 0L || total_bytes > 2147483647L {
+    raise @spec.InvalidConfig("paged kv pool size exceeds 2 GiB host limit")
+  }
+  let byte_len = total_bytes.to_int()
+  let k_pool : &@tensor.Storage = @tensor.HostStorage::new(byte_len~)
+  let v_pool : &@tensor.Storage = @tensor.HostStorage::new(byte_len~)
   let free_list : Array[Int32] = []
   for b = 0; b < num_blocks; b = b + 1 {
-    let kl : Array[Array[Float]] = []
-    let vl : Array[Array[Float]] = []
-    for _l = 0; _l < num_layers; _l = _l + 1 {
-      kl.push(Array::make(slot_len, Float::from_int(0)))
-      vl.push(Array::make(slot_len, Float::from_int(0)))
-    }
-    k_pool.push(kl)
-    v_pool.push(vl)
     free_list.push(num_blocks - 1 - b)
   }
   {
@@ -47,6 +58,7 @@ pub fn PagedKvCache::new(
     block_size,
     num_blocks,
     max_seq_len,
+    block_stride,
     k_pool,
     v_pool,
     ref_counts: Array::make(num_blocks, 0),
@@ -54,6 +66,18 @@ pub fn PagedKvCache::new(
     seq_tables: Map([]),
     seq_lens: Map([]),
   }
+}
+
+///|
+/// Return the underlying key pool `@moonggml/tensor.Storage`.
+pub fn PagedKvCache::k_storage(self : PagedKvCache) -> &@tensor.Storage {
+  self.k_pool
+}
+
+///|
+/// Return the underlying value pool `@moonggml/tensor.Storage`.
+pub fn PagedKvCache::v_storage(self : PagedKvCache) -> &@tensor.Storage {
+  self.v_pool
 }
 
 ///|
@@ -78,6 +102,16 @@ pub fn PagedKvCache::block_table(
     Some(t) => t.copy()
     None => []
   }
+}
+
+///|
+fn PagedKvCache::slot_base(
+  self : PagedKvCache,
+  bid : Int32,
+  layer : Int32,
+  slot : Int32,
+) -> Int32 {
+  bid * self.block_stride + (layer * self.block_size + slot) * self.kv_dim
 }
 
 ///|
@@ -145,15 +179,14 @@ fn PagedKvCache::ensure_writable_block(
   let bid = tbl[logical_blk]
   if self.ref_counts[bid] > 1 {
     let fresh = self.alloc_block()
-    for l = 0; l < self.num_layers; l = l + 1 {
-      let src_k = self.k_pool[bid][l]
-      let dst_k = self.k_pool[fresh][l]
-      let src_v = self.v_pool[bid][l]
-      let dst_v = self.v_pool[fresh][l]
-      for i = 0; i < src_k.length(); i = i + 1 {
-        dst_k[i] = src_k[i]
-        dst_v[i] = src_v[i]
-      }
+    let k_img = pool_image(self.k_pool)
+    let v_img = pool_image(self.v_pool)
+    let block_bytes = self.block_stride * 4
+    let src_off = bid * block_bytes
+    let dst_off = fresh * block_bytes
+    for i = 0; i < block_bytes; i = i + 1 {
+      k_img[dst_off + i] = k_img[src_off + i]
+      v_img[dst_off + i] = v_img[src_off + i]
     }
     self.release_block(bid)
     tbl[logical_blk] = fresh
@@ -197,18 +230,18 @@ pub impl @spec.KvCache for PagedKvCache with fn append(
   if cur_len + n_tokens > self.max_seq_len {
     raise @spec.InvalidRequest("sequence \{seq_id} exceeds max_seq_len")
   }
+  let k_img = pool_image(self.k_pool)
+  let v_img = pool_image(self.v_pool)
   for t = 0; t < n_tokens; t = t + 1 {
     let pos = cur_len + t
     let logical_blk = pos / self.block_size
     let slot = pos % self.block_size
     let bid = self.ensure_writable_block(seq_id, logical_blk)
-    let dst_off = slot * self.kv_dim
+    let dst_off = self.slot_base(bid, layer, slot)
     let src_off = t * self.kv_dim
-    let kp = self.k_pool[bid][layer]
-    let vp = self.v_pool[bid][layer]
     for d = 0; d < self.kv_dim; d = d + 1 {
-      kp[dst_off + d] = k[src_off + d]
-      vp[dst_off + d] = v[src_off + d]
+      @tensor.write_f32_at(k_img, dst_off + d, k[src_off + d])
+      @tensor.write_f32_at(v_img, dst_off + d, v[src_off + d])
     }
   }
   if layer == self.num_layers - 1 {
@@ -222,6 +255,7 @@ pub impl @spec.KvCache for PagedKvCache with fn read_k(self, seq_id, layer, len)
     Some(t) => t
     None => return []
   }
+  let k_img = pool_image(self.k_pool)
   let out = Array::make(len * self.kv_dim, Float::from_int(0))
   for pos = 0; pos < len; pos = pos + 1 {
     let logical_blk = pos / self.block_size
@@ -230,11 +264,10 @@ pub impl @spec.KvCache for PagedKvCache with fn read_k(self, seq_id, layer, len)
       raise @spec.InvalidRequest("kv read beyond allocated blocks")
     }
     let bid = tbl[logical_blk]
-    let kp = self.k_pool[bid][layer]
-    let src_off = slot * self.kv_dim
+    let src_off = self.slot_base(bid, layer, slot)
     let dst_off = pos * self.kv_dim
     for d = 0; d < self.kv_dim; d = d + 1 {
-      out[dst_off + d] = kp[src_off + d]
+      out[dst_off + d] = @tensor.read_f32_at(k_img, src_off + d)
     }
   }
   out
@@ -246,6 +279,7 @@ pub impl @spec.KvCache for PagedKvCache with fn read_v(self, seq_id, layer, len)
     Some(t) => t
     None => return []
   }
+  let v_img = pool_image(self.v_pool)
   let out = Array::make(len * self.kv_dim, Float::from_int(0))
   for pos = 0; pos < len; pos = pos + 1 {
     let logical_blk = pos / self.block_size
@@ -254,11 +288,10 @@ pub impl @spec.KvCache for PagedKvCache with fn read_v(self, seq_id, layer, len)
       raise @spec.InvalidRequest("kv read beyond allocated blocks")
     }
     let bid = tbl[logical_blk]
-    let vp = self.v_pool[bid][layer]
-    let src_off = slot * self.kv_dim
+    let src_off = self.slot_base(bid, layer, slot)
     let dst_off = pos * self.kv_dim
     for d = 0; d < self.kv_dim; d = d + 1 {
-      out[dst_off + d] = vp[src_off + d]
+      out[dst_off + d] = @tensor.read_f32_at(v_img, src_off + d)
     }
   }
   out

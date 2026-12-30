@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Prefix-sharing radix tree KV cache (`RadixKv`) for cross-request prompt
-// reuse with reference counting and zero-ref eviction safety.
+// reuse with reference counting, zero-ref eviction safety and `@spec.KvCache`
+// delegation to a backing `PagedKvCache`.
 
 ///|
 struct RadixNode {
@@ -12,19 +13,35 @@ struct RadixNode {
 }
 
 ///|
-/// Radix-tree prefix cache tracking shared prompt prefixes and reference counts.
+/// Radix-tree prefix cache tracking shared prompt prefixes and reference counts,
+/// optionally backed by a storage-resident `PagedKvCache`.
 pub struct RadixKv {
   root : RadixNode
+  backing : PagedKvCache?
   mut hits : Int64
   mut misses : Int64
   mut cached_nodes : Int32
 }
 
 ///|
-/// Creates an empty `RadixKv` prefix cache.
+/// Creates an empty standalone `RadixKv` prefix cache (metadata-only).
 pub fn RadixKv::new() -> RadixKv {
   {
     root: { ref_count: 1, kv_block: -1, children: Map([]), },
+    backing: None,
+    hits: 0L,
+    misses: 0L,
+    cached_nodes: 0,
+  }
+}
+
+///|
+/// Creates a `RadixKv` cache backed by a storage-resident `PagedKvCache`
+/// so all `@spec.KvCache` operations share physical copy-on-write blocks.
+pub fn RadixKv::with_paged(backing : PagedKvCache) -> RadixKv {
+  {
+    root: { ref_count: 1, kv_block: -1, children: Map([]), },
+    backing: Some(backing),
     hits: 0L,
     misses: 0L,
     cached_nodes: 0,
@@ -54,6 +71,26 @@ pub fn RadixKv::match_prefix(
   self.hits = self.hits + matched.to_int64()
   self.misses = self.misses + (tokens.length() - matched).to_int64()
   (matched, blocks)
+}
+
+///|
+/// Matches `tokens` in the radix tree and, when a backing `PagedKvCache` is
+/// attached and at least one prefix token matches, forks `src_seq` into
+/// `dst_seq` via copy-on-write. Returns the matched prefix length.
+pub fn RadixKv::share_prefix(
+  self : RadixKv,
+  src_seq : Int32,
+  dst_seq : Int32,
+  tokens : Array[Int32],
+) -> Int32 raise @spec.Refused {
+  let (matched, _) = self.match_prefix(tokens)
+  if matched > 0 {
+    match self.backing {
+      Some(p) => p.fork_sequence(src_seq, dst_seq)
+      None => ()
+    }
+  }
+  matched
 }
 
 ///|
@@ -161,4 +198,72 @@ pub fn RadixKv::hit_tokens(self : RadixKv) -> Int64 {
 /// Cumulative token misses requiring prefill computation.
 pub fn RadixKv::miss_tokens(self : RadixKv) -> Int64 {
   self.misses
+}
+
+///|
+pub impl @spec.KvCache for RadixKv with fn num_layers(self) {
+  match self.backing {
+    Some(p) => @spec.KvCache::num_layers(p)
+    None => 0
+  }
+}
+
+///|
+pub impl @spec.KvCache for RadixKv with fn max_seq_len(self) {
+  match self.backing {
+    Some(p) => @spec.KvCache::max_seq_len(p)
+    None => 0
+  }
+}
+
+///|
+pub impl @spec.KvCache for RadixKv with fn seq_len(self, seq_id) {
+  match self.backing {
+    Some(p) => @spec.KvCache::seq_len(p, seq_id)
+    None => 0
+  }
+}
+
+///|
+pub impl @spec.KvCache for RadixKv with fn append(self, seq_id, layer, k, v) {
+  match self.backing {
+    Some(p) => @spec.KvCache::append(p, seq_id, layer, k, v)
+    None => raise @spec.InvalidConfig("RadixKv has no backing PagedKvCache")
+  }
+}
+
+///|
+pub impl @spec.KvCache for RadixKv with fn read_k(self, seq_id, layer, len) {
+  match self.backing {
+    Some(p) => @spec.KvCache::read_k(p, seq_id, layer, len)
+    None => []
+  }
+}
+
+///|
+pub impl @spec.KvCache for RadixKv with fn read_v(self, seq_id, layer, len) {
+  match self.backing {
+    Some(p) => @spec.KvCache::read_v(p, seq_id, layer, len)
+    None => []
+  }
+}
+
+///|
+pub impl @spec.KvCache for RadixKv with fn free_sequence(self, seq_id) {
+  match self.backing {
+    Some(p) => @spec.KvCache::free_sequence(p, seq_id)
+    None => ()
+  }
+}
+
+///|
+pub impl @spec.KvCache for RadixKv with fn clear(self) {
+  self.root.children.clear()
+  self.hits = 0L
+  self.misses = 0L
+  self.cached_nodes = 0
+  match self.backing {
+    Some(p) => @spec.KvCache::clear(p)
+    None => ()
+  }
 }
