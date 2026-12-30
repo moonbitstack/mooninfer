@@ -3,7 +3,7 @@ package "moonbitstack/mooninfer/muse"
 
 import {
   "moonbitstack/mooninfer",
-  "moonbitstack/moonmuse",
+  "moonbitstack/moonmuse/spec",
 }
 
 // Values
@@ -16,7 +16,7 @@ pub struct LocalProvider {
   model_id : String
 }
 pub fn LocalProvider::new(@mooninfer.Engine, model_id? : String) -> Self
-pub impl @moonmuse.Provider for LocalProvider
+pub impl @spec.Provider for LocalProvider
 
 // Type aliases
 

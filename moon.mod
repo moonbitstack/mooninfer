@@ -58,7 +58,7 @@ import {
   "moonbitstack/moononnx@0.2.0",
   "moonbitstack/moonward@0.5.0",
   "moonbitstack/moonregex@0.4.0",
-  "moonbitstack/moonmuse@0.5.0",
+  "moonbitstack/moonmuse@0.7.0",
   "moonbitstack/moontel@0.6.0",
 }
 

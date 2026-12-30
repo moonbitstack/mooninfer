@@ -30,10 +30,10 @@ fn to_spec_messages(
 ///|
 fn map_finish(reason : @spec.StopReason) -> @moonmuse.Finish {
   match reason {
-    Eos => @moonmuse.Stop
-    StopSequence => @moonmuse.Stop
-    GrammarEnd => @moonmuse.Stop
-    MaxTokens => @moonmuse.Length
+    Eos => @moonmuse.Finish::Stop
+    StopSequence => @moonmuse.Finish::Stop
+    GrammarEnd => @moonmuse.Finish::Stop
+    MaxTokens => @moonmuse.Finish::Length
   }
 }
 
@@ -42,7 +42,7 @@ pub impl @moonmuse.Provider for LocalProvider with fn chat(self, req) {
   let msgs = to_spec_messages(req.messages)
   let max_tokens = req.max_tokens.unwrap_or(64)
   let res = self.engine.chat(msgs[:], max_tokens~) catch {
-    err => raise @moonmuse.Decode("mooninfer chat failed: \{err}")
+    err => raise @moonmuse.LlmError::Decode("mooninfer chat failed: \{err}")
   }
   let usage = @moonmuse.Usage::new(res.prompt_tokens, res.generated_tokens)
   @moonmuse.Reply::new(
@@ -59,9 +59,9 @@ pub impl @moonmuse.Provider for LocalProvider with fn stream(self, req, emit) {
   let max_tokens = req.max_tokens.unwrap_or(64)
   let res = self.engine.generate(
     @spec.GenerateRequest::new(prompt~, max_tokens~),
-    on_token=fn(d) { emit(@moonmuse.Text(d.text)) },
+    on_token=fn(d) { emit(@moonmuse.Delta::Text(d.text)) },
   ) catch {
-    err => raise @moonmuse.Stream("mooninfer stream failed: \{err}")
+    err => raise @moonmuse.LlmError::Stream("mooninfer stream failed: \{err}")
   }
   let usage = @moonmuse.Usage::new(res.prompt_tokens, res.generated_tokens)
   let reply = @moonmuse.Reply::new(
@@ -69,7 +69,7 @@ pub impl @moonmuse.Provider for LocalProvider with fn stream(self, req, emit) {
     finish=map_finish(res.stop_reason),
     usage~,
   )
-  emit(@moonmuse.Done(reply))
+  emit(@moonmuse.Delta::Done(reply))
   reply
 }
 
@@ -79,7 +79,9 @@ pub impl @moonmuse.Provider for LocalProvider with fn embed(
   _model,
   _inputs,
 ) {
-  raise @moonmuse.Unsupported("embedding model not attached to LocalProvider")
+  raise @moonmuse.LlmError::Unsupported(
+    "embedding model not attached to LocalProvider",
+  )
 }
 
 ///|
@@ -87,8 +89,8 @@ pub impl @moonmuse.Provider for LocalProvider with fn models(self) {
   let cfg = self.engine.config()
   [
     @moonmuse.ModelInfo::new(self.model_id, context=cfg.max_seq_len, capabilities=[
-      @moonmuse.Chat,
-      @moonmuse.Json,
+      @moonmuse.Capability::Chat,
+      @moonmuse.Capability::Json,
     ]),
   ]
 }
